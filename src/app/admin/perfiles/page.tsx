@@ -194,6 +194,7 @@ export default function AdminPerfilesPage() {
     });
     const data = await res.json();
     if (res.ok) {
+      if (data.note) alert(data.note);
       setProfiles((prev) =>
         prev.map((p) =>
           p.id === editingId ? { ...p, ...updates } : p

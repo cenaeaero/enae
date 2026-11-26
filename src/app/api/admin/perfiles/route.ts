@@ -3,6 +3,7 @@ import { supabaseAdmin } from "@/lib/supabase-service";
 import { requireAdmin } from "@/lib/auth-instructor";
 import { sendStudentCredentials } from "@/lib/email";
 import crypto from "crypto";
+import { changeStudentEmail } from "@/lib/cambiar-email";
 
 // GET: lista todos los perfiles (server-side, bypass RLS)
 export async function GET() {
@@ -27,19 +28,23 @@ export async function PATCH(request: Request) {
   const { id, ...updates } = body;
   if (!id) return NextResponse.json({ error: "id requerido" }, { status: 400 });
 
-  // Si cambia email, actualiza también auth.users
+  // Si cambia email: cuenta de acceso + ficha + inscripciones, todo junto
+  let note: string | undefined;
   if (updates.email) {
-    const { data: prof } = await supabaseAdmin.from("profiles").select("user_id, email").eq("id", id).maybeSingle();
-    if (prof?.user_id && prof.email !== updates.email) {
-      const { error: authErr } = await supabaseAdmin.auth.admin.updateUserById(prof.user_id, { email: updates.email });
-      if (authErr) return NextResponse.json({ error: "No se pudo cambiar email en auth: " + authErr.message }, { status: 500 });
+    const { data: prof } = await supabaseAdmin.from("profiles").select("email").eq("id", id).maybeSingle();
+    const next = String(updates.email).trim().toLowerCase();
+    if (prof && (prof.email || "").trim().toLowerCase() !== next) {
+      const r = await changeStudentEmail(prof.email, next, id);
+      if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status });
+      note = r.note;
     }
+    updates.email = next;
   }
 
   const { data, error } = await supabaseAdmin
     .from("profiles").update(updates).eq("id", id).select().single();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json({ profile: data });
+  return NextResponse.json({ profile: data, note });
 }
 
 // DELETE: borra perfil y su auth user
