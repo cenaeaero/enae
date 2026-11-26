@@ -2,7 +2,9 @@
 
 import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import RichTextEditor from "@/components/RichTextEditor";
 
 type Cls = {
   id: string;
@@ -146,6 +148,8 @@ function ClassForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
   const [candidates, setCandidates] = useState<CandidateRow[]>([]);
   const [companies, setCompanies] = useState<string[]>([]);
   const [filterCompany, setFilterCompany] = useState("");
+  const [search, setSearch] = useState("");
+  const router = useRouter();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [form, setForm] = useState<any>({ kind: "class" });
   const [saving, setSaving] = useState(false);
@@ -194,11 +198,19 @@ function ClassForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
   function clearSelection() { setSelectedIds(new Set()); }
 
   const visible = useMemo(() => {
-    if (!filterCompany) return candidates;
-    return candidates.filter((c) => (c.organization || "") === filterCompany);
-  }, [candidates, filterCompany]);
+    const norm = (t: string) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const terms = norm(search).split(/\s+/).filter(Boolean);
+    return candidates.filter((c) => {
+      if (filterCompany && (c.organization || "") !== filterCompany) return false;
+      if (terms.length === 0) return true;
+      const hay = norm(`${c.first_name} ${c.last_name} ${c.email} ${c.organization || ""}`);
+      return terms.every((t) => hay.includes(t));
+    });
+  }, [candidates, filterCompany, search]);
 
   async function save() {
+    if (!form.title?.trim()) { setError("El título es obligatorio"); return; }
+    if (!form.course_id) { setError("Selecciona un curso"); return; }
     if (!form.starts_at) { setError("Fecha y hora de inicio requerida"); return; }
     if (form.ends_at && new Date(form.ends_at).getTime() <= new Date(form.starts_at).getTime()) {
       setError("La hora de término debe ser posterior a la de inicio"); return;
@@ -219,7 +231,9 @@ function ClassForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
     const data = await res.json();
     setSaving(false);
     if (!res.ok) { setError(data.error || "Error"); return; }
-    onSaved();
+    // Guardar no envía nada: se abre la clase para revisar la invitación antes de enviarla.
+    if (data.class?.id) router.push(`/admin/clases-sincronas/${data.class.id}`);
+    else onSaved();
   }
 
   return (
@@ -273,7 +287,7 @@ function ClassForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
 
           <div>
             <label className="block text-xs text-gray-500 mb-1">Descripción / Instrucciones</label>
-            <textarea rows={3} value={form.description || ""} onChange={(e) => set("description", e.target.value)} className="w-full border border-gray-300 rounded px-3 py-2 text-sm" />
+            <RichTextEditor value={form.description || ""} onChange={(v) => set("description", v)} />
           </div>
 
           {/* Selección de alumnos */}
@@ -291,6 +305,18 @@ function ClassForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
                 <button type="button" onClick={clearSelection} className="text-xs text-gray-500 hover:underline">Limpiar</button>
               </div>
             </div>
+            {form.course_id && candidates.length > 0 && (
+              <div className="flex items-center gap-2 mb-2">
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Buscar por nombre, correo o empresa…"
+                  className="flex-1 border border-gray-300 rounded px-3 py-2 text-sm"
+                />
+                <span className="text-xs text-gray-500 whitespace-nowrap">{visible.length} de {candidates.length}</span>
+              </div>
+            )}
             {!form.course_id ? (
               <p className="text-xs text-gray-400 py-3">Elige un curso para ver los alumnos elegibles.</p>
             ) : visible.length === 0 ? (
@@ -310,11 +336,12 @@ function ClassForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
             )}
           </div>
         </div>
-        <div className="sticky bottom-0 bg-white border-t border-gray-200 px-6 py-4 flex justify-end gap-2 z-10">
+        <div className="sticky bottom-0 bg-white border-t border-gray-200 px-6 py-4 flex items-center justify-end gap-2 z-10">
+          <p className="text-xs text-gray-500 mr-auto">Guardar <strong>no envía correos</strong>. Después podrás revisar la invitación y enviarla.</p>
           <button onClick={onClose} className="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded">Cancelar</button>
           <button onClick={save} disabled={saving}
             className="px-5 py-2 bg-[#0072CE] hover:bg-[#005fa3] disabled:bg-blue-300 text-white text-sm font-semibold rounded">
-            {saving ? "Creando…" : `Crear clase${selectedIds.size > 0 ? ` con ${selectedIds.size} alumno${selectedIds.size > 1 ? "s" : ""}` : ""}`}
+            {saving ? "Guardando…" : `Guardar clase${selectedIds.size > 0 ? ` con ${selectedIds.size} alumno${selectedIds.size > 1 ? "s" : ""}` : ""}`}
           </button>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { isRichHtml, richToEmailHtml } from "@/lib/rich-text";
 import { type PracticeSite, studentSiteInfo, operationalLines } from "@/lib/practice-sites";
 
 const transporter = nodemailer.createTransport({
@@ -711,8 +712,7 @@ export async function sendAdminFeeStatusNotification(args: {
 // Invitación a clase sincrónica / examen / tarea
 // =============================================================================
 
-export async function sendSynchronousClassInvitation(args: {
-  to: string;
+export type ClassInvitationArgs = {
   studentName: string;
   courseTitle: string;
   classTitle: string;
@@ -722,8 +722,12 @@ export async function sendSynchronousClassInvitation(args: {
   durationMin: number;
   linkUrl: string | null;
   description: string | null;
-}) {
-  const { to, studentName, courseTitle, classTitle, kind, scheduledAt, endsAt, durationMin, linkUrl, description } = args;
+};
+
+// Arma asunto y cuerpo de la invitación. Se usa tanto para enviar como para
+// la vista previa del panel, de modo que lo que se revisa es lo que se envía.
+export function buildSynchronousClassInvitation(args: ClassInvitationArgs): { subject: string; html: string } {
+  const { studentName, courseTitle, classTitle, kind, scheduledAt, endsAt, durationMin, linkUrl, description } = args;
   // El servidor corre en UTC: sin timeZone explícita la hora sale desfasada
   // (08:30 de Chile se enviaba como 11:30). Siempre formatear en hora de Chile.
   const TZ = "America/Santiago";
@@ -744,9 +748,7 @@ export async function sendSynchronousClassInvitation(args: {
     workshop: "Taller",
     meeting: "Reunión",
   };
-  await transporter.sendMail({
-    from: `"ENAE Training" <${FROM}>`,
-    to,
+  return {
     subject: `${kindLabel[kind] || "Clase"}: ${classTitle} · ${when}`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -763,7 +765,7 @@ export async function sendSynchronousClassInvitation(args: {
             ${endLabel ? `<p style="margin: 6px 0; color: #374151;"><strong>Término:</strong> ${endLabel}</p>` : ""}
             <p style="margin: 6px 0; color: #374151;"><strong>Duración:</strong> ${durLabel}</p>
             <p style="margin: 6px 0; color: #6b7280; font-size: 12px;">Horario en hora de Chile continental.</p>
-            ${description ? `<div style="margin: 12px 0; color: #4b5563; font-size: 14px; line-height: 1.5; padding: 10px; background: #f3f4f6; border-radius: 4px;">${descriptionToHtml(description)}</div>` : ""}
+            ${description ? `<div style="margin: 12px 0; color: #4b5563; font-size: 14px; line-height: 1.5; padding: 10px; background: #f3f4f6; border-radius: 4px;">${isRichHtml(description) ? richToEmailHtml(description) : descriptionToHtml(description)}</div>` : ""}
           </div>
 
           ${linkUrl ? `
@@ -784,6 +786,16 @@ export async function sendSynchronousClassInvitation(args: {
         </div>
       </div>
     `,
+  };
+}
+
+export async function sendSynchronousClassInvitation(args: ClassInvitationArgs & { to: string; subjectPrefix?: string }) {
+  const { subject, html } = buildSynchronousClassInvitation(args);
+  await transporter.sendMail({
+    from: `"ENAE Training" <${FROM}>`,
+    to: args.to,
+    subject: `${args.subjectPrefix || ""}${subject}`,
+    html,
   });
 }
 

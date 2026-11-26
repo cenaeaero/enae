@@ -3,6 +3,8 @@
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import QRDisplay from "@/components/QRDisplay";
+import RichTextEditor from "@/components/RichTextEditor";
+import { RICH_CLASS, descriptionToDisplayHtml } from "@/lib/rich-text";
 
 const STATUS_OPTIONS = [
   { value: "present", label: "Presente", color: "bg-green-100 text-green-800" },
@@ -43,6 +45,51 @@ export default function ClaseSincronaDetail({ params }: { params: Promise<{ id: 
   const [addSearch, setAddSearch] = useState("");
   const [addCompany, setAddCompany] = useState("all");
   const [editingTime, setEditingTime] = useState(false);
+  const [editInfo, setEditInfo] = useState<null | { title: string; link_url: string; instructor_email: string; description: string }>(null);
+  const [preview, setPreview] = useState<null | { subject: string; html: string; recipients: { name: string; email: string }[]; admin_email: string | null }>(null);
+  const [previewMsg, setPreviewMsg] = useState("");
+  const [testing, setTesting] = useState(false);
+
+  async function saveInfo() {
+    if (!editInfo) return;
+    if (!editInfo.title.trim()) { setMsg("El título es obligatorio"); return; }
+    setSaving(true); setMsg("");
+    const res = await fetch("/api/admin/clases-sincronas", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id,
+        title: editInfo.title.trim(),
+        link_url: editInfo.link_url.trim() || null,
+        instructor_email: editInfo.instructor_email.trim() || null,
+        description: editInfo.description || null,
+      }),
+    });
+    const data = await res.json();
+    setSaving(false);
+    if (!res.ok) { setMsg(data.error || "Error al guardar"); return; }
+    setMsg("✓ Clase guardada");
+    setEditInfo(null);
+    load();
+  }
+
+  async function openPreview() {
+    setMsg(""); setPreviewMsg("");
+    const res = await fetch(`/api/admin/clases-sincronas/${id}/invitar`);
+    const data = await res.json();
+    if (!res.ok) { setMsg(data.error || "No se pudo generar la vista previa"); return; }
+    setPreview(data);
+  }
+
+  async function sendTest() {
+    setTesting(true); setPreviewMsg("");
+    const res = await fetch(`/api/admin/clases-sincronas/${id}/invitar`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ test: true }),
+    });
+    const data = await res.json();
+    setTesting(false);
+    setPreviewMsg(res.ok ? `✓ Prueba enviada a ${data.test_sent_to}` : `Error: ${data.error || "no se pudo enviar la prueba"}`);
+  }
   const [editStarts, setEditStarts] = useState("");
   const [editEnds, setEditEnds] = useState("");
 
@@ -141,11 +188,11 @@ export default function ClaseSincronaDetail({ params }: { params: Promise<{ id: 
   }
 
   async function sendInvitations() {
-    if (!confirm(`¿Enviar invitación por email a los ${regs.length} alumnos?`)) return;
     setSending(true); setMsg("");
     const res = await fetch(`/api/admin/clases-sincronas/${id}/invitar`, { method: "POST" });
     const data = await res.json();
     setSending(false);
+    setPreview(null);
     if (res.ok) {
       setMsg(`✓ Invitaciones enviadas: ${data.sent} OK · ${data.failed} fallidas`);
       load();
@@ -214,6 +261,12 @@ export default function ClaseSincronaDetail({ params }: { params: Promise<{ id: 
               >
                 ✎ Editar fecha/hora
               </button>
+              <button
+                onClick={() => setEditInfo({ title: cls.title || "", link_url: cls.link_url || "", instructor_email: cls.instructor_email || "", description: cls.description || "" })}
+                className="text-xs text-[#0072CE] hover:underline"
+              >
+                ✎ Editar título, link y descripción
+              </button>
             </div>
             {editingTime && (
               <div className="mt-3 bg-blue-50 border border-blue-200 rounded p-3 flex flex-wrap gap-3 items-end">
@@ -257,15 +310,52 @@ export default function ClaseSincronaDetail({ params }: { params: Promise<{ id: 
                 </a>
               </p>
             )}
-            {cls.description && (
-              <div className="mt-3 p-3 bg-gray-50 rounded text-sm text-gray-700 whitespace-pre-wrap">{cls.description}</div>
+            {editInfo ? (
+              <div className="mt-3 bg-blue-50 border border-blue-200 rounded p-3 space-y-2">
+                <div>
+                  <label className="block text-[10px] uppercase text-gray-500 mb-1">Título</label>
+                  <input value={editInfo.title} onChange={(e) => setEditInfo({ ...editInfo, title: e.target.value })}
+                    className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm bg-white" />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  <div>
+                    <label className="block text-[10px] uppercase text-gray-500 mb-1">Link (Zoom / Meet / Teams / etc.)</label>
+                    <input value={editInfo.link_url} onChange={(e) => setEditInfo({ ...editInfo, link_url: e.target.value })}
+                      className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm bg-white" placeholder="https://…" />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] uppercase text-gray-500 mb-1">Email del instructor</label>
+                    <input type="email" value={editInfo.instructor_email} onChange={(e) => setEditInfo({ ...editInfo, instructor_email: e.target.value })}
+                      className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm bg-white" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-[10px] uppercase text-gray-500 mb-1">Descripción / Instrucciones</label>
+                  <div className="bg-white">
+                    <RichTextEditor value={editInfo.description} onChange={(v) => setEditInfo((p) => (p ? { ...p, description: v } : p))} />
+                  </div>
+                </div>
+                <div className="flex gap-3 items-center">
+                  <button onClick={saveInfo} disabled={saving}
+                    className="text-xs bg-[#0072CE] hover:bg-[#005fa3] disabled:bg-blue-300 text-white font-semibold px-3 py-1.5 rounded">
+                    {saving ? "Guardando…" : "Guardar cambios"}
+                  </button>
+                  <button onClick={() => { setEditInfo(null); setMsg(""); }} className="text-xs text-gray-500 hover:underline">Cancelar</button>
+                  <span className="text-xs text-gray-500">Guardar no envía correos.</span>
+                </div>
+              </div>
+            ) : cls.description && (
+              <div
+                className={`mt-3 p-3 bg-gray-50 rounded text-sm text-gray-700 ${RICH_CLASS}`}
+                dangerouslySetInnerHTML={{ __html: descriptionToDisplayHtml(cls.description) }}
+              />
             )}
           </div>
           <div className="flex flex-col gap-2 shrink-0">
-            <button onClick={sendInvitations} disabled={sending || !cls.link_url}
+            <button onClick={openPreview} disabled={sending}
               className="bg-[#0072CE] hover:bg-[#005fa3] disabled:bg-blue-300 text-white text-sm font-semibold px-4 py-2 rounded"
-              title={!cls.link_url ? "Agrega un link a la clase primero" : ""}>
-              {sending ? "Enviando…" : cls.invitation_sent_at ? "📧 Reenviar invitación" : "📧 Enviar invitación"}
+              title="Muestra el correo tal como llegará; no envía nada hasta que confirmes">
+              {sending ? "Enviando…" : cls.invitation_sent_at ? "📧 Revisar y reenviar invitación" : "📧 Revisar y enviar invitación"}
             </button>
             {cls.invitation_sent_at && (
               <p className="text-[10px] text-gray-500">Enviada: {fmtDateTime(cls.invitation_sent_at)}</p>
@@ -314,6 +404,56 @@ export default function ClaseSincronaDetail({ params }: { params: Promise<{ id: 
           <p className={`mt-2 text-sm ${breakoutMsg.startsWith("Error") ? "text-red-600" : "text-green-700"}`}>{breakoutMsg}</p>
         )}
       </div>
+
+      {/* Vista previa de la invitación: nada se envía hasta confirmar aquí */}
+      {preview && (
+        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4" onClick={() => !sending && setPreview(null)}>
+          <div className="bg-white rounded-xl max-w-5xl w-full max-h-[92vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
+            <div className="border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+              <div className="min-w-0">
+                <h2 className="text-lg font-bold text-[#003366]">Revisar invitación antes de enviar</h2>
+                <p className="text-xs text-gray-500 truncate"><strong>Asunto:</strong> {preview.subject}</p>
+              </div>
+              <button onClick={() => setPreview(null)} disabled={sending} className="text-gray-400 text-2xl">×</button>
+            </div>
+            <div className="flex-1 min-h-0 grid md:grid-cols-[1fr_260px]">
+              <iframe title="Vista previa del correo" sandbox="" srcDoc={preview.html} className="w-full h-[58vh] md:h-full min-h-[380px] bg-gray-100" />
+              <div className="border-l border-gray-200 p-4 overflow-y-auto max-h-[58vh] md:max-h-none">
+                <p className="text-xs font-semibold text-[#003366] mb-2">Destinatarios ({preview.recipients.length})</p>
+                {preview.recipients.length === 0 ? (
+                  <p className="text-xs text-red-600">Esta clase no tiene alumnos inscritos. Agrégalos antes de enviar.</p>
+                ) : (
+                  <ul className="space-y-1.5">
+                    {preview.recipients.map((r) => (
+                      <li key={r.email} className="text-xs">
+                        <p className="font-medium text-gray-800">{r.name}</p>
+                        <p className="text-gray-500 break-all">{r.email}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <p className="text-[11px] text-gray-400 mt-3">La vista previa usa el nombre del primer alumno; cada uno recibe el correo con su propio nombre.</p>
+              </div>
+            </div>
+            <div className="border-t border-gray-200 px-6 py-4 flex flex-wrap items-center gap-2">
+              <div className="mr-auto text-xs">
+                {!cls.link_url && <p className="text-amber-700">La clase no tiene link: agrégalo antes de enviar.</p>}
+                {previewMsg && <p className={previewMsg.startsWith("Error") ? "text-red-600" : "text-green-700"}>{previewMsg}</p>}
+              </div>
+              <button onClick={() => setPreview(null)} disabled={sending} className="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded">Cerrar sin enviar</button>
+              <button onClick={sendTest} disabled={testing || sending}
+                className="px-4 py-2 text-sm border border-[#0072CE] text-[#0072CE] hover:bg-blue-50 disabled:opacity-50 rounded font-semibold"
+                title={preview.admin_email ? `Envía una copia solo a ${preview.admin_email}` : ""}>
+                {testing ? "Enviando prueba…" : "Enviarme una prueba"}
+              </button>
+              <button onClick={sendInvitations} disabled={sending || !cls.link_url || preview.recipients.length === 0}
+                className="px-5 py-2 bg-[#0072CE] hover:bg-[#005fa3] disabled:bg-blue-300 text-white text-sm font-semibold rounded">
+                {sending ? "Enviando…" : `Enviar a ${preview.recipients.length} alumno${preview.recipients.length === 1 ? "" : "s"}`}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
         <Stat label="Inscritos" value={regs.length} color="text-[#003366]" />

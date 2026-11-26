@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-service";
 import { requireAdmin } from "@/lib/auth-instructor";
+import { isRichHtml, sanitizeRichHtml } from "@/lib/rich-text";
+
+const cleanDescription = (d: any) => (d ? (isRichHtml(d) ? sanitizeRichHtml(d) : String(d)) || null : null);
 
 export async function GET(request: Request) {
   const auth = await requireAdmin();
@@ -38,7 +41,7 @@ export async function POST(request: Request) {
     course_id: body.course_id,
     session_id: body.session_id || null,
     title: body.title,
-    description: body.description || null,
+    description: cleanDescription(body.description),
     kind: body.kind || "class",
     link_url: body.link_url || null,
     starts_at: body.starts_at,
@@ -76,6 +79,7 @@ export async function PATCH(request: Request) {
   const body = await request.json();
   const { id, ...rest } = body;
   if (!id) return NextResponse.json({ error: "id requerido" }, { status: 400 });
+  if ("description" in rest) rest.description = cleanDescription(rest.description);
 
   const { data, error } = await supabaseAdmin
     .from("synchronous_classes").update(rest).eq("id", id).select().single();
