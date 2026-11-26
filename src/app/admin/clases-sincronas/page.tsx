@@ -142,6 +142,8 @@ export default function ClasesSincronasPage() {
   );
 }
 
+const DRAFT_KEY = "enae:clase-sincronica:borrador";
+
 function ClassForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => void }) {
   const [courses, setCourses] = useState<{ id: string; title: string; code: string | null }[]>([]);
   const [sessions, setSessions] = useState<{ id: string; dates: string; location: string }[]>([]);
@@ -154,6 +156,40 @@ function ClassForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
   const [form, setForm] = useState<any>({ kind: "class" });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  // Borrador local: si el formulario se cierra o se recarga la página, lo escrito no se pierde.
+  const [draftReady, setDraftReady] = useState(false);
+  const [restored, setRestored] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        if (d?.form && typeof d.form === "object") {
+          setForm({ kind: "class", ...d.form });
+          setSelectedIds(new Set(Array.isArray(d.selected) ? d.selected : []));
+          setRestored(true);
+        }
+      }
+    } catch {}
+    setDraftReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!draftReady) return;
+    try {
+      const hasData = Object.entries(form).some(([k, v]) => k !== "kind" && v) || selectedIds.size > 0;
+      if (hasData) localStorage.setItem(DRAFT_KEY, JSON.stringify({ form, selected: Array.from(selectedIds) }));
+      else localStorage.removeItem(DRAFT_KEY);
+    } catch {}
+  }, [form, selectedIds, draftReady]);
+
+  function discardDraft() {
+    if (!confirm("¿Descartar todo lo ingresado en este formulario?")) return;
+    try { localStorage.removeItem(DRAFT_KEY); } catch {}
+    setDraftReady(false); // evita que el borrador se vuelva a guardar al cerrar
+    onClose();
+  }
 
   useEffect(() => {
     (async () => {
@@ -231,19 +267,28 @@ function ClassForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
     const data = await res.json();
     setSaving(false);
     if (!res.ok) { setError(data.error || "Error"); return; }
+    try { localStorage.removeItem(DRAFT_KEY); } catch {}
+    setDraftReady(false);
     // Guardar no envía nada: se abre la clase para revisar la invitación antes de enviarla.
     if (data.class?.id) router.push(`/admin/clases-sincronas/${data.class.id}`);
     else onSaved();
   }
 
   return (
-    <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4" onClick={onClose}>
-      <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+    // Sin cierre al hacer clic fuera: un clic o arrastre accidental no debe botar lo escrito.
+    <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
         <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between z-10">
           <h2 className="text-lg font-bold text-[#003366]">Nueva clase / actividad</h2>
-          <button onClick={onClose} className="text-gray-400 text-2xl">×</button>
+          <button onClick={onClose} title="Cerrar (lo ingresado queda guardado como borrador)" className="text-gray-400 text-2xl">×</button>
         </div>
         <div className="p-6 space-y-4">
+          {restored && (
+            <div className="bg-amber-50 border border-amber-200 text-amber-900 text-sm px-3 py-2 rounded flex items-center justify-between gap-3">
+              <span>Se recuperó lo que habías ingresado antes de que se cerrara el formulario.</span>
+              <button type="button" onClick={discardDraft} className="text-xs underline whitespace-nowrap">Descartar y empezar de cero</button>
+            </div>
+          )}
           {error && <div className="bg-red-50 border border-red-200 text-red-700 text-sm px-3 py-2 rounded">{error}</div>}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -287,7 +332,8 @@ function ClassForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
 
           <div>
             <label className="block text-xs text-gray-500 mb-1">Descripción / Instrucciones</label>
-            <RichTextEditor value={form.description || ""} onChange={(v) => set("description", v)} />
+            {/* Se monta después de recuperar el borrador para que muestre la descripción guardada */}
+            {draftReady && <RichTextEditor value={form.description || ""} onChange={(v) => set("description", v)} />}
           </div>
 
           {/* Selección de alumnos */}
@@ -338,7 +384,8 @@ function ClassForm({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
         </div>
         <div className="sticky bottom-0 bg-white border-t border-gray-200 px-6 py-4 flex items-center justify-end gap-2 z-10">
           <p className="text-xs text-gray-500 mr-auto">Guardar <strong>no envía correos</strong>. Después podrás revisar la invitación y enviarla.</p>
-          <button onClick={onClose} className="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded">Cancelar</button>
+          <button onClick={discardDraft} className="px-4 py-2 text-sm text-red-600 hover:bg-red-50 rounded">Descartar</button>
+          <button onClick={onClose} className="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded">Cerrar (queda en borrador)</button>
           <button onClick={save} disabled={saving}
             className="px-5 py-2 bg-[#0072CE] hover:bg-[#005fa3] disabled:bg-blue-300 text-white text-sm font-semibold rounded">
             {saving ? "Guardando…" : `Guardar clase${selectedIds.size > 0 ? ` con ${selectedIds.size} alumno${selectedIds.size > 1 ? "s" : ""}` : ""}`}
