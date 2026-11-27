@@ -51,6 +51,41 @@ export default function AccesoExamenPage({ params }: { params: Promise<{ id: str
   const [examUrl, setExamUrl] = useState("");
   const [onlyAttendees, setOnlyAttendees] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [mail, setMail] = useState<{
+    subject: string; html: string; admin_email: string; pending: string[];
+    recipients: { name: string; email: string; score: number; assigned: boolean }[];
+  } | null>(null);
+  const [mailBusy, setMailBusy] = useState("");
+  const [mailMsg, setMailMsg] = useState("");
+  const [mailResults, setMailResults] = useState<{ name: string; email: string; ok: boolean; error?: string }[] | null>(null);
+
+  async function mailAction(action: "resultados_preview" | "resultados_prueba" | "resultados_enviar") {
+    setMailBusy(action);
+    setMailMsg("");
+    try {
+      const res = await fetch("/api/admin/acceso-examen", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ course_id: courseId, action }),
+      });
+      const json = await res.json();
+      if (!res.ok) setMailMsg("Error: " + (json.error || "no se pudo completar"));
+      else if (action === "resultados_preview") { setMail(json); setMailResults(null); }
+      else if (action === "resultados_prueba") setMailMsg(`✓ Prueba enviada a ${json.test_sent_to}`);
+      else {
+        setMailResults(json.results);
+        const ok = json.results.filter((r: { ok: boolean }) => r.ok).length;
+        setMailMsg(`Enviados: ${ok} de ${json.results.length}.`);
+      }
+    } catch {
+      setMailMsg("Error de conexión");
+    }
+    setMailBusy("");
+  }
+  function copyMailResults() {
+    const text = (mailResults || []).map((r, i) => `${i + 1}. ${r.name} — ${r.email} — ${r.ok ? "enviado" : "ERROR: " + (r.error || "")}`).join("\n");
+    navigator.clipboard.writeText(text).catch(() => {});
+  }
   const [assigned, setAssigned] = useState<{ name: string; email: string; aprobado: boolean }[] | null>(null);
 
   const load = useCallback(async () => {
@@ -297,6 +332,81 @@ export default function AccesoExamenPage({ params }: { params: Promise<{ id: str
           <p className="text-[11px] text-gray-400 mt-2">Pantalla para compartir en Teams: QR, instrucciones y lista de alumnos (sin claves).</p>
         </div>
       </div>
+
+      {/* Envío de resultados */}
+      <div className="bg-white rounded-xl border border-gray-200 px-5 py-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-semibold text-gray-800">Enviar resultados por correo</h2>
+          <p className="text-xs text-gray-500">Un correo individual a cada alumno con su nota del examen. Primero ves el correo y la lista; nada se envía hasta que confirmes.</p>
+        </div>
+        <button onClick={() => mailAction("resultados_preview")} disabled={!!mailBusy} className="px-4 py-2 text-sm rounded-lg bg-[#003366] text-white hover:bg-[#004B87] disabled:opacity-50">
+          {mailBusy === "resultados_preview" ? "Cargando…" : "📧 Revisar y enviar resultados"}
+        </button>
+        {!mail && mailMsg && <p className="w-full text-sm text-red-600">{mailMsg}</p>}
+      </div>
+
+      {mail && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-start justify-center overflow-y-auto p-4">
+          <div className="bg-white rounded-xl w-full max-w-4xl my-6">
+            <div className="px-5 py-3 border-b border-gray-200 flex items-center justify-between">
+              <h3 className="font-semibold text-gray-800">Resultados del examen — revisión antes de enviar</h3>
+              <button onClick={() => setMail(null)} className="text-2xl leading-none text-gray-400 hover:text-gray-700">×</button>
+            </div>
+            <div className="p-5 grid md:grid-cols-2 gap-5">
+              <div>
+                <p className="text-xs text-gray-500 mb-1">Ejemplo (el de {mail.recipients[0]?.name || "—"}). Cada alumno recibe el suyo con su propia nota.</p>
+                <p className="text-sm mb-2"><strong>Asunto:</strong> {mail.subject}</p>
+                <iframe title="Vista previa" sandbox="" srcDoc={mail.html} className="w-full h-[460px] border border-gray-200 rounded" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-gray-800 mb-1">Se enviará a {mail.recipients.length} alumno(s)</p>
+                <div className="max-h-[300px] overflow-y-auto border border-gray-200 rounded text-sm">
+                  {mail.recipients.map((r) => (
+                    <div key={r.email} className="px-3 py-1.5 border-b border-gray-100 flex justify-between gap-2">
+                      <span>{r.name} <span className="font-mono text-xs text-gray-500">{r.email}</span></span>
+                      <span className="whitespace-nowrap font-semibold">{r.score}%{r.assigned ? " *" : ""}</span>
+                    </div>
+                  ))}
+                  {mail.recipients.length === 0 && <p className="px-3 py-3 text-gray-500">Ningún alumno tiene resultado todavía.</p>}
+                </div>
+                <p className="text-[11px] text-gray-500 mt-1">* Nota registrada por la escuela (asistente que no rindió en la plataforma); su correo lo indica.</p>
+                {mail.pending.length > 0 && (
+                  <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded px-3 py-2 mt-3">
+                    No recibirán correo (sin resultado): {mail.pending.join(", ")}.
+                  </p>
+                )}
+                {mailResults && (
+                  <div className="mt-3 border border-green-200 bg-green-50 rounded px-3 py-2 text-sm">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="font-semibold text-green-800">Resultado del envío</span>
+                      <button onClick={copyMailResults} className="text-xs px-2 py-1 rounded bg-[#003366] text-white">Copiar</button>
+                    </div>
+                    <div className="max-h-[160px] overflow-y-auto">
+                      {mailResults.map((r) => (
+                        <div key={r.email} className={r.ok ? "text-gray-800" : "text-red-700"}>{r.ok ? "✓" : "✗"} {r.name} — {r.ok ? "enviado" : r.error}</div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+            <div className="px-5 py-3 border-t border-gray-200 flex flex-wrap items-center justify-end gap-2">
+              {mailMsg && <span className="mr-auto text-sm text-gray-700">{mailMsg}</span>}
+              <button onClick={() => setMail(null)} className="px-4 py-2 text-sm rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">{mailResults ? "Cerrar" : "Cerrar sin enviar"}</button>
+              <button onClick={() => mailAction("resultados_prueba")} disabled={!!mailBusy || mail.recipients.length === 0} className="px-4 py-2 text-sm rounded-lg border border-[#003366] text-[#003366] hover:bg-blue-50 disabled:opacity-50">
+                {mailBusy === "resultados_prueba" ? "Enviando…" : "Enviarme una prueba"}
+              </button>
+              <button
+                onClick={() => { if (confirm(`${mailResults ? "Ya enviaste estos resultados: se enviarán OTRA VEZ. " : ""}Se enviará un correo individual a ${mail.recipients.length} alumno(s) con su resultado. ¿Continuar?`)) mailAction("resultados_enviar"); }}
+                disabled={!!mailBusy || mail.recipients.length === 0}
+                className="px-4 py-2 text-sm rounded-lg bg-[#0072CE] text-white hover:bg-[#005fa8] disabled:opacity-50"
+              >
+                {mailBusy === "resultados_enviar" ? "Enviando…" : `Enviar a ${mail.recipients.length} alumnos`}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Faltan por rendir */}
       <div className="bg-white rounded-xl border border-amber-200 overflow-hidden mb-6">

@@ -1195,3 +1195,60 @@ export async function sendSolicitudCredencialSIPA(args: Parameters<typeof buildS
     html,
   });
 }
+
+// Resultado del examen final, individual por alumno.
+export type ExamResultArgs = {
+  studentName: string;
+  courseTitle: string;
+  examTitle: string;
+  examScore: number;
+  passingScore: number;
+  /** true si la nota la registró la escuela (asistente que no rindió en la plataforma) */
+  assignedBySchool: boolean;
+  finalScore: number | null;
+  courseApproved: boolean;
+};
+
+export function buildExamResultEmail(a: ExamResultArgs): { subject: string; html: string } {
+  const passed = a.examScore >= a.passingScore;
+  const color = passed ? "#15803d" : "#b91c1c";
+  const fmt = (n: number) => `${Math.round(n * 10) / 10}%`.replace(".", ",");
+  return {
+    subject: `Resultado de tu examen final · ${a.courseTitle}`,
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+        <div style="background: #003366; padding: 20px; text-align: center;">
+          <h1 style="color: white; margin: 0; font-size: 22px;">Resultado del examen final</h1>
+        </div>
+        <div style="padding: 30px; background: #f9fafb;">
+          <p style="font-size: 16px; color: #111827;">Hola <strong>${escHtml(a.studentName)}</strong>,</p>
+          <p style="color: #374151;">Te informamos tu resultado en el curso <strong>${escHtml(a.courseTitle)}</strong>:</p>
+          <div style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #e5e7eb; margin: 20px 0; text-align: center;">
+            <p style="margin: 0; color: #6b7280; font-size: 13px;">${escHtml(a.examTitle)}</p>
+            <p style="margin: 8px 0; font-size: 40px; font-weight: bold; color: ${color};">${fmt(a.examScore)}</p>
+            <p style="margin: 0; font-size: 16px; font-weight: bold; color: ${color};">${passed ? "Aprobado" : "No aprobado"}</p>
+            <p style="margin: 8px 0 0 0; color: #6b7280; font-size: 12px;">Nota mínima de aprobación: ${fmt(a.passingScore)}</p>
+            ${a.assignedBySchool ? `<p style="margin: 8px 0 0 0; color: #6b7280; font-size: 12px;">Nota registrada por la escuela por tu asistencia a la clase.</p>` : ""}
+          </div>
+          ${a.finalScore != null ? `<p style="color: #374151;"><strong>Nota final del curso:</strong> ${fmt(a.finalScore)} — ${a.courseApproved ? "curso aprobado" : "curso no aprobado"}.</p>` : ""}
+          ${a.courseApproved
+            ? `<p style="color: #374151;">¡Felicitaciones! Tu diploma ya está disponible en la plataforma, en la sección de tu curso.</p>
+               <div style="text-align: center; margin: 26px 0;">
+                 <a href="${SITE_URL}/tpems" style="display: inline-block; background: #0072CE; color: white; padding: 14px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px;">Ir a mi curso</a>
+               </div>`
+            : passed ? "" : `<p style="color: #374151;">Si tienes dudas sobre tu resultado o sobre los pasos a seguir, responde a este correo y te orientaremos.</p>`}
+          <p style="color: #6b7280; font-size: 13px;">ENAE — Escuela de Navegación Aérea</p>
+        </div>
+      </div>`,
+  };
+}
+
+export async function sendExamResultEmail(args: ExamResultArgs & { to: string; subjectPrefix?: string }) {
+  const { subject, html } = buildExamResultEmail(args);
+  await transporter.sendMail({
+    from: `"ENAE Training" <${FROM}>`,
+    to: args.to,
+    subject: `${args.subjectPrefix || ""}${subject}`,
+    html,
+  });
+}

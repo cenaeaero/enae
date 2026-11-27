@@ -5,6 +5,7 @@ import { createSupabaseServer } from "@/lib/supabase-server";
 import { findFinalExam, ensureFinalExamGradeItem } from "@/lib/examen-directo";
 import { autoGradeRegistration, linkExamsToGradeItems } from "@/lib/auto-calificar";
 import { normalizeId } from "@/lib/rut";
+import { buildExamResultEmail, sendExamResultEmail, type ExamResultArgs } from "@/lib/email";
 
 // Acceso directo al examen final (clase sincrónica):
 //   GET  ?course_id=…           → estado del curso, examen y alumnos inscritos
@@ -298,6 +299,50 @@ async function notaAsistentes(ctx: Ctx, courseId: string, adminEmail: string) {
   return { asignados, diplomas };
 }
 
+// Resultado del examen de cada alumno que ya tiene nota (rendido o asignada).
+async function loadResults(ctx: Ctx) {
+  if (!ctx.exam) throw new Error("El curso no tiene examen final.");
+  const regIds = ctx.regs.map((r: any) => r.id);
+  if (regIds.length === 0) return { recipients: [], pending: [] as string[] };
+  const { data: attempts } = await supabaseAdmin.from("exam_attempts").select("registration_id, score")
+    .eq("exam_id", ctx.exam.examId).eq("status", "completed").in("registration_id", regIds);
+  const { data: grades } = ctx.examGradeItemId
+    ? await supabaseAdmin.from("student_grades").select("registration_id, score")
+        .eq("grade_item_id", ctx.examGradeItemId).in("registration_id", regIds)
+    : { data: [] as any[] };
+  // Nota final y estado actualizados (ctx.regs puede ser anterior al último recálculo)
+  const { data: fresh } = await supabaseAdmin.from("registrations")
+    .select("id, final_score, grade_status").in("id", regIds);
+  const freshById = new Map((fresh || []).map((r: any) => [r.id, r]));
+  const profiles = await profilesByEmail(ctx.regs.map((r: any) => r.email).filter(Boolean));
+
+  const recipients: { to: string; args: ExamResultArgs }[] = [];
+  const pending: string[] = [];
+  for (const r of ctx.regs as any[]) {
+    const prof = profiles.get((r.email || "").toLowerCase());
+    if (prof && ["admin", "instructor"].includes(prof.role)) continue;
+    const name = `${r.first_name || ""} ${r.last_name || ""}`.trim();
+    const mine = (attempts || []).filter((a: any) => a.registration_id === r.id);
+    const manual = (grades || []).find((g: any) => g.registration_id === r.id && g.score != null);
+    if (!r.email || (!mine.length && !manual)) { pending.push(name); continue; }
+    const f: any = freshById.get(r.id);
+    recipients.push({
+      to: r.email,
+      args: {
+        studentName: name,
+        courseTitle: ctx.course.title,
+        examTitle: ctx.exam.activityTitle,
+        examScore: mine.length ? Math.max(...mine.map((a: any) => Number(a.score) || 0)) : Number(manual.score),
+        passingScore: ctx.exam.passingScore,
+        assignedBySchool: !mine.length,
+        finalScore: f?.final_score != null ? Number(f.final_score) : null,
+        courseApproved: f?.grade_status === "approved",
+      },
+    });
+  }
+  return { recipients, pending };
+}
+
 async function findAuthUserId(email: string): Promise<string | null> {
   for (let page = 1; page <= 20; page++) {
     const { data, error } = await supabaseAdmin.auth.admin.listUsers({ page, perPage: 1000 });
@@ -395,6 +440,33 @@ export async function POST(request: Request) {
       return NextResponse.json({ ...prep, diplomas });
     }
     if (action === "nota_asistentes") return NextResponse.json(await notaAsistentes(ctx, course_id, auth.email));
+    if (action === "resultados_preview" || action === "resultados_prueba" || action === "resultados_enviar") {
+      const { recipients, pending } = await loadResults(ctx);
+      if (action === "resultados_preview") {
+        const sample = recipients[0];
+        return NextResponse.json({
+          ...(sample ? buildExamResultEmail(sample.args) : { subject: "", html: "" }),
+          recipients: recipients.map((x) => ({ name: x.args.studentName, email: x.to, score: x.args.examScore, assigned: x.args.assignedBySchool })),
+          pending,
+          admin_email: auth.email,
+        });
+      }
+      if (recipients.length === 0) return NextResponse.json({ error: "Ningún alumno tiene resultado de examen todavía." }, { status: 400 });
+      if (action === "resultados_prueba") {
+        await sendExamResultEmail({ ...recipients[0].args, to: auth.email, subjectPrefix: "[PRUEBA] " });
+        return NextResponse.json({ test_sent_to: auth.email });
+      }
+      const results: { name: string; email: string; ok: boolean; error?: string }[] = [];
+      for (const x of recipients) {
+        try {
+          await sendExamResultEmail({ ...x.args, to: x.to });
+          results.push({ name: x.args.studentName, email: x.to, ok: true });
+        } catch (e: any) {
+          results.push({ name: x.args.studentName, email: x.to, ok: false, error: e?.message || "error" });
+        }
+      }
+      return NextResponse.json({ results, pending });
+    }
     if (action === "asignar_claves") return NextResponse.json(await asignarClaves(ctx));
     return NextResponse.json({ error: "Acción no válida" }, { status: 400 });
   } catch (err: any) {
