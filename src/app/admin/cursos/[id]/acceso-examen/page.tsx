@@ -13,7 +13,7 @@ type Student = {
   has_account: boolean;
   is_staff: boolean;
   prepared: boolean;
-  exam_status: "pendiente" | "en curso" | "rendido";
+  exam_status: "pendiente" | "en curso" | "rendido" | "nota asignada";
   exam_score: number | null;
   attended: boolean;
 };
@@ -51,6 +51,7 @@ export default function AccesoExamenPage({ params }: { params: Promise<{ id: str
   const [examUrl, setExamUrl] = useState("");
   const [onlyAttendees, setOnlyAttendees] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [assigned, setAssigned] = useState<{ name: string; email: string; aprobado: boolean }[] | null>(null);
 
   const load = useCallback(async () => {
     const res = await fetch(`/api/admin/acceso-examen?course_id=${courseId}`);
@@ -73,7 +74,7 @@ export default function AccesoExamenPage({ params }: { params: Promise<{ id: str
     return () => clearInterval(t);
   }, [presenting, load]);
 
-  async function run(action: "preparar" | "asignar_claves") {
+  async function run(action: "preparar" | "asignar_claves" | "nota_asistentes") {
     setBusy(action);
     setMessage("");
     try {
@@ -84,6 +85,12 @@ export default function AccesoExamenPage({ params }: { params: Promise<{ id: str
       });
       const json = await res.json();
       if (!res.ok) setMessage("Error: " + (json.error || "no se pudo completar"));
+      else if (action === "nota_asistentes") {
+        setAssigned(json.asignados);
+        setMessage(json.asignados.length
+          ? `Se registró nota 100 en el examen a ${json.asignados.length} asistente(s). Diplomas emitidos o actualizados: ${json.diplomas}.`
+          : "No había asistentes pendientes: no se cambió ninguna nota.");
+      }
       else if (action === "preparar") {
         setMessage(json.aviso || `Listo: ${json.alumnos} alumnos con ${json.modulos} módulo(s) previo(s) aprobados y ${json.notas} nota(s) 100 registradas.${json.diplomas ? ` Diplomas emitidos o actualizados: ${json.diplomas}.` : ""}`);
       } else {
@@ -107,7 +114,18 @@ export default function AccesoExamenPage({ params }: { params: Promise<{ id: str
   const done = students.filter((s) => s.exam_status === "rendido").length;
   // Faltan por rendir: sin intento terminado (se excluye al equipo ENAE)
   const useAttendance = data.attendance_taken && onlyAttendees;
-  const missing = students.filter((s) => !s.is_staff && s.exam_status !== "rendido" && (!useAttendance || s.attended));
+  const missing = students.filter((s) => !s.is_staff && s.exam_status !== "rendido" && s.exam_status !== "nota asignada" && (!useAttendance || s.attended));
+  // Asistentes sin examen: candidatos a nota 100 asignada por administración
+  const toAssign = students.filter((s) => !s.is_staff && s.attended && s.exam_status !== "rendido" && s.exam_status !== "nota asignada");
+  function assign100() {
+    const names = toAssign.map((s, i) => `${i + 1}. ${s.name}`).join("\n");
+    if (!confirm(`Se registrará nota 100 en el examen final a ${toAssign.length} asistente(s) que NO lo han rendido:\n\n${names}\n\nQuedará anotado como nota asignada por administración (no como examen rendido) y se emitirá su diploma si corresponde. Quienes ya rindieron conservan su nota real.\n\n¿Continuar?`)) return;
+    run("nota_asistentes");
+  }
+  function copyAssigned() {
+    const text = (assigned || []).map((s, i) => `${i + 1}. ${s.name} — ${s.email} — 100%${s.aprobado ? "" : " (curso aún no aprobado)"}`).join("\n");
+    navigator.clipboard.writeText(text).catch(() => {});
+  }
   const attendeesCount = students.filter((s) => !s.is_staff && s.attended).length;
   function copyMissing() {
     const text = missing.map((s, i) => `${i + 1}. ${s.name} — ${s.email}${s.exam_status === "en curso" ? " (en curso)" : ""}`).join("\n");
@@ -166,6 +184,7 @@ export default function AccesoExamenPage({ params }: { params: Promise<{ id: str
                       <td className="py-2 pr-4 text-gray-600">{s.is_staff ? "Su clave habitual" : s.has_rut ? "Tu RUT" : "Pídela al instructor"}</td>
                       <td className="py-2">
                         {s.exam_status === "rendido" ? <span className="text-green-700 font-semibold">✓ Rendido</span>
+                          : s.exam_status === "nota asignada" ? <span className="text-green-700 font-semibold">✓ Listo</span>
                           : s.exam_status === "en curso" ? <span className="text-[#F57C00] font-semibold">En curso</span>
                           : <span className="text-gray-400">Pendiente</span>}
                       </td>
@@ -303,6 +322,27 @@ export default function AccesoExamenPage({ params }: { params: Promise<{ id: str
             Este curso no tiene asistencia guardada en sus clases sincrónicas, así que se muestran todos los inscritos. Para ver solo a los asistentes, marca y guarda la asistencia en la clase (Clases sincrónicas → Libro de asistencia).
           </p>
         )}
+        {data.attendance_taken && toAssign.length > 0 && (
+          <div className="px-5 py-3 border-b border-amber-100 flex flex-wrap items-center gap-3">
+            <button onClick={assign100} disabled={!!busy} className="px-4 py-2 text-sm rounded-lg bg-[#F57C00] text-white hover:bg-[#E65100] disabled:opacity-50">
+              {busy === "nota_asistentes" ? "Registrando…" : `Poner 100% en el examen a los ${toAssign.length} asistentes que faltan`}
+            </button>
+            <span className="text-xs text-gray-500">Solo presentes o atrasados en el libro de asistencia. No cambia la nota de quienes ya rindieron.</span>
+          </div>
+        )}
+        {assigned && assigned.length > 0 && (
+          <div className="px-5 py-3 border-b border-amber-100 bg-green-50">
+            <div className="flex items-center justify-between mb-1">
+              <p className="text-sm font-semibold text-green-800">Nota 100 asignada a {assigned.length} asistente(s)</p>
+              <button onClick={copyAssigned} className="text-sm px-3 py-1 rounded bg-[#003366] text-white hover:bg-[#004B87]">Copiar listado</button>
+            </div>
+            <ol className="text-sm text-gray-800">
+              {assigned.map((s, i) => (
+                <li key={s.email + i}>{i + 1}. {s.name} <span className="font-mono text-xs text-gray-500">{s.email}</span>{!s.aprobado && <span className="text-xs text-amber-700"> · curso aún no aprobado (falta otra nota)</span>}</li>
+              ))}
+            </ol>
+          </div>
+        )}
         {missing.length === 0 ? (
           <p className="px-5 py-4 text-sm text-green-700">✓ No falta nadie: todos rindieron el examen.</p>
         ) : (
@@ -348,7 +388,7 @@ export default function AccesoExamenPage({ params }: { params: Promise<{ id: str
                 <td className="px-3 py-2">{s.is_staff ? <span className="text-gray-500">Equipo</span> : s.has_account ? <span className="text-green-700">✓</span> : <span className="text-amber-700">Se creará</span>}</td>
                 <td className="px-3 py-2">{s.prepared ? <span className="text-green-700">✓</span> : <span className="text-amber-700">Pendiente</span>}</td>
                 <td className="px-3 py-2">{!data.attendance_taken ? <span className="text-gray-400">—</span> : s.attended ? <span className="text-green-700">✓</span> : <span className="text-gray-400">No</span>}</td>
-                <td className="px-3 py-2">{s.exam_status === "rendido" ? `Rendido · ${s.exam_score}%` : s.exam_status}</td>
+                <td className="px-3 py-2">{s.exam_status === "rendido" ? `Rendido · ${s.exam_score}%` : s.exam_status === "nota asignada" ? `Nota asignada · ${s.exam_score}%` : s.exam_status}</td>
               </tr>
             ))}
             {students.length === 0 && (

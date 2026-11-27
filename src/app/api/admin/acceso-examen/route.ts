@@ -18,7 +18,7 @@ async function requireAdmin() {
   const { data: profile } = await supabaseAdmin
     .from("profiles").select("role").eq("email", user.email).maybeSingle();
   if (profile?.role !== "admin") return { ok: false as const, status: 403, error: "No autorizado" };
-  return { ok: true as const };
+  return { ok: true as const, email: user.email };
 }
 
 /** Clave derivada del RUT: sin puntos ni guion, K en mayúscula. Null si no sirve como clave. */
@@ -142,6 +142,10 @@ export async function GET(request: Request) {
     const scored = new Set((grades || []).filter((g: any) => g.registration_id === r.id && g.score != null).map((g: any) => g.grade_item_id));
     const mine = (attempts || []).filter((a: any) => a.registration_id === r.id);
     const completed = mine.filter((a: any) => a.status === "completed");
+    // Nota del examen puesta por administración (sin haberlo rendido en la plataforma)
+    const manual = !completed.length && ctx.examGradeItemId
+      ? (grades || []).find((g: any) => g.registration_id === r.id && g.grade_item_id === ctx.examGradeItemId && g.score != null)
+      : null;
     return {
       registration_id: r.id,
       name: `${r.first_name || ""} ${r.last_name || ""}`.trim(),
@@ -151,9 +155,9 @@ export async function GET(request: Request) {
       has_account: !!prof?.user_id,
       is_staff: !!prof && ["admin", "instructor"].includes(prof.role),
       prepared: prevModuleIds.every((id: string) => doneMods.has(id)) && otherItemIds.every((id: string) => scored.has(id)),
-      exam_status: completed.length ? "rendido" : mine.length ? "en curso" : "pendiente",
+      exam_status: completed.length ? "rendido" : manual ? "nota asignada" : mine.length ? "en curso" : "pendiente",
       attended: attended.has(r.id),
-      exam_score: completed.length ? Math.max(...completed.map((a: any) => Number(a.score) || 0)) : null,
+      exam_score: completed.length ? Math.max(...completed.map((a: any) => Number(a.score) || 0)) : manual ? Number(manual.score) : null,
     };
   });
 
@@ -227,6 +231,71 @@ async function preparar(ctx: Ctx) {
   }
 
   return { alumnos: regs.length, modulos: prevModules.length, notas, aviso };
+}
+
+// Pone 100 en el examen final a los asistentes (presente/atrasado) que no lo
+// han rendido. No inventa un intento de examen: queda como nota asignada por
+// administración, con quién y cuándo. No pisa notas ni intentos existentes.
+async function notaAsistentes(ctx: Ctx, courseId: string, adminEmail: string) {
+  if (!ctx.exam) throw new Error("El curso no tiene examen final.");
+  if (!ctx.examGradeItemId) throw new Error("El examen no tiene ítem de nota. Pulsa primero «Preparar».");
+  const regIds = ctx.regs.map((r: any) => r.id);
+  if (regIds.length === 0) return { asignados: [], diplomas: 0 };
+
+  const { data: classes } = await supabaseAdmin.from("synchronous_classes").select("id").eq("course_id", courseId);
+  const classIds = (classes || []).map((c: any) => c.id);
+  if (classIds.length === 0) throw new Error("El curso no tiene clases sincrónicas con asistencia.");
+  const { data: att, error: attErr } = await supabaseAdmin.from("class_attendance").select("registration_id, status")
+    .in("synchronous_class_id", classIds).in("registration_id", regIds);
+  if (attErr) throw new Error(attErr.message);
+  const attended = new Set((att || []).filter((a: any) => a.status === "present" || a.status === "late").map((a: any) => a.registration_id));
+  if (attended.size === 0) throw new Error("No hay asistencia guardada: marca y guarda el libro de asistencia de la clase.");
+
+  const { data: done } = await supabaseAdmin.from("exam_attempts").select("registration_id")
+    .eq("exam_id", ctx.exam.examId).eq("status", "completed").in("registration_id", regIds);
+  const rendido = new Set((done || []).map((a: any) => a.registration_id));
+  const { data: existing } = await supabaseAdmin.from("student_grades").select("registration_id, score")
+    .eq("grade_item_id", ctx.examGradeItemId).in("registration_id", regIds);
+  const conNota = new Set((existing || []).filter((g: any) => g.score != null).map((g: any) => g.registration_id));
+  const profiles = await profilesByEmail(ctx.regs.map((r: any) => r.email).filter(Boolean));
+
+  const targets = (ctx.regs as any[]).filter((r) => {
+    const prof = profiles.get((r.email || "").toLowerCase());
+    if (prof && ["admin", "instructor"].includes(prof.role)) return false;
+    return attended.has(r.id) && !rendido.has(r.id) && !conNota.has(r.id);
+  });
+  if (targets.length === 0) return { asignados: [], diplomas: 0 };
+
+  const now = new Date().toISOString();
+  const fecha = new Date().toLocaleDateString("es-CL", { timeZone: "America/Santiago" });
+  const { error: gErr } = await supabaseAdmin.from("student_grades").upsert(
+    targets.map((r) => ({
+      registration_id: r.id, grade_item_id: ctx.examGradeItemId, score: 100, graded_at: now,
+      comments: `Nota asignada por administración a asistente de la clase sincrónica (sin rendir el examen en la plataforma) — ${adminEmail}, ${fecha}`,
+    })), { onConflict: "registration_id,grade_item_id" });
+  if (gErr) throw new Error(gErr.message);
+
+  // Actividad y módulo del examen completados, para que el curso quede al 100 %
+  const { error: aErr } = await supabaseAdmin.from("activity_progress").upsert(
+    targets.map((r) => ({ registration_id: r.id, activity_id: ctx.exam!.activityId, status: "completed", started_at: now, completed_at: now })),
+    { onConflict: "registration_id,activity_id" });
+  if (aErr) throw new Error(aErr.message);
+  if (ctx.exam.moduleId) {
+    const { error: mErr } = await supabaseAdmin.from("module_progress").upsert(
+      targets.map((r) => ({ registration_id: r.id, module_id: ctx.exam!.moduleId, status: "completed", started_at: now, completed_at: now })),
+      { onConflict: "registration_id,module_id" });
+    if (mErr) throw new Error(mErr.message);
+  }
+
+  let diplomas = 0;
+  const asignados: { name: string; email: string; aprobado: boolean }[] = [];
+  for (const r of targets) {
+    const g: any = await autoGradeRegistration(r.id, courseId);
+    const ok = g?.grade_status === "approved";
+    if (ok) diplomas++;
+    asignados.push({ name: `${r.first_name || ""} ${r.last_name || ""}`.trim(), email: r.email, aprobado: ok });
+  }
+  return { asignados, diplomas };
 }
 
 async function findAuthUserId(email: string): Promise<string | null> {
@@ -325,6 +394,7 @@ export async function POST(request: Request) {
       }
       return NextResponse.json({ ...prep, diplomas });
     }
+    if (action === "nota_asistentes") return NextResponse.json(await notaAsistentes(ctx, course_id, auth.email));
     if (action === "asignar_claves") return NextResponse.json(await asignarClaves(ctx));
     return NextResponse.json({ error: "Acción no válida" }, { status: 400 });
   } catch (err: any) {
