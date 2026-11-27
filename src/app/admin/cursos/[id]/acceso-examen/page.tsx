@@ -15,6 +15,7 @@ type Student = {
   prepared: boolean;
   exam_status: "pendiente" | "en curso" | "rendido";
   exam_score: number | null;
+  attended: boolean;
 };
 
 type Data = {
@@ -32,6 +33,7 @@ type Data = {
   grade_items: { id: string; name: string; weight: number; is_exam: boolean }[];
   exam_grade_item_found: boolean;
   min_exam_score: number | null;
+  attendance_taken: boolean;
   students: Student[];
 };
 
@@ -47,6 +49,8 @@ export default function AccesoExamenPage({ params }: { params: Promise<{ id: str
   const [presenting, setPresenting] = useState(false);
   const [qr, setQr] = useState("");
   const [examUrl, setExamUrl] = useState("");
+  const [onlyAttendees, setOnlyAttendees] = useState(true);
+  const [copied, setCopied] = useState(false);
 
   const load = useCallback(async () => {
     const res = await fetch(`/api/admin/acceso-examen?course_id=${courseId}`);
@@ -101,6 +105,14 @@ export default function AccesoExamenPage({ params }: { params: Promise<{ id: str
   const pendingPrep = students.filter((s) => s.status === "confirmed" && !s.prepared).length;
   const withoutRut = students.filter((s) => !s.has_rut && !s.is_staff);
   const done = students.filter((s) => s.exam_status === "rendido").length;
+  // Faltan por rendir: sin intento terminado (se excluye al equipo ENAE)
+  const useAttendance = data.attendance_taken && onlyAttendees;
+  const missing = students.filter((s) => !s.is_staff && s.exam_status !== "rendido" && (!useAttendance || s.attended));
+  const attendeesCount = students.filter((s) => !s.is_staff && s.attended).length;
+  function copyMissing() {
+    const text = missing.map((s, i) => `${i + 1}. ${s.name} — ${s.email}${s.exam_status === "en curso" ? " (en curso)" : ""}`).join("\n");
+    navigator.clipboard.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); }).catch(() => {});
+  }
   const prevModules = data.modules.filter((m) => !m.is_exam_module);
   const otherItems = data.grade_items.filter((g) => !g.is_exam);
   const weakFinal = data.exam && data.min_exam_score !== null && otherItems.length > 0 && data.min_exam_score < data.exam.passingScore;
@@ -267,6 +279,46 @@ export default function AccesoExamenPage({ params }: { params: Promise<{ id: str
         </div>
       </div>
 
+      {/* Faltan por rendir */}
+      <div className="bg-white rounded-xl border border-amber-200 overflow-hidden mb-6">
+        <div className="px-5 py-3 border-b border-amber-100 bg-amber-50 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-semibold text-gray-800">
+            Faltan por rendir el examen ({missing.length}{useAttendance ? ` de ${attendeesCount} asistentes` : ` de ${students.filter((s) => !s.is_staff).length} inscritos`})
+          </h2>
+          <div className="flex items-center gap-4 text-sm">
+            {data.attendance_taken && (
+              <label className="flex items-center gap-1.5 text-gray-700">
+                <input type="checkbox" checked={onlyAttendees} onChange={(e) => setOnlyAttendees(e.target.checked)} />
+                Solo asistentes a la clase
+              </label>
+            )}
+            <button onClick={load} className="text-[#0072CE] hover:underline">Actualizar</button>
+            {missing.length > 0 && (
+              <button onClick={copyMissing} className="px-3 py-1 rounded bg-[#003366] text-white hover:bg-[#004B87]">{copied ? "✓ Copiado" : "Copiar lista"}</button>
+            )}
+          </div>
+        </div>
+        {!data.attendance_taken && (
+          <p className="px-5 py-2 text-xs text-amber-800 bg-amber-50/50 border-b border-amber-100">
+            Este curso no tiene asistencia guardada en sus clases sincrónicas, así que se muestran todos los inscritos. Para ver solo a los asistentes, marca y guarda la asistencia en la clase (Clases sincrónicas → Libro de asistencia).
+          </p>
+        )}
+        {missing.length === 0 ? (
+          <p className="px-5 py-4 text-sm text-green-700">✓ No falta nadie: todos rindieron el examen.</p>
+        ) : (
+          <ol className="px-5 py-3 text-sm divide-y divide-gray-100">
+            {missing.map((s, i) => (
+              <li key={s.registration_id} className="py-1.5 flex flex-wrap items-center gap-x-3">
+                <span className="text-gray-400 w-6">{i + 1}.</span>
+                <span className="font-medium text-gray-800">{s.name}</span>
+                <span className="font-mono text-xs text-gray-500">{s.email}</span>
+                {s.exam_status === "en curso" && <span className="text-xs text-[#F57C00] font-semibold">En curso (lo empezó y no lo ha terminado)</span>}
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+
       {/* Alumnos */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="px-5 py-3 border-b border-gray-100 flex items-center justify-between">
@@ -281,6 +333,7 @@ export default function AccesoExamenPage({ params }: { params: Promise<{ id: str
               <th className="px-3 py-2">RUT</th>
               <th className="px-3 py-2">Cuenta</th>
               <th className="px-3 py-2">Módulos previos</th>
+              <th className="px-3 py-2">Asistió</th>
               <th className="px-3 py-2">Examen</th>
             </tr>
           </thead>
@@ -294,11 +347,12 @@ export default function AccesoExamenPage({ params }: { params: Promise<{ id: str
                 <td className="px-3 py-2">{s.has_rut ? <span className="text-green-700">✓</span> : <span className="text-red-600">Falta</span>}</td>
                 <td className="px-3 py-2">{s.is_staff ? <span className="text-gray-500">Equipo</span> : s.has_account ? <span className="text-green-700">✓</span> : <span className="text-amber-700">Se creará</span>}</td>
                 <td className="px-3 py-2">{s.prepared ? <span className="text-green-700">✓</span> : <span className="text-amber-700">Pendiente</span>}</td>
+                <td className="px-3 py-2">{!data.attendance_taken ? <span className="text-gray-400">—</span> : s.attended ? <span className="text-green-700">✓</span> : <span className="text-gray-400">No</span>}</td>
                 <td className="px-3 py-2">{s.exam_status === "rendido" ? `Rendido · ${s.exam_score}%` : s.exam_status}</td>
               </tr>
             ))}
             {students.length === 0 && (
-              <tr><td colSpan={6} className="px-5 py-6 text-center text-gray-500">No hay alumnos con inscripción confirmada en este curso.</td></tr>
+              <tr><td colSpan={7} className="px-5 py-6 text-center text-gray-500">No hay alumnos con inscripción confirmada en este curso.</td></tr>
             )}
           </tbody>
         </table>

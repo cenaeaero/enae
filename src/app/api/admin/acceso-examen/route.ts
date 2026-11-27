@@ -121,6 +121,17 @@ export async function GET(request: Request) {
         .eq("exam_id", ctx.exam.examId).in("registration_id", regIds)
     : { data: [] as any[] };
 
+  // Asistencia a las clases sincrónicas del curso (para saber qué asistentes faltan por rendir)
+  const { data: classes } = await supabaseAdmin
+    .from("synchronous_classes").select("id").eq("course_id", courseId);
+  const classIds = (classes || []).map((c: any) => c.id);
+  const { data: attendance } = classIds.length && regIds.length
+    ? await supabaseAdmin.from("class_attendance").select("registration_id, status")
+        .in("synchronous_class_id", classIds).in("registration_id", regIds)
+    : { data: [] as any[] };
+  const attended = new Set((attendance || []).filter((a: any) => a.status === "present" || a.status === "late").map((a: any) => a.registration_id));
+  const attendanceTaken = attended.size > 0;
+
   const prevModuleIds = ctx.mods.filter((m: any) => m.id !== ctx.exam?.moduleId).map((m: any) => m.id);
   const otherItemIds = ctx.items.filter((gi: any) => gi.id !== ctx.examGradeItemId).map((gi: any) => gi.id);
 
@@ -141,6 +152,7 @@ export async function GET(request: Request) {
       is_staff: !!prof && ["admin", "instructor"].includes(prof.role),
       prepared: prevModuleIds.every((id: string) => doneMods.has(id)) && otherItemIds.every((id: string) => scored.has(id)),
       exam_status: completed.length ? "rendido" : mine.length ? "en curso" : "pendiente",
+      attended: attended.has(r.id),
       exam_score: completed.length ? Math.max(...completed.map((a: any) => Number(a.score) || 0)) : null,
     };
   });
@@ -161,6 +173,7 @@ export async function GET(request: Request) {
     grade_items: ctx.items.map((gi: any) => ({ id: gi.id, name: gi.name, weight: gi.weight, is_exam: gi.id === ctx.examGradeItemId })),
     exam_grade_item_found: !!ctx.examGradeItemId,
     min_exam_score: minExamScore,
+    attendance_taken: attendanceTaken,
     students,
   });
 }
