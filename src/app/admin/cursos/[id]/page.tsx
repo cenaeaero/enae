@@ -60,6 +60,10 @@ export default function EditCoursePage({
   const [prerequisites, setPrerequisites] = useState<string[]>([""]);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [isActive, setIsActive] = useState(true);
+  // Curso privado: activo pero no publicado en el sitio. hasPrivateCol evita
+  // enviar la columna si la migración migration_curso_privado.sql no se ha aplicado.
+  const [isPrivate, setIsPrivate] = useState(false);
+  const [hasPrivateCol, setHasPrivateCol] = useState(false);
   const [apendiceCRequired, setApendiceCRequired] = useState(false);
   const [apendiceCHabilitationText, setApendiceCHabilitationText] = useState("");
   const [hasDgacCertificate, setHasDgacCertificate] = useState(false);
@@ -110,6 +114,8 @@ export default function EditCoursePage({
       setPrerequisites(data.prerequisites?.length ? data.prerequisites : [""]);
       setImageUrl(data.image_url || null);
       setIsActive(data.is_active);
+      setHasPrivateCol("is_private" in data);
+      setIsPrivate(!!(data as any).is_private);
       setApendiceCRequired(!!data.apendice_c_required);
       setApendiceCHabilitationText(data.apendice_c_habilitation_text || "");
       setHasDgacCertificate(!!data.has_dgac_certificate);
@@ -179,6 +185,7 @@ export default function EditCoursePage({
         target_audience: targetAudience.filter((t) => t.trim()),
         prerequisites: prerequisites.filter((p) => p.trim()),
         is_active: isActive,
+        ...(hasPrivateCol ? { is_private: isPrivate } : {}),
         apendice_c_required: apendiceCRequired,
         // Single source of truth: same habilitation text used by both
         // the Apéndice C document (point 1) and the DGAC certificate
@@ -364,6 +371,11 @@ export default function EditCoursePage({
           >
             {isActive ? "Activo" : "Inactivo"}
           </span>
+          {isPrivate && (
+            <span className="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+              Privado
+            </span>
+          )}
         </div>
         <div className="flex gap-2">
           <Link
@@ -625,6 +637,28 @@ export default function EditCoursePage({
                   className="rounded border-gray-300 text-[#0072CE]"
                 />
                 <span className="text-sm text-gray-700">Curso activo</span>
+              </label>
+            </div>
+            <div className="sm:col-span-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5">
+              <label className={`flex items-start gap-2 ${hasPrivateCol ? "cursor-pointer" : "opacity-60"}`}>
+                <input
+                  type="checkbox"
+                  checked={isPrivate}
+                  disabled={!hasPrivateCol}
+                  onChange={(e) => setIsPrivate(e.target.checked)}
+                  className="mt-0.5 rounded border-gray-300 text-[#0072CE]"
+                />
+                <span className="text-sm text-gray-700">
+                  <span className="font-medium">Curso privado</span> — no aparece en el
+                  sitio público (catálogo, calendario, contacto) ni admite inscripción en
+                  línea. Sigue activo para los alumnos inscritos y la inscripción manual
+                  desde el panel.
+                  {!hasPrivateCol && (
+                    <span className="block text-xs text-amber-800 mt-1">
+                      No disponible: falta ejecutar supabase/migration_curso_privado.sql en Supabase.
+                    </span>
+                  )}
+                </span>
               </label>
             </div>
             <div className="sm:col-span-2">

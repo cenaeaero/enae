@@ -15,6 +15,7 @@ type CourseRow = {
   modality: string;
   duration: string;
   is_active: boolean;
+  is_private?: boolean | null;
   image_url: string | null;
 };
 
@@ -182,6 +183,11 @@ export default function AdminCursosPage() {
                       />
                       {course.is_active ? "Activo" : "Inactivo"}
                     </span>
+                    {course.is_private && (
+                      <span className="ml-1 inline-flex items-center text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                        Privado
+                      </span>
+                    )}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex gap-2">

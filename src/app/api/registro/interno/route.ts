@@ -29,6 +29,22 @@ export async function POST(request: Request) {
       );
     }
 
+    // Curso privado: no admite auto-inscripción (solo inscripción manual
+    // desde el panel admin). select("*") tolera que la columna aún no exista.
+    {
+      const { data: courseVis } = await supabaseAdmin
+        .from("courses")
+        .select("*")
+        .eq("id", courseId)
+        .maybeSingle();
+      if (courseVis?.is_private === true) {
+        return NextResponse.json(
+          { error: "Este curso no admite inscripción en línea. Contacta a ENAE Training." },
+          { status: 403 }
+        );
+      }
+    }
+
     // Get user's profile
     const { data: profile, error: profileErr } = await supabaseAdmin
       .from("profiles")

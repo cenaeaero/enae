@@ -19,6 +19,8 @@ type DbCourseRow = {
   target_audience: string[] | null;
   prerequisites: string[] | null;
   is_active: boolean;
+  /** Curso activo pero no publicado (ver supabase/migration_curso_privado.sql) */
+  is_private?: boolean | null;
   image_url: string | null;
   sessions: {
     dates: string;
@@ -79,7 +81,10 @@ export async function fetchActiveCourses(): Promise<Course[]> {
     return [];
   }
 
-  return (data as DbCourseRow[]).map(mapDbCourseToPublic);
+  // Los cursos privados nunca se listan en el catálogo público
+  return (data as DbCourseRow[])
+    .filter((row) => row.is_private !== true)
+    .map(mapDbCourseToPublic);
 }
 
 /** Fetch a single active course by ID from Supabase */
@@ -94,6 +99,8 @@ export async function fetchPublicCourse(
     .single();
 
   if (error || !data) return null;
+  // Los cursos privados nunca se muestran en páginas públicas
+  if ((data as DbCourseRow).is_private === true) return null;
 
   return mapDbCourseToPublic(data as DbCourseRow);
 }

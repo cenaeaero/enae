@@ -20,6 +20,8 @@ export default function NuevoCursoPage() {
   const [goal, setGoal] = useState("");
   const [objectives, setObjectives] = useState<string[]>([""]);
   const [modules, setModules] = useState<string[]>([""]);
+  // Curso privado: activo pero no publicado en el sitio (migration_curso_privado.sql)
+  const [isPrivate, setIsPrivate] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
@@ -63,6 +65,7 @@ export default function NuevoCursoPage() {
         target_audience: [],
         prerequisites: [],
         is_active: true,
+        ...(isPrivate ? { is_private: true } : {}),
       });
 
       router.push(`/admin/cursos/${course.id}`);
@@ -141,6 +144,22 @@ export default function NuevoCursoPage() {
                 <option value="Ingles">Ingles</option>
                 <option value="Espanol/Ingles">Espanol/Ingles</option>
               </select>
+            </div>
+            <div className="sm:col-span-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5">
+              <label className="flex items-start gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={isPrivate}
+                  onChange={(e) => setIsPrivate(e.target.checked)}
+                  className="mt-0.5 rounded border-gray-300 text-[#0072CE]"
+                />
+                <span className="text-sm text-gray-700">
+                  <span className="font-medium">Curso privado</span> — no aparece en el
+                  sitio público (catálogo, calendario, contacto) ni admite inscripción en
+                  línea. Queda activo para los alumnos inscritos y la inscripción manual
+                  desde el panel.
+                </span>
+              </label>
             </div>
             <div className="sm:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-1">Descripcion *</label>

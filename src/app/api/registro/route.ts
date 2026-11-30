@@ -105,6 +105,23 @@ export async function POST(request: Request) {
       }
     }
 
+    // Curso privado: activo, pero sin inscripción pública (solo inscripción
+    // manual desde el panel admin). select("*") para no fallar si la columna
+    // is_private aún no existe en la base.
+    {
+      const { data: courseVis } = await supabaseAdmin
+        .from("courses")
+        .select("*")
+        .eq("id", resolvedCourseId)
+        .maybeSingle();
+      if (courseVis?.is_private === true) {
+        return NextResponse.json(
+          { error: "Este curso no admite inscripción en línea. Contacta a ENAE Training." },
+          { status: 403 }
+        );
+      }
+    }
+
     // 1. Check if student already exists — check BOTH profile and auth
     const { data: existingProfile } = await supabaseAdmin
       .from("profiles")
