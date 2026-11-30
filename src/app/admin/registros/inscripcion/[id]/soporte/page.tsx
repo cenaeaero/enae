@@ -4,6 +4,7 @@ import { use, useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import KalturaPlayer from "@/components/KalturaPlayer";
+import InteractiveHtml from "@/components/InteractiveHtml";
 
 type CourseInfo = {
   id: string;
@@ -351,12 +352,9 @@ export default function AdminSoporteVerCurso({ params }: { params: Promise<{ id:
 
                             {/* H5P */}
                             {les.type === "h5p" && desc && desc.startsWith("http") && (
-                              <iframe
-                                src={desc.trim()}
-                                className="w-full border-0 rounded-lg"
-                                style={{ height: "500px" }}
-                                sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-                              />
+                              <div className="rounded-lg overflow-hidden border border-gray-200">
+                                <InteractiveHtml url={desc} activityId={les.id} height={500} />
+                              </div>
                             )}
                           </div>
                         )}

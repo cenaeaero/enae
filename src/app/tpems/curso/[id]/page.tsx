@@ -7,6 +7,7 @@ import Link from "next/link";
 import KalturaPlayer from "@/components/KalturaPlayer";
 import ExamPlayer from "@/components/ExamPlayer";
 import DiscussionPanel from "@/components/DiscussionPanel";
+import InteractiveHtml from "@/components/InteractiveHtml";
 import { jsPDF } from "jspdf";
 import QRCode from "qrcode";
 
@@ -2045,13 +2046,7 @@ d.addEventListener('mousedown',function(e){if(e.detail>1)e.preventDefault();},tr
                                   <div>
                                     {desc && desc.startsWith("http") && (
                                       <div className="rounded-lg overflow-hidden border border-gray-200 mb-3">
-                                        <iframe
-                                          src={desc.trim()}
-                                          className="w-full border-0"
-                                          style={{ height: "500px" }}
-                                          sandbox="allow-scripts allow-popups allow-forms"
-                                          allowFullScreen
-                                        />
+                                        <InteractiveHtml url={desc} activityId={les.id} height={500} />
                                       </div>
                                     )}
                                     {status !== "completed" && (

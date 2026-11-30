@@ -3,6 +3,7 @@
 import { use, useEffect, useState, useCallback } from "react";
 import { supabase } from "@/lib/supabase";
 import Link from "next/link";
+import InteractiveHtml from "@/components/InteractiveHtml";
 
 type Lesson = {
   id?: string;
@@ -427,12 +428,12 @@ export default function AdminModulosPage({ params }: { params: Promise<{ id: str
                                 <textarea value={les.description || ""} onChange={(e) => updateLesson(mi, li, "description", e.target.value)} placeholder="URL del contenido HTML5 interactivo (ej: https://supabase.co/storage/.../actividad.html)" rows={2} className="w-full border border-gray-200 rounded px-3 py-2 text-sm" />
                                 <div className="bg-purple-50 rounded p-3">
                                   <p className="text-xs text-purple-700 mb-1">Ingresa la URL de un archivo HTML5 interactivo alojado en Supabase Storage u otro servicio.</p>
-                                  <p className="text-xs text-purple-600">El contenido se mostrara en un iframe dentro de la leccion del alumno.</p>
+                                  <p className="text-xs text-purple-600">El contenido se mostrara dentro de la leccion del alumno. Los archivos .html de Supabase Storage se ejecutan de forma aislada.</p>
                                 </div>
                                 {les.description && les.description.startsWith("http") && (
                                   <div className="mt-2 border border-gray-200 rounded-lg overflow-hidden bg-white">
                                     <p className="text-xs text-gray-400 px-3 pt-2">Vista previa:</p>
-                                    <iframe src={les.description.trim()} className="w-full border-0" style={{ height: "400px" }} sandbox="allow-scripts allow-popups allow-forms" />
+                                    <InteractiveHtml url={les.description} height={400} />
                                   </div>
                                 )}
                               </div>
