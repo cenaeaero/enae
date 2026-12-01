@@ -673,6 +673,21 @@ export default function EditCoursePage({
                 </span>
               </label>
             </div>
+            <div className="sm:col-span-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2.5">
+              <label className="block text-sm font-medium text-gray-700 mb-1">Plazo para completar el curso (días corridos)</label>
+              <input type="number" min={1} value={accessDays} disabled={!hasAccessDaysCol}
+                placeholder="Sin límite"
+                onChange={(e) => setAccessDays(e.target.value ? parseInt(e.target.value) : "")}
+                className="w-36 py-2 px-3 border border-gray-300 rounded-lg text-sm disabled:bg-gray-100" />
+              <p className="text-xs text-gray-500 mt-1">
+                Ej. 30. El plazo corre desde que se habilita el acceso del alumno y cierra a las 23:59 (hora de Chile)
+                del último día. Al vencer, el alumno no puede abrir los módulos ni rendir exámenes. Déjalo vacío para
+                no poner límite. La extensión puntual se hace en la ficha de la inscripción del alumno.
+              </p>
+              {!hasAccessDaysCol && (
+                <p className="text-xs text-amber-800 mt-1">No disponible: falta ejecutar supabase/migration_plazo_curso.sql en Supabase.</p>
+              )}
+            </div>
             <div className="sm:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Descripción *
@@ -855,22 +870,6 @@ export default function EditCoursePage({
               onChange={(e) => setMinAttendancePct(e.target.value ? parseInt(e.target.value) : 0)}
               className="w-28 py-2 px-3 border border-gray-300 rounded-lg text-sm" />
             <p className="text-xs text-gray-500 mt-1">Se usa en el reporte de <strong>Asistencia</strong> para marcar quién cumple el mínimo (ej. 90%).</p>
-          </div>
-
-          <div className="mt-5">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Plazo para completar el curso (días corridos)</label>
-            <input type="number" min={1} value={accessDays} disabled={!hasAccessDaysCol}
-              placeholder="Sin límite"
-              onChange={(e) => setAccessDays(e.target.value ? parseInt(e.target.value) : "")}
-              className="w-36 py-2 px-3 border border-gray-300 rounded-lg text-sm disabled:bg-gray-100" />
-            <p className="text-xs text-gray-500 mt-1">
-              Ej. 30. El plazo corre desde que se habilita el acceso del alumno y cierra a las 23:59 (hora de Chile)
-              del último día. Al vencer, el alumno no puede abrir los módulos ni rendir exámenes. Déjalo vacío para
-              no poner límite. La extensión puntual se hace en la ficha de la inscripción del alumno.
-            </p>
-            {!hasAccessDaysCol && (
-              <p className="text-xs text-amber-800 mt-1">No disponible: falta ejecutar supabase/migration_plazo_curso.sql en Supabase.</p>
-            )}
           </div>
         </div>
 
