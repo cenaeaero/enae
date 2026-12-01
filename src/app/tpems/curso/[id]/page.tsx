@@ -1191,10 +1191,9 @@ export default function TpemsCourseDetail() {
   const accessExpired =
     !!access?.expired && !courseCompleted && !isEgresado && searchParams.get("admin_view") !== "1";
 
-  // En Módulos la página usa casi todo el ancho de la pantalla, para que las
-  // lecciones (video, láminas, HTML interactivo) se vean grandes; el resto de
-  // las pestañas mantiene un ancho de lectura cómodo.
-  const pageWidth = activeTab === "modules" ? "max-w-[1760px]" : "max-w-6xl";
+  // La página del curso usa casi todo el ancho de la pantalla en todas las
+  // pestañas, para que no cambie de tamaño al pasar de una a otra.
+  const pageWidth = "max-w-[1760px]";
 
   const tabs: { key: Tab; label: string }[] = [
     { key: "info", label: "Info" },
