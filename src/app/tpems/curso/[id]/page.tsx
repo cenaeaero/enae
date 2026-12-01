@@ -18,6 +18,7 @@ type CourseDelivery = {
   delivery_mode: "online" | "presencial";
   course_id: string;
   course_title: string;
+  course_image: string | null;
   course_code: string;
   course_duration: string;
   course_description: string;
@@ -823,7 +824,7 @@ export default function TpemsCourseDetail() {
           first_name,
           last_name,
           course_id,
-          courses (title, code, duration, description, modules, moodle_url, instructor_name, instructor_whatsapp, apendice_c_required, apendice_c_habilitation_text, has_dgac_certificate, modality),
+          courses (title, code, duration, description, image_url, modules, moodle_url, instructor_name, instructor_whatsapp, apendice_c_required, apendice_c_habilitation_text, has_dgac_certificate, modality),
           sessions (dates, location, modality)
         `
         )
@@ -848,6 +849,7 @@ export default function TpemsCourseDetail() {
           delivery_mode: r.delivery_mode === "presencial" ? "presencial" : "online",
           course_id: r.course_id,
           course_title: r.courses?.title || "",
+          course_image: r.courses?.image_url || null,
           course_code: r.courses?.code || "",
           course_duration: r.courses?.duration || "",
           course_description: r.courses?.description || "",
@@ -1183,6 +1185,41 @@ export default function TpemsCourseDetail() {
     { key: "messages", label: "Mensajes" },
   ];
 
+  // Nombre de pila para la bienvenida (los nombres se guardan en mayúsculas)
+  const welcomeName = (() => {
+    const first = (course.student_name || "").trim().split(/\s+/)[0] || "";
+    return first ? first.charAt(0).toUpperCase() + first.slice(1).toLowerCase() : "";
+  })();
+
+  // Guía breve de cada sección, mostrada en la pestaña Info
+  const TAB_GUIDE: Partial<Record<Tab, { icon: string; title: string; text: string }>> = {
+    modules: {
+      icon: "📚",
+      title: "Módulos",
+      text: "El contenido del curso, en orden: lecciones, videos, lecturas, actividades y exámenes. Tu avance se guarda solo y se refleja en el porcentaje de progreso.",
+    },
+    library: {
+      icon: "📁",
+      title: "Biblioteca",
+      text: "Material de apoyo y documentos de consulta del curso, disponibles para revisar o descargar cuando los necesites.",
+    },
+    grades: {
+      icon: "📊",
+      title: "Calificaciones",
+      text: "Tus notas de exámenes y evaluaciones y, al aprobar el curso, la descarga de tu diploma.",
+    },
+    evaluation: {
+      icon: "📝",
+      title: "Encuesta",
+      text: "Encuestas de satisfacción del curso. Tu opinión nos ayuda a mejorar la instrucción.",
+    },
+    messages: {
+      icon: "💬",
+      title: "Mensajes",
+      text: "Canal directo con la escuela y tu instructor para resolver dudas sobre el curso o la plataforma.",
+    },
+  };
+
   function formatDate(dateStr: string) {
     return new Date(dateStr).toLocaleDateString("es-CL", {
       day: "2-digit",
@@ -1274,17 +1311,31 @@ export default function TpemsCourseDetail() {
         {/* ============ INFO TAB ============ */}
         {activeTab === "info" && (
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-            <div className="bg-gradient-to-r from-[#003366] to-[#004B87] px-6 py-8 sm:py-10">
+            <div className="relative bg-gradient-to-r from-[#003366] to-[#004B87] overflow-hidden">
+              {course.course_image && (
+                <>
+                  {/* Imagen del curso (Admin › Cursos › Editar › Imagen) */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={course.course_image}
+                    alt={course.course_title}
+                    className="absolute inset-y-0 right-0 h-full w-full sm:w-3/5 object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#003366] via-[#003366]/85 to-[#003366]/20" />
+                </>
+              )}
+              <div className={`relative px-6 ${course.course_image ? "py-12 sm:py-16" : "py-8 sm:py-10"}`}>
               <div className="flex flex-col sm:flex-row items-start gap-5">
                 <div className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center shrink-0">
                   <svg className="w-8 h-8 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                   </svg>
                 </div>
-                <div>
+                <div className="sm:max-w-[60%]">
                   <h2 className="text-xl font-bold text-white">{course.course_title}</h2>
-                  <p className="text-white/50 text-sm mt-1">{course.course_code}</p>
+                  <p className="text-white/60 text-sm mt-1">{course.course_code}</p>
                 </div>
+              </div>
               </div>
             </div>
             <div className="p-6">
@@ -1311,9 +1362,52 @@ export default function TpemsCourseDetail() {
                   </div>
                 </div>
               </div>
+              {/* Bienvenida */}
+              <div className="mb-6">
+                <h3 className="text-lg font-bold text-[#003366]">
+                  {welcomeName ? `Te damos la bienvenida, ${welcomeName}` : "Te damos la bienvenida"}
+                </h3>
+                <p className="text-sm text-gray-600 leading-relaxed mt-1.5">
+                  Gracias por capacitarte con ENAE Training. En este espacio encontrarás todo lo
+                  necesario para completar tu curso: el contenido, el material de apoyo, tus
+                  calificaciones y un canal directo con la escuela. Avanza a tu ritmo y, ante
+                  cualquier duda, escríbenos: estamos para acompañarte.
+                </p>
+              </div>
               {course.course_description && (
-                <p className="text-sm text-gray-600 leading-relaxed mb-6">{course.course_description}</p>
+                <div className="mb-6">
+                  <h3 className="text-sm font-bold text-[#003366] mb-1.5">Sobre este curso</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">{course.course_description}</p>
+                </div>
               )}
+              {/* Cómo funciona la plataforma */}
+              <div className="mb-6">
+                <h3 className="text-sm font-bold text-[#003366]">Cómo funciona la plataforma</h3>
+                <p className="text-sm text-gray-600 leading-relaxed mt-1.5 mb-3">
+                  El curso se organiza en las pestañas que ves arriba. Puedes entrar a cada
+                  sección desde ahí o tocando una de estas tarjetas:
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {tabs.filter((t) => t.key !== "info").map((t) => {
+                    const guide = TAB_GUIDE[t.key];
+                    if (!guide) return null;
+                    return (
+                      <button
+                        key={t.key}
+                        type="button"
+                        onClick={() => setActiveTab(t.key)}
+                        className="text-left bg-gray-50 hover:bg-blue-50 border border-gray-100 hover:border-[#0072CE]/40 rounded-xl px-4 py-3 transition"
+                      >
+                        <p className="text-sm font-semibold text-gray-800">
+                          <span className="mr-1.5" aria-hidden>{guide.icon}</span>
+                          {guide.title}
+                        </p>
+                        <p className="text-xs text-gray-600 leading-relaxed mt-1">{guide.text}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
               {isPresencial ? (
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="inline-flex items-center gap-2 bg-orange-50 border border-orange-200 text-orange-700 text-sm font-medium px-5 py-3 rounded-xl">
