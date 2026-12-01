@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-service";
 import { createSupabaseServer } from "@/lib/supabase-server";
+import { ensureAccessDeadline } from "@/lib/access-deadline-server";
 import { sendAdminExamNotification } from "@/lib/email";
 import { ensureFinalExamGradeItem } from "@/lib/examen-directo";
 
@@ -129,6 +130,18 @@ export async function POST(request: Request) {
 
       // Only create new attempt if we're not falling through to finalize
       if (action === "start") {
+        // Plazo del curso vencido: no se inician intentos nuevos (un intento
+        // ya en curso sí se puede terminar). El admin extiende el plazo por alumno.
+        if (registration_id) {
+          const access = await ensureAccessDeadline(registration_id);
+          if (access.expired) {
+            return NextResponse.json(
+              { error: "El plazo para completar este curso ya venció. Escribe a la escuela para solicitar una extensión." },
+              { status: 403 }
+            );
+          }
+        }
+
         // Count existing completed attempts
         const { count } = await supabaseAdmin
           .from("exam_attempts")

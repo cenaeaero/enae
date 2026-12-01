@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { formatAccessDeadline, daysUntilDeadline } from "@/lib/access-deadline";
 import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import KalturaPlayer from "@/components/KalturaPlayer";
@@ -153,6 +154,15 @@ export default function TpemsCourseDetail() {
   const [libraryDownloading, setLibraryDownloading] = useState<string | null>(null);
 
   const registrationId = params.id as string;
+  // Plazo para completar el curso (lo resuelve el servidor; fija el cierre en el primer ingreso)
+  const [access, setAccess] = useState<{ deadline: string | null; accessDays: number | null; expired: boolean } | null>(null);
+  useEffect(() => {
+    if (!registrationId) return;
+    fetch(`/api/acceso/plazo?registration_id=${registrationId}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && setAccess(d))
+      .catch(() => {});
+  }, [registrationId]);
 
   // Scroll to top when lesson changes
   useEffect(() => {
@@ -1176,9 +1186,14 @@ export default function TpemsCourseDetail() {
     );
   }
 
+  // Plazo vencido (y curso sin completar): se cierran los módulos y exámenes.
+  // La vista del admin (?admin_view=1) no se bloquea.
+  const accessExpired =
+    !!access?.expired && !courseCompleted && !isEgresado && searchParams.get("admin_view") !== "1";
+
   const tabs: { key: Tab; label: string }[] = [
     { key: "info", label: "Info" },
-    ...(visibleModules.length > 0 && visibleLessons.length > 0 && !isEgresado ? [{ key: "modules" as Tab, label: `Módulos (${visibleModules.length})` }] : []),
+    ...(visibleModules.length > 0 && visibleLessons.length > 0 && !isEgresado && !accessExpired ? [{ key: "modules" as Tab, label: `Módulos (${visibleModules.length})` }] : []),
     { key: "library", label: "Biblioteca" },
     { key: "grades", label: "Calificaciones" },
     { key: "evaluation", label: "Encuesta" },
@@ -1362,6 +1377,32 @@ export default function TpemsCourseDetail() {
                   </div>
                 </div>
               </div>
+              {/* Plazo del curso */}
+              {accessExpired ? (
+                <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3">
+                  <p className="text-sm font-semibold text-red-700">El plazo para completar este curso venció</p>
+                  <p className="text-sm text-red-700 mt-1">
+                    El curso cerró el {formatAccessDeadline(access?.deadline)}. Ya no puedes abrir los módulos ni
+                    rendir exámenes. Si necesitas más tiempo, solicita una extensión a la escuela desde la pestaña{" "}
+                    <button type="button" onClick={() => setActiveTab("messages")} className="underline font-medium">
+                      Mensajes
+                    </button>
+                    .
+                  </p>
+                </div>
+              ) : access?.deadline && !courseCompleted && !isEgresado ? (
+                <div className="mb-6 rounded-xl border border-orange-200 bg-orange-50 px-4 py-3">
+                  <p className="text-sm font-semibold text-orange-800">
+                    Cierre del curso: {formatAccessDeadline(access.deadline)}
+                  </p>
+                  <p className="text-sm text-orange-800 mt-1">
+                    {daysUntilDeadline(access.deadline) > 0
+                      ? `Te quedan ${daysUntilDeadline(access.deadline)} día(s).`
+                      : "El curso cierra hoy."}{" "}
+                    Completa todos los módulos y exámenes antes de esa fecha y hora; después el acceso se cierra.
+                  </p>
+                </div>
+              ) : null}
               {/* Bienvenida */}
               <div className="mb-6">
                 <h3 className="text-lg font-bold text-[#003366]">
@@ -1421,7 +1462,7 @@ export default function TpemsCourseDetail() {
                     </button>
                   )}
                 </div>
-              ) : modules.length > 0 && !isEgresado && (
+              ) : modules.length > 0 && !isEgresado && !accessExpired && (
                 courseCompleted ? (
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="inline-flex items-center gap-2 bg-green-100 text-green-700 text-sm font-semibold px-5 py-3 rounded-xl">
@@ -1651,7 +1692,7 @@ export default function TpemsCourseDetail() {
         )}
 
         {/* ============ MODULES TAB ============ */}
-        {activeTab === "modules" && visibleModules.length > 0 && !isEgresado && (() => {
+        {activeTab === "modules" && visibleModules.length > 0 && !isEgresado && !accessExpired && (() => {
           // Para presenciales: solo se ve el módulo del simulador. Reemplazamos
           // las referencias locales para que toda la navegación quede acotada.
           const modules = visibleModules;

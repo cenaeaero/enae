@@ -1,6 +1,7 @@
 import nodemailer from "nodemailer";
 import { isRichHtml, richToEmailHtml } from "@/lib/rich-text";
 import { type PracticeSite, studentSiteInfo, operationalLines } from "@/lib/practice-sites";
+import { formatAccessDeadline } from "@/lib/access-deadline";
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST || "smtp.gmail.com",
@@ -27,6 +28,10 @@ export type WelcomeCourseInfo = {
   description?: string | null;
   /** Imagen del curso (courses.image_url) */
   imageUrl?: string | null;
+  /** Plazo en días corridos para completar el curso (courses.access_days) */
+  accessDays?: number | null;
+  /** Cierre del curso para este alumno (registrations.access_deadline, ISO) */
+  accessDeadline?: string | null;
 };
 
 function welcomeEsc(v: string): string {
@@ -42,7 +47,21 @@ function welcomeCourseBlock(courseName: string, info?: WelcomeCourseInfo | null)
     ["Modalidad", info?.modality],
     ["Lugar", info?.location],
     ["Instructor", info?.instructor],
+    ["Plazo", info?.accessDays ? `${info.accessDays} dias corridos para completar el curso` : null],
   ];
+  // Aviso de cierre: con fecha exacta si el acceso ya esta habilitado; si no,
+  // solo el plazo (la fecha se fija al habilitarse el acceso).
+  const deadlineText = formatAccessDeadline(info?.accessDeadline);
+  const deadlineHtml = deadlineText
+    ? `<div style="background: #FFF7ED; border: 1px solid #FDBA74; border-radius: 8px; padding: 14px 16px; margin: 0 0 20px;">
+            <p style="margin: 0; color: #9A3412; font-size: 14px;"><strong>Cierre del curso: ${welcomeEsc(deadlineText)}</strong></p>
+            <p style="margin: 6px 0 0; color: #9A3412; font-size: 13px;">Debes completar todos los modulos y examenes antes de esa fecha y hora. Despues, el acceso al contenido y a los examenes se cierra.</p>
+          </div>`
+    : info?.accessDays
+      ? `<div style="background: #FFF7ED; border: 1px solid #FDBA74; border-radius: 8px; padding: 14px 16px; margin: 0 0 20px;">
+            <p style="margin: 0; color: #9A3412; font-size: 14px;"><strong>Tienes ${info.accessDays} dias corridos para completar el curso</strong>, contados desde que se habilita tu acceso. La fecha y hora exacta de cierre la veras en la pestana Info del curso.</p>
+          </div>`
+      : "";
   const rowsHtml = rows
     .filter(([, v]) => v && String(v).trim())
     .map(
@@ -71,6 +90,7 @@ function welcomeCourseBlock(courseName: string, info?: WelcomeCourseInfo | null)
             ${descShort ? `<p style="color: #374151; font-size: 14px; line-height: 1.5; margin: 12px 0 0;">${welcomeEsc(descShort)}</p>` : ""}
             </div>
           </div>
+          ${deadlineHtml}
           <p style="margin: 0 0 6px;"><strong>Como funciona la plataforma</strong></p>
           <ul style="color: #374151; font-size: 14px; line-height: 1.6; margin: 0 0 20px; padding-left: 20px;">
             <li><strong>Modulos:</strong> el contenido del curso en orden (lecciones, actividades y examenes). Tu avance se guarda automaticamente.</li>

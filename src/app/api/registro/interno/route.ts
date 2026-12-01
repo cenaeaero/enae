@@ -5,6 +5,7 @@ import { isFreeFee } from "@/lib/fees";
 import { normalizeOrganization } from "@/lib/organization";
 import { sendAdminRegistrationNotification, sendReturningStudentWelcome } from "@/lib/email";
 import { getWelcomeCourseInfo } from "@/lib/welcome-course-info";
+import { ensureAccessDeadline } from "@/lib/access-deadline-server";
 
 export async function POST(request: Request) {
   try {
@@ -165,11 +166,14 @@ export async function POST(request: Request) {
     // Bienvenida al alumno con la información del curso (antes no recibía nada).
     try {
       const welcome = await getWelcomeCourseInfo(courseId, resolvedSessionId);
+      // Curso gratuito: el acceso queda habilitado ya y se fija el cierre.
+      // Curso de pago: el cierre se fija al ingresar con el pago confirmado.
+      const accessDeadline = isFree ? (await ensureAccessDeadline(registration.id)).deadline : null;
       await sendReturningStudentWelcome(
         profile.email,
         `${profile.first_name} ${profile.last_name}`,
         welcome.title,
-        welcome.info,
+        { ...welcome.info, accessDeadline },
         !isFree
       );
     } catch (e) {

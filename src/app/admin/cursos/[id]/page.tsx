@@ -64,6 +64,9 @@ export default function EditCoursePage({
   // enviar la columna si la migración migration_curso_privado.sql no se ha aplicado.
   const [isPrivate, setIsPrivate] = useState(false);
   const [hasPrivateCol, setHasPrivateCol] = useState(false);
+  // Plazo en días para completar el curso ("" = sin límite). Requiere migration_plazo_curso.sql
+  const [accessDays, setAccessDays] = useState<number | "">("");
+  const [hasAccessDaysCol, setHasAccessDaysCol] = useState(false);
   const [apendiceCRequired, setApendiceCRequired] = useState(false);
   const [apendiceCHabilitationText, setApendiceCHabilitationText] = useState("");
   const [hasDgacCertificate, setHasDgacCertificate] = useState(false);
@@ -115,6 +118,8 @@ export default function EditCoursePage({
       setImageUrl(data.image_url || null);
       setIsActive(data.is_active);
       setHasPrivateCol("is_private" in data);
+      setHasAccessDaysCol("access_days" in data);
+      setAccessDays((data as any).access_days ?? "");
       setIsPrivate(!!(data as any).is_private);
       setApendiceCRequired(!!data.apendice_c_required);
       setApendiceCHabilitationText(data.apendice_c_habilitation_text || "");
@@ -186,6 +191,7 @@ export default function EditCoursePage({
         prerequisites: prerequisites.filter((p) => p.trim()),
         is_active: isActive,
         ...(hasPrivateCol ? { is_private: isPrivate } : {}),
+        ...(hasAccessDaysCol ? { access_days: accessDays === "" || accessDays <= 0 ? null : accessDays } : {}),
         apendice_c_required: apendiceCRequired,
         // Single source of truth: same habilitation text used by both
         // the Apéndice C document (point 1) and the DGAC certificate
@@ -849,6 +855,22 @@ export default function EditCoursePage({
               onChange={(e) => setMinAttendancePct(e.target.value ? parseInt(e.target.value) : 0)}
               className="w-28 py-2 px-3 border border-gray-300 rounded-lg text-sm" />
             <p className="text-xs text-gray-500 mt-1">Se usa en el reporte de <strong>Asistencia</strong> para marcar quién cumple el mínimo (ej. 90%).</p>
+          </div>
+
+          <div className="mt-5">
+            <label className="block text-sm font-medium text-gray-700 mb-1">Plazo para completar el curso (días corridos)</label>
+            <input type="number" min={1} value={accessDays} disabled={!hasAccessDaysCol}
+              placeholder="Sin límite"
+              onChange={(e) => setAccessDays(e.target.value ? parseInt(e.target.value) : "")}
+              className="w-36 py-2 px-3 border border-gray-300 rounded-lg text-sm disabled:bg-gray-100" />
+            <p className="text-xs text-gray-500 mt-1">
+              Ej. 30. El plazo corre desde que se habilita el acceso del alumno y cierra a las 23:59 (hora de Chile)
+              del último día. Al vencer, el alumno no puede abrir los módulos ni rendir exámenes. Déjalo vacío para
+              no poner límite. La extensión puntual se hace en la ficha de la inscripción del alumno.
+            </p>
+            {!hasAccessDaysCol && (
+              <p className="text-xs text-amber-800 mt-1">No disponible: falta ejecutar supabase/migration_plazo_curso.sql en Supabase.</p>
+            )}
           </div>
         </div>
 

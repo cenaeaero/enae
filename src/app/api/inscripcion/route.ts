@@ -5,6 +5,7 @@ import { normalizeOrganization } from "@/lib/organization";
 import { isFreeFee } from "@/lib/fees";
 import { validateId, formatRut, rutVariants } from "@/lib/rut";
 import { getWelcomeCourseInfo } from "@/lib/welcome-course-info";
+import { ensureAccessDeadline } from "@/lib/access-deadline-server";
 import crypto from "crypto";
 
 export async function POST(request: Request) {
@@ -208,6 +209,22 @@ export async function POST(request: Request) {
         // Correo de bienvenida: credenciales (alumno nuevo) o bienvenida con
         // la información del curso (alumno que ya tenía cuenta). Si falla, la
         // inscripción se mantiene y el error se informa al admin.
+        // Plazo del curso: el acceso queda habilitado ahora, así que se fija
+        // el cierre de este alumno y se informa en el correo.
+        let accessDeadline: string | null = null;
+        if (welcome.info.accessDays) {
+          const { data: newReg } = await supabaseAdmin
+            .from("registrations")
+            .select("id")
+            .eq("course_id", courseId)
+            .eq("email", email)
+            .order("created_at", { ascending: false })
+            .limit(1)
+            .maybeSingle();
+          if (newReg?.id) accessDeadline = (await ensureAccessDeadline(newReg.id)).deadline;
+        }
+        const welcomeInfo = { ...welcome.info, accessDeadline };
+
         try {
           const fullName = `${firstName} ${lastName}`;
           if (newPassword) {
@@ -226,10 +243,10 @@ export async function POST(request: Request) {
               fullName,
               welcome.title,
               isFreeFee(sessionFee),
-              welcome.info
+              welcomeInfo
             );
           } else {
-            await sendReturningStudentWelcome(email, fullName, welcome.title, welcome.info);
+            await sendReturningStudentWelcome(email, fullName, welcome.title, welcomeInfo);
           }
         } catch (e: any) {
           console.error("[inscripcion] fallo el correo de bienvenida", { email, err: e?.message });

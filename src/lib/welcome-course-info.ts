@@ -26,6 +26,7 @@ export async function getWelcomeCourseInfo(
       info.instructor = c.instructor_name ?? null;
       info.description = c.description ?? null;
       info.imageUrl = c.image_url ?? null;
+      info.accessDays = typeof c.access_days === "number" && c.access_days > 0 ? c.access_days : null;
     }
     let q = supabaseAdmin
       .from("sessions")

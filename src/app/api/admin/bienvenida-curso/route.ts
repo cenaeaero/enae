@@ -3,6 +3,8 @@ import { supabaseAdmin } from "@/lib/supabase-service";
 import { createSupabaseServer } from "@/lib/supabase-server";
 import { buildCourseWelcomeEmail, sendCourseWelcomeEmail } from "@/lib/email";
 import { getWelcomeCourseInfo } from "@/lib/welcome-course-info";
+import { ensureAccessDeadline } from "@/lib/access-deadline-server";
+import { computeAccessDeadline } from "@/lib/access-deadline";
 
 // Correo de bienvenida a los alumnos de un curso (Admin › Cursos › Bienvenida):
 //   GET  ?course_id=…                               → alumnos + vista previa del correo
@@ -57,6 +59,19 @@ async function loadStudents(courseId: string): Promise<Student[]> {
   return out;
 }
 
+/**
+ * Cierre que se muestra en la vista previa y en la prueba: el del primer alumno
+ * si ya lo tiene; si no, el que se le fijaría al enviar hoy. No guarda nada.
+ */
+async function sampleDeadline(student: Student | undefined, accessDays?: number | null): Promise<string | null> {
+  if (student) {
+    const { data } = await supabaseAdmin
+      .from("registrations").select("*").eq("id", student.registration_id).maybeSingle();
+    if (data?.access_deadline) return data.access_deadline;
+  }
+  return accessDays ? computeAccessDeadline(accessDays).toISOString() : null;
+}
+
 export async function GET(request: Request) {
   const auth = await requireAdmin();
   if (!auth.ok) return NextResponse.json({ error: auth.error }, { status: auth.status });
@@ -69,7 +84,7 @@ export async function GET(request: Request) {
   const preview = buildCourseWelcomeEmail({
     studentName: students[0]?.name || "Nombre del Alumno",
     courseName: welcome.title,
-    courseInfo: welcome.info,
+    courseInfo: { ...welcome.info, accessDeadline: await sampleDeadline(students[0], welcome.info.accessDays) },
   });
 
   return NextResponse.json({
@@ -96,7 +111,7 @@ export async function POST(request: Request) {
         subjectPrefix: "[PRUEBA] ",
         studentName: students[0]?.name || auth.firstName || "Nombre del Alumno",
         courseName: welcome.title,
-        courseInfo: welcome.info,
+        courseInfo: { ...welcome.info, accessDeadline: await sampleDeadline(students[0], welcome.info.accessDays) },
       });
       return NextResponse.json({ success: true, to: auth.email });
     }
@@ -112,11 +127,14 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: "Inscripción no encontrada en este curso" }, { status: 404 });
       }
       const welcome = await getWelcomeCourseInfo(courseId, reg.session_id);
+      // Fija el cierre del alumno si el curso tiene plazo y aún no tenía fecha
+      // (solo inscripciones confirmadas), y lo informa en el correo.
+      const access = await ensureAccessDeadline(reg.id);
       await sendCourseWelcomeEmail({
         to: reg.email,
         studentName: `${reg.first_name || ""} ${reg.last_name || ""}`.trim(),
         courseName: welcome.title,
-        courseInfo: welcome.info,
+        courseInfo: { ...welcome.info, accessDeadline: access.deadline },
         pendingPayment: reg.status === "pending",
       });
       return NextResponse.json({ success: true, to: reg.email });

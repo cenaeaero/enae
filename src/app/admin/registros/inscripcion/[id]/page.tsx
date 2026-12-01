@@ -6,6 +6,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { chileCities } from "@/data/chile-cities";
 import InstructorAssignmentPanel from "@/components/InstructorAssignmentPanel";
+import AccessDeadlineCard from "@/components/AccessDeadlineCard";
 
 type ProfileData = {
   first_name: string;
@@ -837,6 +838,8 @@ export default function RegistroDetailPage() {
       <div className="mb-6">
         <InstructorAssignmentPanel registrationId={id as string} />
       </div>
+
+      <AccessDeadlineCard registrationId={id as string} />
 
       {/* Grades & Progress */}
       <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
