@@ -3,7 +3,8 @@ import { supabaseAdmin } from "@/lib/supabase-service";
 import { createSupabaseServer } from "@/lib/supabase-server";
 import { isFreeFee } from "@/lib/fees";
 import { normalizeOrganization } from "@/lib/organization";
-import { sendAdminRegistrationNotification } from "@/lib/email";
+import { sendAdminRegistrationNotification, sendReturningStudentWelcome } from "@/lib/email";
+import { getWelcomeCourseInfo } from "@/lib/welcome-course-info";
 
 export async function POST(request: Request) {
   try {
@@ -159,6 +160,20 @@ export async function POST(request: Request) {
       );
     } catch (e) {
       console.error("Failed to send admin email (registro interno):", e);
+    }
+
+    // Bienvenida al alumno con la información del curso (antes no recibía nada).
+    try {
+      const welcome = await getWelcomeCourseInfo(courseId, resolvedSessionId);
+      await sendReturningStudentWelcome(
+        profile.email,
+        `${profile.first_name} ${profile.last_name}`,
+        welcome.title,
+        welcome.info,
+        !isFree
+      );
+    } catch (e) {
+      console.error("Failed to send student welcome (registro interno):", e);
     }
 
     return NextResponse.json({

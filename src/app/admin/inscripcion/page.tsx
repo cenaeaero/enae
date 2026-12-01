@@ -61,7 +61,7 @@ export default function AdminInscripcionPage() {
   const [students, setStudents] = useState<Student[]>([emptyStudent()]);
   const [submitting, setSubmitting] = useState(false);
   const [results, setResults] = useState<
-    { email: string; success: boolean; error?: string }[] | null
+    { email: string; success: boolean; error?: string; warning?: string }[] | null
   >(null);
   const [expandedRow, setExpandedRow] = useState<number | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -376,7 +376,7 @@ export default function AdminInscripcionPage() {
     setSubmitting(true);
     setResults(null);
 
-    const allResults: { email: string; success: boolean; error?: string }[] = [];
+    const allResults: { email: string; success: boolean; error?: string; warning?: string }[] = [];
 
     for (const courseId of courseIds) {
       const courseName = allCourses.find((c) => c.id === courseId)?.title || "";
@@ -416,6 +416,7 @@ export default function AdminInscripcionPage() {
           email: r.email,
           success: r.success,
           error: r.error ? `[${courseName}] ${r.error}` : undefined,
+          warning: r.warning || undefined,
         });
       });
     }
@@ -816,8 +817,8 @@ export default function AdminInscripcionPage() {
           <h2 className="text-sm font-semibold text-gray-800 mb-3">Resultados</h2>
           <div className="space-y-1">
             {results.map((r, idx) => (
-              <div key={idx} className={`text-sm px-3 py-2 rounded ${r.success ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"}`}>
-                {r.email}: {r.success ? "Inscrito correctamente" : r.error}
+              <div key={idx} className={`text-sm px-3 py-2 rounded ${!r.success ? "bg-red-50 text-red-700" : r.warning ? "bg-amber-50 text-amber-800" : "bg-green-50 text-green-700"}`}>
+                {r.email}: {r.success ? (r.warning ? `Inscrito, pero ${r.warning}` : "Inscrito correctamente — correo de bienvenida enviado") : r.error}
               </div>
             ))}
           </div>

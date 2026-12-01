@@ -4,6 +4,7 @@ import { sendStudentCredentials, sendReturningStudentWelcome } from "@/lib/email
 import { normalizeOrganization } from "@/lib/organization";
 import { isFreeFee } from "@/lib/fees";
 import { validateId, formatRut, rutVariants } from "@/lib/rut";
+import { getWelcomeCourseInfo } from "@/lib/welcome-course-info";
 import crypto from "crypto";
 
 export async function POST(request: Request) {
@@ -27,13 +28,18 @@ export async function POST(request: Request) {
       );
     }
 
-    const results: { email: string; success: boolean; error?: string }[] = [];
+    // warning: el alumno quedó inscrito, pero algo secundario falló (p. ej. el correo)
+    const results: { email: string; success: boolean; error?: string; warning?: string }[] = [];
+    const welcome = await getWelcomeCourseInfo(courseId, sessionId);
 
     for (const student of students) {
       try {
         const { firstName, lastName, email, rut, company: rawCompany } = student;
         const company = normalizeOrganization(rawCompany);
         let isReturningStudent = false;
+        // Credenciales a enviar una vez creada la inscripción (alumno nuevo)
+        let newPassword: string | null = null;
+        let emailWarning: string | undefined;
 
         // Validar RUT / identificador (obligatorio)
         const idCheck = validateId(rut);
@@ -108,45 +114,19 @@ export async function POST(request: Request) {
               const existing = users?.users?.find(
                 (u: any) => u.email === email
               );
-              if (existing) {
-                userId = existing.id;
-                isReturningStudent = true;
-              }
+              if (existing) userId = existing.id;
+              // La cuenta ya existía (aunque no tuviera perfil): su contraseña
+              // no cambió, así que recibe la bienvenida y no credenciales nuevas.
+              isReturningStudent = true;
             } else {
               results.push({ email, success: false, error: authError.message });
               continue;
             }
           }
 
-          // Only send credentials email for NEW students
-          if (!isReturningStudent) {
-            const { data: courseData } = await supabaseAdmin
-              .from("courses")
-              .select("title")
-              .eq("id", courseId)
-              .single();
-
-            let sessionFee: string | null = null;
-            if (sessionId) {
-              const { data: sessionData } = await supabaseAdmin
-                .from("sessions")
-                .select("fee")
-                .eq("id", sessionId)
-                .single();
-              sessionFee = sessionData?.fee ?? null;
-            }
-            const isFree = isFreeFee(sessionFee);
-
-            try {
-              await sendStudentCredentials(
-                email,
-                password,
-                `${firstName} ${lastName}`,
-                courseData?.title || "Curso ENAE",
-                isFree
-              );
-            } catch {}
-          }
+          // Alumno nuevo: las credenciales se envían más abajo, una vez creada
+          // la inscripción (así no llega un correo si la inscripción falla).
+          if (!isReturningStudent) newPassword = password;
         }
 
         // Si vino una empresa del wizard, prevalece sobre la del CSV/fila
@@ -225,24 +205,38 @@ export async function POST(request: Request) {
           continue;
         }
 
-        // Send welcome-back email for returning students
-        if (isReturningStudent) {
-          const { data: courseData } = await supabaseAdmin
-            .from("courses")
-            .select("title")
-            .eq("id", courseId)
-            .single();
-
-          try {
-            await sendReturningStudentWelcome(
+        // Correo de bienvenida: credenciales (alumno nuevo) o bienvenida con
+        // la información del curso (alumno que ya tenía cuenta). Si falla, la
+        // inscripción se mantiene y el error se informa al admin.
+        try {
+          const fullName = `${firstName} ${lastName}`;
+          if (newPassword) {
+            let sessionFee: string | null = null;
+            if (sessionId) {
+              const { data: sessionData } = await supabaseAdmin
+                .from("sessions")
+                .select("fee")
+                .eq("id", sessionId)
+                .single();
+              sessionFee = sessionData?.fee ?? null;
+            }
+            await sendStudentCredentials(
               email,
-              `${firstName} ${lastName}`,
-              courseData?.title || "Curso ENAE"
+              newPassword,
+              fullName,
+              welcome.title,
+              isFreeFee(sessionFee),
+              welcome.info
             );
-          } catch {}
+          } else {
+            await sendReturningStudentWelcome(email, fullName, welcome.title, welcome.info);
+          }
+        } catch (e: any) {
+          console.error("[inscripcion] fallo el correo de bienvenida", { email, err: e?.message });
+          emailWarning = `No se pudo enviar el correo de bienvenida (${e?.message || "error de envío"})`;
         }
 
-        results.push({ email, success: true });
+        results.push({ email, success: true, warning: emailWarning });
       } catch (err: any) {
         results.push({
           email: student.email,

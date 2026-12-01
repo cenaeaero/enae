@@ -16,12 +16,63 @@ const FROM = process.env.SMTP_USER || "escuela@enae.cl";
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "escuela@enae.cl";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
+/** Datos del curso que se informan al alumno en los correos de bienvenida. */
+export type WelcomeCourseInfo = {
+  code?: string | null;
+  duration?: string | null;
+  modality?: string | null;
+  dates?: string | null;
+  location?: string | null;
+  instructor?: string | null;
+  description?: string | null;
+};
+
+function welcomeEsc(v: string): string {
+  return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/** Ficha del curso + guía breve de la plataforma, para los correos de bienvenida. */
+function welcomeCourseBlock(courseName: string, info?: WelcomeCourseInfo | null): string {
+  const rows: [string, string | null | undefined][] = [
+    ["Código", info?.code],
+    ["Fechas", info?.dates],
+    ["Duración", info?.duration],
+    ["Modalidad", info?.modality],
+    ["Lugar", info?.location],
+    ["Instructor", info?.instructor],
+  ];
+  const rowsHtml = rows
+    .filter(([, v]) => v && String(v).trim())
+    .map(
+      ([k, v]) =>
+        `<tr><td style="padding: 4px 12px 4px 0; color: #6b7280; font-size: 14px; white-space: nowrap; vertical-align: top;">${k}</td><td style="padding: 4px 0; color: #111827; font-size: 14px;"><strong>${welcomeEsc(String(v))}</strong></td></tr>`
+    )
+    .join("");
+  const desc = (info?.description || "").trim();
+  const descShort = desc.length > 600 ? desc.slice(0, 600).replace(/\s+\S*$/, "") + "…" : desc;
+  return `
+          <div style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; margin: 20px 0;">
+            <h3 style="color: #003366; margin: 0 0 10px;">${welcomeEsc(courseName)}</h3>
+            ${rowsHtml ? `<table style="border-collapse: collapse;">${rowsHtml}</table>` : ""}
+            ${descShort ? `<p style="color: #374151; font-size: 14px; line-height: 1.5; margin: 12px 0 0;">${welcomeEsc(descShort)}</p>` : ""}
+          </div>
+          <p style="margin: 0 0 6px;"><strong>Como funciona la plataforma</strong></p>
+          <ul style="color: #374151; font-size: 14px; line-height: 1.6; margin: 0 0 20px; padding-left: 20px;">
+            <li><strong>Modulos:</strong> el contenido del curso en orden (lecciones, actividades y examenes). Tu avance se guarda automaticamente.</li>
+            <li><strong>Biblioteca:</strong> material de apoyo y documentos de consulta.</li>
+            <li><strong>Calificaciones:</strong> tus notas y, al aprobar, tu diploma.</li>
+            <li><strong>Encuesta:</strong> tu opinion sobre el curso.</li>
+            <li><strong>Mensajes:</strong> canal directo con la escuela y tu instructor.</li>
+          </ul>`;
+}
+
 export async function sendStudentCredentials(
   email: string,
   password: string,
   studentName: string,
   courseName: string,
-  isFree: boolean = false
+  isFree: boolean = false,
+  courseInfo?: WelcomeCourseInfo | null
 ) {
   const ctaText = isFree
     ? "Tu inscripcion esta confirmada. Ingresa al portal para comenzar el curso:"
@@ -39,7 +90,8 @@ export async function sendStudentCredentials(
         </div>
         <div style="padding: 30px; background: #f8f9fa;">
           <h2 style="color: #003366;">Hola ${studentName},</h2>
-          <p>Tu registro en el curso <strong>${courseName}</strong> ha sido recibido exitosamente.</p>
+          <p>Te damos la mas cordial bienvenida. Tu registro en el siguiente curso ha sido recibido exitosamente:</p>
+          ${welcomeCourseBlock(courseName, courseInfo)}
           <p>A continuacion tus credenciales de acceso al portal de alumnos:</p>
           <div style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; margin: 20px 0;">
             <p style="margin: 5px 0;"><strong>Email:</strong> ${email}</p>
@@ -153,7 +205,10 @@ ${ADMIN_EMAIL}
 export async function sendReturningStudentWelcome(
   email: string,
   studentName: string,
-  courseName: string
+  courseName: string,
+  courseInfo?: WelcomeCourseInfo | null,
+  /** true = el curso requiere pago antes de habilitar el acceso */
+  pendingPayment: boolean = false
 ) {
   await transporter.sendMail({
     from: `"ENAE Training" <${FROM}>`,
@@ -168,11 +223,10 @@ export async function sendReturningStudentWelcome(
         <div style="padding: 30px; background: #f8f9fa;">
           <h2 style="color: #003366;">Hola ${studentName},</h2>
           <p>Nos alegra que vuelvas a nuestras aulas. Te damos la mas cordial bienvenida a tu nuevo curso:</p>
-          <div style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center;">
-            <h3 style="color: #003366; margin: 0 0 5px;">${courseName}</h3>
-            <p style="color: #6b7280; margin: 0; font-size: 14px;">Este curso ha sido agregado a tu portal de alumnos</p>
-          </div>
-          <p>Accede con tus credenciales habituales — tu contrasena no ha cambiado:</p>
+          ${welcomeCourseBlock(courseName, courseInfo)}
+          <p>${pendingPayment
+            ? "El curso ya esta en tu portal de alumnos. Para habilitar el acceso al contenido, ingresa y completa el pago."
+            : "El curso ya esta disponible en tu portal de alumnos."} Accede con tus credenciales habituales — tu contrasena no ha cambiado:</p>
           <a href="${SITE_URL}/tpems/login" style="display: inline-block; background: #0072CE; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">Acceder al Portal</a>
           <p style="margin-top: 20px; color: #6b7280; font-size: 14px;">Si tienes dudas, contactanos en <a href="mailto:${ADMIN_EMAIL}">${ADMIN_EMAIL}</a></p>
         </div>
