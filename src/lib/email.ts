@@ -25,6 +25,8 @@ export type WelcomeCourseInfo = {
   location?: string | null;
   instructor?: string | null;
   description?: string | null;
+  /** Imagen del curso (courses.image_url) */
+  imageUrl?: string | null;
 };
 
 function welcomeEsc(v: string): string {
@@ -50,11 +52,24 @@ function welcomeCourseBlock(courseName: string, info?: WelcomeCourseInfo | null)
     .join("");
   const desc = (info?.description || "").trim();
   const descShort = desc.length > 600 ? desc.slice(0, 600).replace(/\s+\S*$/, "") + "…" : desc;
+  // Imagen del curso: solo URLs http(s); una ruta relativa se completa con el sitio
+  const rawImg = (info?.imageUrl || "").trim();
+  const imgSrc = /^https?:\/\//i.test(rawImg)
+    ? rawImg
+    : rawImg.startsWith("/")
+      ? `${SITE_URL}${rawImg}`
+      : "";
+  const imgHtml = imgSrc
+    ? `<img src="${imgSrc.replace(/"/g, "&quot;")}" alt="${welcomeEsc(courseName).replace(/"/g, "&quot;")}" width="560" style="display: block; width: 100%; max-width: 560px; height: auto; border-radius: 8px 8px 0 0;" />`
+    : "";
   return `
-          <div style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; margin: 20px 0;">
+          <div style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; margin: 20px 0; overflow: hidden;">
+            ${imgHtml}
+            <div style="padding: 20px;">
             <h3 style="color: #003366; margin: 0 0 10px;">${welcomeEsc(courseName)}</h3>
             ${rowsHtml ? `<table style="border-collapse: collapse;">${rowsHtml}</table>` : ""}
             ${descShort ? `<p style="color: #374151; font-size: 14px; line-height: 1.5; margin: 12px 0 0;">${welcomeEsc(descShort)}</p>` : ""}
+            </div>
           </div>
           <p style="margin: 0 0 6px;"><strong>Como funciona la plataforma</strong></p>
           <ul style="color: #374151; font-size: 14px; line-height: 1.6; margin: 0 0 20px; padding-left: 20px;">

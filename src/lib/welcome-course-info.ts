@@ -25,6 +25,7 @@ export async function getWelcomeCourseInfo(
       info.modality = c.modality ?? null;
       info.instructor = c.instructor_name ?? null;
       info.description = c.description ?? null;
+      info.imageUrl = c.image_url ?? null;
     }
     let q = supabaseAdmin
       .from("sessions")
