@@ -202,6 +202,64 @@ ${ADMIN_EMAIL}
   });
 }
 
+/**
+ * Correo de bienvenida a un curso para un alumno que ya tiene cuenta.
+ * returning = true  → alumno antiguo que se inscribe en un curso nuevo.
+ * returning = false → bienvenida general al curso (envío desde el panel).
+ */
+export function buildCourseWelcomeEmail(args: {
+  studentName: string;
+  courseName: string;
+  courseInfo?: WelcomeCourseInfo | null;
+  /** true = el curso requiere pago antes de habilitar el acceso */
+  pendingPayment?: boolean;
+  returning?: boolean;
+}): { subject: string; html: string } {
+  const { studentName, courseName, courseInfo, pendingPayment = false, returning = false } = args;
+  const subject = returning
+    ? `Bienvenido de vuelta a ENAE - Nuevo curso: ${courseName}`
+    : `Bienvenida al curso: ${courseName}`;
+  const intro = returning
+    ? "Nos alegra que vuelvas a nuestras aulas. Te damos la mas cordial bienvenida a tu nuevo curso:"
+    : "Te damos la mas cordial bienvenida. Ya estas inscrito en el siguiente curso de ENAE Training:";
+  const html = `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+        <div style="background: #003366; padding: 20px; text-align: center;">
+          <h1 style="color: white; margin: 0; font-size: 24px;">ENAE TPEMS</h1>
+          <p style="color: #93C5FD; margin: 5px 0 0; font-size: 12px;">Training Programme Electronic Management System</p>
+        </div>
+        <div style="padding: 30px; background: #f8f9fa;">
+          <h2 style="color: #003366;">Hola ${welcomeEsc(studentName)},</h2>
+          <p>${intro}</p>
+          ${welcomeCourseBlock(courseName, courseInfo)}
+          <p>${pendingPayment
+            ? "El curso ya esta en tu portal de alumnos. Para habilitar el acceso al contenido, ingresa y completa el pago."
+            : "El curso ya esta disponible en tu portal de alumnos."} Accede con tu correo y tu contrasena habitual:</p>
+          <a href="${SITE_URL}/tpems/login" style="display: inline-block; background: #0072CE; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">Acceder al Portal</a>
+          <p style="margin-top: 16px; color: #6b7280; font-size: 14px;">Si no recuerdas tu contrasena, usa la opcion "¿Olvidaste tu contrasena?" en la pagina de ingreso.</p>
+          <p style="margin-top: 8px; color: #6b7280; font-size: 14px;">Si tienes dudas, contactanos en <a href="mailto:${ADMIN_EMAIL}">${ADMIN_EMAIL}</a></p>
+        </div>
+        <div style="background: #001d3d; padding: 15px; text-align: center;">
+          <p style="color: #93C5FD; margin: 0; font-size: 12px;">Escuela de Navegacion Aerea | AOC 1521 DGAC | Certificada ISO 9001:2015</p>
+        </div>
+      </div>
+    `;
+  return { subject, html };
+}
+
+export async function sendCourseWelcomeEmail(
+  args: Parameters<typeof buildCourseWelcomeEmail>[0] & { to: string; subjectPrefix?: string }
+) {
+  const { subject, html } = buildCourseWelcomeEmail(args);
+  await transporter.sendMail({
+    from: `"ENAE Training" <${FROM}>`,
+    to: args.to,
+    replyTo: ADMIN_EMAIL,
+    subject: `${args.subjectPrefix || ""}${subject}`,
+    html,
+  });
+}
+
 export async function sendReturningStudentWelcome(
   email: string,
   studentName: string,
@@ -210,31 +268,13 @@ export async function sendReturningStudentWelcome(
   /** true = el curso requiere pago antes de habilitar el acceso */
   pendingPayment: boolean = false
 ) {
-  await transporter.sendMail({
-    from: `"ENAE Training" <${FROM}>`,
+  await sendCourseWelcomeEmail({
     to: email,
-    subject: `Bienvenido de vuelta a ENAE - Nuevo curso: ${courseName}`,
-    html: `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-        <div style="background: #003366; padding: 20px; text-align: center;">
-          <h1 style="color: white; margin: 0; font-size: 24px;">ENAE TPEMS</h1>
-          <p style="color: #93C5FD; margin: 5px 0 0; font-size: 12px;">Training Programme Electronic Management System</p>
-        </div>
-        <div style="padding: 30px; background: #f8f9fa;">
-          <h2 style="color: #003366;">Hola ${studentName},</h2>
-          <p>Nos alegra que vuelvas a nuestras aulas. Te damos la mas cordial bienvenida a tu nuevo curso:</p>
-          ${welcomeCourseBlock(courseName, courseInfo)}
-          <p>${pendingPayment
-            ? "El curso ya esta en tu portal de alumnos. Para habilitar el acceso al contenido, ingresa y completa el pago."
-            : "El curso ya esta disponible en tu portal de alumnos."} Accede con tus credenciales habituales — tu contrasena no ha cambiado:</p>
-          <a href="${SITE_URL}/tpems/login" style="display: inline-block; background: #0072CE; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">Acceder al Portal</a>
-          <p style="margin-top: 20px; color: #6b7280; font-size: 14px;">Si tienes dudas, contactanos en <a href="mailto:${ADMIN_EMAIL}">${ADMIN_EMAIL}</a></p>
-        </div>
-        <div style="background: #001d3d; padding: 15px; text-align: center;">
-          <p style="color: #93C5FD; margin: 0; font-size: 12px;">Escuela de Navegacion Aerea | AOC 1521 DGAC | Certificada ISO 9001:2015</p>
-        </div>
-      </div>
-    `,
+    studentName,
+    courseName,
+    courseInfo,
+    pendingPayment,
+    returning: true,
   });
 }
 

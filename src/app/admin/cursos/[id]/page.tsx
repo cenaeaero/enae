@@ -397,6 +397,12 @@ export default function EditCoursePage({
             Acceso a examen (QR)
           </Link>
           <Link
+            href={`/admin/cursos/${id}/bienvenida`}
+            className="px-3 py-2 text-sm bg-[#0072CE] text-white rounded-lg hover:bg-[#005BA1]"
+          >
+            Correo de bienvenida
+          </Link>
+          <Link
             href={`/admin/cursos/${id}/biblioteca`}
             className="px-3 py-2 text-sm bg-[#7B1FA2] text-white rounded-lg hover:bg-[#5E1582]"
           >
