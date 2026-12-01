@@ -1191,6 +1191,11 @@ export default function TpemsCourseDetail() {
   const accessExpired =
     !!access?.expired && !courseCompleted && !isEgresado && searchParams.get("admin_view") !== "1";
 
+  // En Módulos la página usa casi todo el ancho de la pantalla, para que las
+  // lecciones (video, láminas, HTML interactivo) se vean grandes; el resto de
+  // las pestañas mantiene un ancho de lectura cómodo.
+  const pageWidth = activeTab === "modules" ? "max-w-[1760px]" : "max-w-6xl";
+
   const tabs: { key: Tab; label: string }[] = [
     { key: "info", label: "Info" },
     ...(visibleModules.length > 0 && visibleLessons.length > 0 && !isEgresado && !accessExpired ? [{ key: "modules" as Tab, label: `Módulos (${visibleModules.length})` }] : []),
@@ -1263,7 +1268,7 @@ export default function TpemsCourseDetail() {
     <>
       {/* Course header */}
       <div className="bg-gradient-to-r from-[#003366] via-[#004B87] to-[#0072CE] text-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5">
+        <div className={`${pageWidth} mx-auto px-4 sm:px-6 py-5`}>
           <div className="flex items-center gap-4">
             <button
               onClick={() => router.push("/tpems")}
@@ -1302,7 +1307,7 @@ export default function TpemsCourseDetail() {
 
       {/* Tabs */}
       <div className="bg-white border-b border-gray-200 sticky top-0 z-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className={`${pageWidth} mx-auto px-4 sm:px-6`}>
           <div className="flex gap-1 overflow-x-auto scrollbar-hide -mb-px">
             {tabs.map((tab) => (
               <button
@@ -1322,7 +1327,7 @@ export default function TpemsCourseDetail() {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+      <div className={`${pageWidth} mx-auto px-4 sm:px-6 py-6`}>
         {/* ============ INFO TAB ============ */}
         {activeTab === "info" && (
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
