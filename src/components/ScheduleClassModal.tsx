@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { type PracticeSite, mapsUrlFor, scheduleWarnings } from "@/lib/practice-sites";
+import { type Availability } from "@/lib/practice-calendar";
+import AvailabilityNotice from "@/components/AvailabilityNotice";
 
 export type ScheduleFields = {
   city: string;
@@ -14,9 +16,11 @@ export type ScheduleFields = {
 
 // Ventana para programar la clase práctica (fecha, hora, lugar, mapa) de una o
 // varias asignaciones a la vez. La usan el admin y el instructor.
-export default function ScheduleClassModal({ count, initial, onCancel, onSave }: {
+export default function ScheduleClassModal({ count, initial, instructorEmail, assignmentIds, onCancel, onSave }: {
   count: number;
   initial?: Partial<ScheduleFields>;
+  instructorEmail?: string;    // instructor de la clase (si falta: el usuario conectado)
+  assignmentIds?: string[];    // asignaciones que se programan (no chocan consigo mismas)
   onCancel: () => void;
   onSave: (fields: ScheduleFields, notify: boolean) => Promise<void>;
 }) {
@@ -30,6 +34,7 @@ export default function ScheduleClassModal({ count, initial, onCancel, onSave }:
   const [notify, setNotify] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [avail, setAvail] = useState<Availability | null>(null);
 
   // Catálogo de lugares de práctica (si la migración no está, queda vacío y se escribe a mano)
   useEffect(() => {
@@ -53,6 +58,7 @@ export default function ScheduleClassModal({ count, initial, onCancel, onSave }:
 
   async function save() {
     if (!date) { setError("La fecha es requerida"); return; }
+    if (avail?.level === "ocupado" && !confirm(`⛔ ${avail.title}\n\n- ${avail.lines.join("\n- ")}\n\n¿Programar de todas formas?`)) return;
     if (warnings.length > 0 && !confirm(`Advertencias del lugar:\n\n- ${warnings.join("\n- ")}\n\n¿Programar de todas formas?`)) return;
     setSaving(true);
     setError("");
@@ -120,6 +126,11 @@ export default function ScheduleClassModal({ count, initial, onCancel, onSave }:
               {warnings.map((w) => <li key={w}>{w}</li>)}
             </ul>
           )}
+          <AvailabilityNotice
+            date={date} startTime={time} instructorEmail={instructorEmail}
+            siteId={siteId || null} locationName={locationName}
+            excludeIds={assignmentIds} adding={count} onChange={setAvail}
+          />
           <div>
             <label className="block text-xs text-gray-500 mb-1">Ciudad</label>
             <input type="text" placeholder="Ej: Antofagasta" value={city} onChange={(e) => { setCity(e.target.value); }}

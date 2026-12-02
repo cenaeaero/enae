@@ -38,6 +38,7 @@ const navSections: NavSection[] = [
   {
     section: "3 · Operaciones Prácticas",
     items: [
+      { href: "/admin/calendario-practicas", label: "Calendario de prácticas", icon: "🗓️" },
       { href: "/admin/instructores", label: "Instructores y clases", icon: "🧑‍🏫" },
       { href: "/admin/lugares-practica", label: "Lugares de práctica", icon: "📍" },
     ],

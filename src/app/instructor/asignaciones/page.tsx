@@ -221,6 +221,7 @@ export default function AsignacionesPage() {
         return (
           <ScheduleClassModal
             count={sel.size}
+            assignmentIds={Array.from(sel)}
             initial={{ city: first?.city || "", scheduled_date: first?.scheduled_date || "" }}
             onCancel={() => setShowSchedule(false)}
             onSave={async (fields: ScheduleFields, notify: boolean) => {

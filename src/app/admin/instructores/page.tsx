@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import NewRoleProfileModal from "@/components/NewRoleProfileModal";
 import ScheduleClassModal, { type ScheduleFields } from "@/components/ScheduleClassModal";
+import AvailabilityNotice from "@/components/AvailabilityNotice";
+import { type Availability } from "@/lib/practice-calendar";
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
 type Course = { id: string; title: string; code: string | null };
@@ -687,6 +689,8 @@ export default function AdminInstructoresPage() {
         return (
           <ScheduleClassModal
             count={selAsg.size}
+            instructorEmail={selected?.email}
+            assignmentIds={Array.from(selAsg)}
             initial={{ city: first?.city || "", scheduled_date: first?.scheduled_date || "" }}
             onCancel={() => setShowSchedule(false)}
             onSave={async (fields: ScheduleFields, notify: boolean) => {
@@ -739,6 +743,7 @@ function AssignStudentsModal({ instructor, courses, onClose, onDone }: {
   const [term, setTerm] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [avail, setAvail] = useState<Availability | null>(null);
 
   useEffect(() => {
     if (!courseId) { setStudents([]); setPicked(new Set()); return; }
@@ -766,6 +771,7 @@ function AssignStudentsModal({ instructor, courses, onClose, onDone }: {
 
   async function save() {
     if (picked.size === 0) { setError("Selecciona al menos un alumno"); return; }
+    if (kind !== "theoretical" && avail?.level === "ocupado" && !confirm(`⛔ ${avail.title}\n\n- ${avail.lines.join("\n- ")}\n\n¿Asignar de todas formas?`)) return;
     setSaving(true); setError("");
     let ok = 0, fail = 0;
     for (const regId of picked) {
@@ -842,6 +848,13 @@ function AssignStudentsModal({ instructor, courses, onClose, onDone }: {
                 className="w-full border border-gray-200 rounded px-3 py-2 text-sm" />
             </div>
           </div>
+
+          {kind !== "theoretical" && (
+            <AvailabilityNotice
+              date={date} startTime={startTime} instructorEmail={instructor.email}
+              locationName={locationName} adding={picked.size} onChange={setAvail}
+            />
+          )}
 
           {courseId && (
             <div className="border border-gray-200 rounded">
