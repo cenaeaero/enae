@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/auth-instructor";
 import { sendStudentCredentials } from "@/lib/email";
 import crypto from "crypto";
 import { changeStudentEmail } from "@/lib/cambiar-email";
+import { normalizeOrganization } from "@/lib/organization";
 
 // GET: lista todos los perfiles (server-side, bypass RLS)
 export async function GET() {
@@ -41,9 +42,40 @@ export async function PATCH(request: Request) {
     updates.email = next;
   }
 
+  // Si viene la organización: el vínculo con el maestro de empresas (company_id)
+  // debe seguir al texto. Antes solo cambiaba el texto y el alumno seguía
+  // figurando en la empresa anterior (ficha, supervisores, inscripción por empresa).
+  let companySync: { company_id: string | null; organization: string | null } | null = null;
+  if ("organization" in updates) {
+    const org = normalizeOrganization(updates.organization);
+    updates.organization = org;
+    const { data: cur } = await supabaseAdmin
+      .from("profiles").select("company_id, companies!profiles_company_id_fkey(name)").eq("id", id).maybeSingle();
+    const curCompany = (cur as any)?.companies;
+    const linkedName: string | null = (Array.isArray(curCompany) ? curCompany[0]?.name : curCompany?.name) || null;
+    if (linkedName !== org) {
+      let companyId: string | null = null;
+      if (org) {
+        const { data: co } = await supabaseAdmin.from("companies").select("id").eq("name", org).maybeSingle();
+        companyId = co?.id || null;
+      }
+      updates.company_id = companyId;
+      companySync = { company_id: companyId, organization: org };
+    }
+  }
+
   const { data, error } = await supabaseAdmin
     .from("profiles").update(updates).eq("id", id).select().single();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+  // Las inscripciones del alumno guardan su propia copia de la empresa
+  if (companySync && data?.email) {
+    const { error: regErr } = await supabaseAdmin
+      .from("registrations")
+      .update({ company_id: companySync.company_id, organization: companySync.organization, company: companySync.organization })
+      .eq("email", data.email);
+    if (regErr) console.error("No se pudo actualizar la empresa en las inscripciones:", regErr.message);
+  }
   return NextResponse.json({ profile: data, note });
 }
 
