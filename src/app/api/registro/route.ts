@@ -364,7 +364,7 @@ export async function POST(request: Request) {
     }
 
     try {
-      await sendAdminRegistrationNotification(studentName, email, courseName);
+      await sendAdminRegistrationNotification(studentName, email, courseName, isFree);
     } catch (e) {
       console.error("Failed to send admin email:", e);
     }

@@ -316,8 +316,13 @@ export async function sendReturningStudentWelcome(
 export async function sendAdminRegistrationNotification(
   studentName: string,
   studentEmail: string,
-  courseName: string
+  courseName: string,
+  /** true = curso gratuito: la inscripción queda confirmada sin pago */
+  isFree: boolean = false
 ) {
+  const statusBadge = isFree
+    ? `<span style="background: #D1FAE5; color: #065F46; padding: 2px 8px; border-radius: 10px; font-size: 13px;">Inscrito (curso gratuito)</span>`
+    : `<span style="background: #FEF3C7; color: #92400E; padding: 2px 8px; border-radius: 10px; font-size: 13px;">Pendiente de pago</span>`;
   await transporter.sendMail({
     from: `"ENAE Sistema" <${FROM}>`,
     to: ADMIN_EMAIL,
@@ -329,7 +334,7 @@ export async function sendAdminRegistrationNotification(
           <tr><td style="padding: 8px; border-bottom: 1px solid #eee; font-weight: bold;">Alumno:</td><td style="padding: 8px; border-bottom: 1px solid #eee;">${studentName}</td></tr>
           <tr><td style="padding: 8px; border-bottom: 1px solid #eee; font-weight: bold;">Email:</td><td style="padding: 8px; border-bottom: 1px solid #eee;">${studentEmail}</td></tr>
           <tr><td style="padding: 8px; border-bottom: 1px solid #eee; font-weight: bold;">Curso:</td><td style="padding: 8px; border-bottom: 1px solid #eee;">${courseName}</td></tr>
-          <tr><td style="padding: 8px; font-weight: bold;">Estado:</td><td style="padding: 8px;"><span style="background: #FEF3C7; color: #92400E; padding: 2px 8px; border-radius: 10px; font-size: 13px;">Pendiente de pago</span></td></tr>
+          <tr><td style="padding: 8px; font-weight: bold;">Estado:</td><td style="padding: 8px;">${statusBadge}</td></tr>
         </table>
         <p style="margin-top: 15px;"><a href="${SITE_URL}/admin/registros" style="color: #0072CE;">Ver en panel admin</a></p>
       </div>

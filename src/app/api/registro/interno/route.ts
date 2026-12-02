@@ -157,7 +157,8 @@ export async function POST(request: Request) {
       await sendAdminRegistrationNotification(
         studentName,
         profile.email,
-        course?.title || "Curso"
+        course?.title || "Curso",
+        isFree
       );
     } catch (e) {
       console.error("Failed to send admin email (registro interno):", e);
