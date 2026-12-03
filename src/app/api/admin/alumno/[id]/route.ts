@@ -158,7 +158,25 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     }
   }
 
+  // 13) Asistencia a clases sincrónicas e intentos de examen (para la bitácora)
+  let attendance: any[] = [];
+  let examAttempts: any[] = [];
+  if (regIds.length > 0) {
+    const { data: att } = await supabaseAdmin
+      .from("class_attendance")
+      .select("registration_id, status, notes, synchronous_classes(title, starts_at, scheduled_at)")
+      .in("registration_id", regIds);
+    attendance = att || [];
+    const { data: tries } = await supabaseAdmin
+      .from("exam_attempts")
+      .select("registration_id, status, score, attempt_number, completed_at")
+      .in("registration_id", regIds);
+    examAttempts = tries || [];
+  }
+
   return NextResponse.json({
+    attendance,
+    examAttempts,
     profile,
     dgacByReg,
     dgacRequiredRegIds,

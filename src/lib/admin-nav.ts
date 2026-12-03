@@ -27,6 +27,8 @@ const I = {
   clases: { href: "/admin/clases-sincronas", label: "Clases sincrónicas", icon: "🎥", counter: "clases_proximas", unit: "próximas" },
   diplomas: { href: "/admin/diplomas", label: "Diplomas", icon: "📜", counter: "diplomas", unit: "emitidos" },
   mensajes: { href: "/admin/mensajes", label: "Mensajes", icon: "💬" },
+  bitacora: { href: "/admin/bitacora", label: "Bitácora del alumno", icon: "📓" },
+  informe: { href: "/admin/informe-mandante", label: "Informe al mandante", icon: "📑" },
 } satisfies Record<string, NavItem>;
 
 export const NAV_SECTIONS: NavSection[] = [
@@ -67,6 +69,8 @@ export const NAV_SECTIONS: NavSection[] = [
       I.alumnos,
       { href: "/admin/empresas", label: "Empresas", icon: "🏢", counter: "empresas", unit: "empresas" },
       { href: "/admin/supervisores", label: "Supervisores", icon: "🧑‍💼", counter: "supervisores", unit: "supervisores" },
+      I.bitacora,
+      I.informe,
     ],
   },
   {
@@ -93,7 +97,7 @@ export const NAV_SECTIONS: NavSection[] = [
 ];
 
 /** Accesos de uso diario, primera fila de la portada. */
-export const HOME_ITEMS: NavItem[] = [I.bandeja, I.alumnos, I.inscripcion, I.pagos, I.cursos, I.clases, I.diplomas, I.mensajes];
+export const HOME_ITEMS: NavItem[] = [I.bandeja, I.alumnos, I.bitacora, I.inscripcion, I.pagos, I.cursos, I.clases, I.informe, I.diplomas, I.mensajes];
 
 /** Sección y página a las que pertenece una ruta (la coincidencia más larga gana). */
 export function locate(pathname: string): { section: NavSection; item: NavItem } | null {

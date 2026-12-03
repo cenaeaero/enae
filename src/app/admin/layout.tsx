@@ -116,7 +116,7 @@ export default function AdminLayout({
   return (
     <div className="flex flex-col min-h-screen">
       {/* Barra superior */}
-      <header className="bg-[#0b2a4a] text-white sticky top-0 z-40 shadow">
+      <header className="bg-[#0b2a4a] text-white sticky top-0 z-40 shadow print:hidden">
         <div className="flex items-center gap-3 px-4 lg:px-6 py-2">
           <Link href="/admin" className="shrink-0 leading-tight">
             <span className="block font-bold text-sm">ENAE</span>
@@ -226,8 +226,8 @@ export default function AdminLayout({
           {children}
         </main>
       ) : (
-        <main className="flex-1 bg-gray-50 p-4 sm:p-6 lg:p-8 overflow-auto">
-          <nav aria-label="Ubicación" className="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-1.5">
+        <main className="flex-1 bg-gray-50 p-4 sm:p-6 lg:p-8 overflow-auto print:bg-white print:p-0 print:overflow-visible">
+          <nav aria-label="Ubicación" className="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-1.5 print:hidden">
             <Link href="/admin" className="text-[#0072CE] hover:underline">← Inicio</Link>
             {here && (
               <>
