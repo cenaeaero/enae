@@ -96,49 +96,8 @@ export default function SupervisorAlumnoDetail({ params }: { params: Promise<{ i
     if (!d) return;
     setExportingPdf(true);
     try {
-      const { default: jsPDF } = await import("jspdf");
-      const doc = new jsPDF({ unit: "mm", format: "letter" });
-      const p = d.profile;
-      let y = 14;
-      doc.setFillColor(0, 51, 102).rect(0, 0, 216, 30, "F");
-      doc.setTextColor(255, 255, 255).setFontSize(16).text("ENAE · Informe Académico Detallado", 10, y); y = 22;
-      doc.setFontSize(9).text(`Generado: ${new Date().toLocaleDateString("es-CL")}`, 10, y);
-      doc.setTextColor(0, 0, 0);
-
-      y = 40;
-      doc.setFontSize(13).setFont("helvetica", "bold").text(`${p.last_name}, ${p.first_name}`, 10, y); y += 6;
-      doc.setFontSize(9).setFont("helvetica", "normal");
-      doc.text(`RUT/Pasaporte: ${p.rut || "—"}    Folio Alumno: ${p.folio_enae || "—"}`, 10, y); y += 5;
-      doc.text(`Email: ${p.email}    Tel: ${p.phone || "—"}`, 10, y); y += 5;
-      doc.text(`Empresa: ${p.companies?.name || p.organization || "—"}    Cargo: ${p.job_title || "—"}`, 10, y); y += 8;
-
-      for (const r of d.registrations || []) {
-        if (y > 230) { doc.addPage(); y = 20; }
-        const dipl = (d.diplomas || []).find((x: any) => x.registration_id === r.id);
-        const acc = d.accessByReg[r.id] || { count: 0, last: null };
-        const grades = d.gradesByReg[r.id] || [];
-        const modules = d.modulesByCourse[r.course_id] || [];
-        const progress = d.progressByReg[r.id] || [];
-        const completedMods = progress.filter((p: any) => p.status === "completed").length;
-
-        doc.setFont("helvetica", "bold").setFontSize(10).text(`• ${r.courses?.title || "Curso"} ${r.courses?.code ? `(${r.courses.code})` : ""}`, 10, y); y += 4;
-        doc.setFont("helvetica", "normal").setFontSize(8);
-        doc.text(`  Folio Cert: ${r.folio_enae || "—"}   Estado: ${STATUS_LABELS[r.status] || r.status}   Modalidad: ${r.delivery_mode || "—"}`, 10, y); y += 4;
-        doc.text(`  Sesión: ${r.sessions?.dates || "—"}   Nota final: ${r.final_score != null ? r.final_score + "%" : "—"}`, 10, y); y += 4;
-        doc.text(`  Accesos: ${acc.count}   Último: ${fmtDate(acc.last)}   Avance módulos: ${completedMods}/${modules.length}`, 10, y); y += 4;
-        if (dipl) { doc.text(`  Diploma: ${dipl.verification_code} (${fmtDate(dipl.issued_date)})`, 10, y); y += 4; }
-        if (grades.length > 0) {
-          doc.setFont("helvetica", "italic").text("  Calificaciones:", 10, y); y += 4;
-          doc.setFont("helvetica", "normal");
-          for (const g of grades) {
-            if (y > 260) { doc.addPage(); y = 20; }
-            doc.text(`    · ${g.grade_items?.name || "—"}: ${g.score ?? "—"}${g.score != null ? "%" : ""}`, 10, y); y += 3.5;
-          }
-        }
-        y += 3;
-      }
-      doc.setFontSize(7).setTextColor(150).text("Informe académico · ENAE Training", 10, 280);
-      doc.save(`Informe_${p.last_name}_${p.first_name}.pdf`);
+      const { descargarInformeAcademico } = await import("@/lib/informe-academico-pdf");
+      await descargarInformeAcademico(d, { detalle: true });
     } finally { setExportingPdf(false); }
   }
 

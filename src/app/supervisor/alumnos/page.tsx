@@ -91,51 +91,15 @@ export default function SupervisorAlumnosPage() {
   }, [regs, q, fStatus, sort]);
 
   // Resolver profile.id desde email (necesario para /api/supervisor/alumno/[id])
-  async function exportPdfFor(email: string, firstName: string, lastName: string) {
+  async function exportPdfFor(email: string) {
     setExporting(email);
     try {
-      // Busca profile_id por email
-      const profRes = await fetch(`/api/supervisor/dashboard`).then(r => r.json());
-      // shortcut: el dossier por id devuelve todo via /api/supervisor/alumno/[id]
-      // pero no tenemos profile_id en regs. Le vamos a pedir buscar por email mediante un endpoint dedicado:
-      // Aprovechamos: el dossier API usa el profile.id, lo buscamos en supabase via fetch wrapper:
+      // El dossier se pide por profile.id; se resuelve primero desde el email.
       const lookup = await fetch(`/api/supervisor/alumno/by-email?email=${encodeURIComponent(email)}`).then(r => r.json()).catch(() => null);
       if (!lookup?.profile?.id) { alert("No se encontró el perfil"); return; }
       const dossier = await fetch(`/api/supervisor/alumno/${lookup.profile.id}`).then(r => r.json());
-      const { default: jsPDF } = await import("jspdf");
-      const doc = new jsPDF({ unit: "mm", format: "letter" });
-      const p = dossier.profile;
-
-      doc.setFillColor(0, 51, 102);
-      doc.rect(0, 0, 216, 30, "F");
-      doc.setTextColor(255, 255, 255);
-      doc.setFontSize(16).text("ENAE · Informe Académico", 10, 14);
-      doc.setFontSize(9).text(`Generado: ${new Date().toLocaleDateString("es-CL")}`, 10, 22);
-      doc.setTextColor(0, 0, 0);
-
-      let y = 40;
-      doc.setFontSize(13).setFont("helvetica", "bold").text(`${p.last_name}, ${p.first_name}`, 10, y); y += 6;
-      doc.setFontSize(9).setFont("helvetica", "normal");
-      doc.text(`RUT/Pasaporte: ${p.rut || "—"}    Folio: ${p.folio_enae || "—"}    Email: ${p.email}`, 10, y); y += 5;
-      doc.text(`Empresa: ${p.companies?.name || p.organization || "—"}`, 10, y); y += 8;
-
-      doc.setFont("helvetica", "bold").setFontSize(11).text("Cursos realizados", 10, y); y += 6;
-      doc.setFont("helvetica", "normal").setFontSize(8);
-
-      for (const r of dossier.registrations || []) {
-        if (y > 240) { doc.addPage(); y = 20; }
-        const dipl = (dossier.diplomas || []).find((d: any) => d.registration_id === r.id);
-        doc.setFont("helvetica", "bold").text(`• ${r.courses?.title || "Curso"} ${r.courses?.code ? `(${r.courses.code})` : ""}`, 10, y); y += 4;
-        doc.setFont("helvetica", "normal");
-        doc.text(`  Folio Certificado: ${r.folio_enae || "—"}   Modalidad: ${r.delivery_mode || "—"}   Sesión: ${r.sessions?.dates || "—"}`, 10, y); y += 4;
-        doc.text(`  Estado: ${STATUS_LABELS[r.status] || r.status}   Nota final: ${r.final_score != null ? r.final_score + "%" : "—"}`, 10, y); y += 4;
-        if (dipl) { doc.text(`  Diploma: ${dipl.verification_code} (${fmtDate(dipl.issued_date)})`, 10, y); y += 4; }
-        y += 3;
-      }
-
-      doc.setFontSize(7).setTextColor(150);
-      doc.text("Informe académico · ENAE Training", 10, 280);
-      doc.save(`Informe_${lastName}_${firstName}.pdf`);
+      const { descargarInformeAcademico } = await import("@/lib/informe-academico-pdf");
+      await descargarInformeAcademico(dossier);
     } finally {
       setExporting(null);
     }
@@ -215,9 +179,9 @@ export default function SupervisorAlumnosPage() {
                         if (data.profile?.id) window.location.href = `/supervisor/alumno/${data.profile.id}`;
                       }}
                       className="text-xs text-[#0072CE] hover:underline cursor-pointer">Ver ficha</a>
-                    <button onClick={() => exportPdfFor(r.email, r.first_name, r.last_name)} disabled={exporting === r.email}
+                    <button onClick={() => exportPdfFor(r.email)} disabled={exporting === r.email}
                       className="text-xs text-[#0072CE] hover:underline">
-                      {exporting === r.email ? "Generando…" : "PDF rápido"}
+                      {exporting === r.email ? "Generando…" : "Informe PDF"}
                     </button>
                   </td>
                 </tr>
