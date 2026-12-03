@@ -25,6 +25,7 @@ export type InformeOpts = {
   logo?: string | null;
   firma?: string | null;
   acreditacion?: string | null;
+  dgac?: string | null;
   fecha?: Date;
 };
 
@@ -60,7 +61,7 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
   const pw = doc.internal.pageSize.getWidth();
   const ph = doc.internal.pageSize.getHeight();
   const mx = 25;
-  const top = 44;
+  const top = 68;
   const bottom = ph - 24;
   const width = pw - mx * 2;
   const hoy = opts.fecha || new Date();
@@ -76,8 +77,7 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
     doc.setFont("helvetica", "normal").setFontSize(9).setTextColor(...GRAY);
     doc.text("Gerencia de Operaciones Aéreas y Oficina Académica", tx, 21.5);
     doc.text("Av. Providencia 1017, Of. 41, Providencia, Santiago", tx, 25.8);
-    doc.setFont("helvetica", "bold").setFontSize(7.6).setTextColor(...NAVY);
-    doc.text(CERT_DGAC, tx, 30.6);
+    doc.text("escuela@enae.cl · www.enae.cl", tx, 30.1);
     // Acreditación ISO (sellos UAF / IAF) a la derecha
     const aw = 36;
     if (opts.acreditacion) {
@@ -87,6 +87,18 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
     doc.text(CERT_ISO, pw - mx - aw / 2, opts.acreditacion ? 27.6 : 21.5, { align: "center" });
     doc.setDrawColor(...NAVY).setLineWidth(0.6).line(mx, 35, pw - mx, 35);
     doc.setLineWidth(0.15).line(mx, 36.2, pw - mx, 36.2);
+    // Franja destacada: certificación DGAC con su logo
+    const fy = 39.2, fh = 19;
+    doc.setFillColor(236, 241, 248).setDrawColor(...NAVY).setLineWidth(0.25);
+    doc.roundedRect(mx, fy, pw - mx * 2, fh, 1.2, 1.2, "FD");
+    doc.setFillColor(...NAVY).rect(mx, fy, 1.6, fh, "F");
+    const lh = fh - 2.4, lw = lh * 364 / 549;
+    if (opts.dgac) {
+      try { doc.addImage(opts.dgac, "PNG", mx + 5, fy + 1.2, lw, lh); } catch { /* sin logo DGAC */ }
+    }
+    const fx = mx + 5 + (opts.dgac ? lw + 5 : 0);
+    doc.setFont("helvetica", "bold").setFontSize(12).setTextColor(...NAVY);
+    doc.text(CERT_DGAC, fx, fy + fh / 2 + 1.5);
   }
 
   function nuevaPagina() {
@@ -326,12 +338,13 @@ async function dataUrl(src: string): Promise<string | null> {
 /** Genera y descarga el informe en el navegador. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function descargarInformeAcademico(dossier: any, opts: { detalle?: boolean } = {}) {
-  const [logo, firma, acreditacion] = await Promise.all([
+  const [logo, firma, acreditacion, dgac] = await Promise.all([
     dataUrl("/img/logo-enae.png"),
     dataUrl(encodeURI("/img/Firma Vivian García.png")),
     dataUrl("/img/acreditacion-iso-uaf-iaf.png"),
+    dataUrl("/img/logo-dgac.png"),
   ]);
-  const doc = buildInformeAcademico(dossier, { ...opts, logo, firma, acreditacion });
+  const doc = buildInformeAcademico(dossier, { ...opts, logo, firma, acreditacion, dgac });
   const p = dossier.profile || {};
   doc.save(`Informe_Academico_${p.last_name || ""}_${p.first_name || ""}.pdf`.replace(/\s+/g, "_"));
 }
