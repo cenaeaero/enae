@@ -10,6 +10,9 @@ export const FIRMANTE = {
   institucion: "Escuela de Navegación Aérea",
 };
 
+export const DIRECCION = "Escuela de Navegación Aérea · Av. Providencia 1017, Of. 41, Providencia, Santiago";
+export const OPERACIONES = "Operaciones: Aeródromo Eulogio Sánchez, Tobalaba (SCTB)";
+
 type Seg = { t: string; b?: boolean };
 
 export type InformeOpts = {
@@ -68,7 +71,7 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
     doc.text("ESCUELA DE NAVEGACIÓN AÉREA", tx, 19);
     doc.setFont("helvetica", "normal").setFontSize(9).setTextColor(...GRAY);
     doc.text("Gerencia de Operaciones Aéreas y Oficina Académica", tx, 24.5);
-    doc.text("ENAE · Santiago de Chile", tx, 29);
+    doc.text("Av. Providencia 1017, Of. 41, Providencia, Santiago", tx, 29);
     doc.setDrawColor(...NAVY).setLineWidth(0.6).line(mx, 35, pw - mx, 35);
     doc.setLineWidth(0.15).line(mx, 36.2, pw - mx, 36.2);
   }
@@ -83,8 +86,8 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
   }
 
   /** Párrafo con tramos en negrita, ajustado al ancho. */
-  function parrafo(segs: Seg[], x: number, maxW: number, size = 10.5, lh = 5.6) {
-    doc.setFontSize(size).setTextColor(...INK);
+  function parrafo(segs: Seg[], x: number, maxW: number, size = 10.5, lh = 5.6, color = INK) {
+    doc.setFontSize(size).setTextColor(...color);
     const words: { w: string; b: boolean; width: number; glue: boolean }[] = [];
     for (const s of segs) {
       const parts = s.t.split(/(\s+)/).filter((p) => p.length > 0);
@@ -99,14 +102,20 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
     const space = doc.getTextWidth(" ");
     let line: typeof words = [];
     let lineW = 0;
-    const flush = () => {
+    const flush = (ultima = false) => {
       if (!line.length) return;
       espacio(lh);
+      doc.setFontSize(size).setTextColor(...color);
+      // Justificado: el sobrante de la línea se reparte entre los espacios
+      // (la última línea del párrafo queda alineada a la izquierda).
+      const huecos = line.filter((wd, i) => i < line.length - 1 && !wd.glue).length;
+      const ancho = line.reduce((t, wd) => t + wd.width, 0) + huecos * space;
+      const extra = !ultima && huecos > 0 ? Math.max(0, maxW - ancho) / huecos : 0;
       let cx = x;
       line.forEach((wd, i) => {
         doc.setFont("helvetica", wd.b ? "bold" : "normal");
         doc.text(wd.w, cx, y);
-        cx += wd.width + (wd.glue && i < line.length - 1 ? 0 : space);
+        cx += wd.width + (wd.glue && i < line.length - 1 ? 0 : space + extra);
       });
       y += lh;
       line = []; lineW = 0;
@@ -122,7 +131,7 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
       lineW += (line.length ? space : 0) + gw;
       line.push(...grupo);
     }
-    flush();
+    flush(true);
     doc.setFont("helvetica", "normal");
   }
 
@@ -150,8 +159,6 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
     .sort((a, b) => (Date.parse(fin(a) || a.created_at) || 0) - (Date.parse(fin(b) || b.created_at) || 0));
   const enCurso = regs.filter((r) => r.status === "confirmed")
     .sort((a, b) => (Date.parse(a.created_at) || 0) - (Date.parse(b.created_at) || 0));
-  const pendientes = regs.filter((r) => r.status === "pending")
-    .sort((a, b) => (Date.parse(a.created_at) || 0) - (Date.parse(b.created_at) || 0));
 
   // ------------------------------------------------------------ documento
   membrete();
@@ -176,7 +183,7 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
   let n = 0;
   const numW = 9;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  function curso(r: any, tipo: "aprobado" | "curso" | "pendiente") {
+  function curso(r: any, tipo: "aprobado" | "curso") {
     n++;
     espacio(14);
     const c = r.courses || {};
@@ -234,15 +241,9 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
         sub.push("Calificaciones: " + grades.map((g) => `${g.grade_items?.name || "Evaluación"} ${nota(g.score) || "—"}`).join("; ") + ".");
       }
     }
-    doc.setFont("helvetica", "normal").setFontSize(9).setTextColor(...GRAY);
-    for (const s of sub) {
-      for (const l of doc.splitTextToSize(s, width - numW) as string[]) {
-        espacio(4.6);
-        doc.setFont("helvetica", "normal").setFontSize(9).setTextColor(...GRAY);
-        doc.text(l, mx + numW, y - 0.6);
-        y += 4.6;
-      }
-    }
+    y -= 0.6;
+    for (const s of sub) parrafo([{ t: s }], mx + numW, width - numW, 9, 4.6, GRAY);
+    y += 0.6;
     y += 3.2;
   }
 
@@ -254,12 +255,7 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
     titulo(`${aprobados.length ? "II" : "I"}. CURSOS EN DESARROLLO`);
     enCurso.forEach((r) => curso(r, "curso"));
   }
-  if (pendientes.length) {
-    const num = ["I", "II", "III"][(aprobados.length ? 1 : 0) + (enCurso.length ? 1 : 0)];
-    titulo(`${num}. INSCRIPCIONES PENDIENTES DE INICIO`);
-    pendientes.forEach((r) => curso(r, "pendiente"));
-  }
-  if (!aprobados.length && !enCurso.length && !pendientes.length) {
+  if (!aprobados.length && !enCurso.length) {
     parrafo([{ t: "A la fecha no registra cursos vigentes en esta institución." }], mx, width);
   }
 
@@ -294,8 +290,8 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
     doc.setPage(i);
     doc.setDrawColor(...NAVY).setLineWidth(0.2).line(mx, ph - 17, pw - mx, ph - 17);
     doc.setFont("helvetica", "normal").setFontSize(7.5).setTextColor(...NAVY);
-    doc.text("Escuela de Navegación Aérea · Aeródromo Eulogio Sánchez, Tobalaba · Santiago, Chile", pw / 2, ph - 12.5, { align: "center" });
-    doc.text(`escuela@enae.cl · www.enae.cl · Página ${i} de ${total}`, pw / 2, ph - 9, { align: "center" });
+    doc.text(DIRECCION, pw / 2, ph - 12.5, { align: "center" });
+    doc.text(`${OPERACIONES} · escuela@enae.cl · www.enae.cl · Página ${i} de ${total}`, pw / 2, ph - 9, { align: "center" });
   }
   return doc;
 }
