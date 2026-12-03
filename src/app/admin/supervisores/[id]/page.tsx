@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, use } from "react";
 import Link from "next/link";
+import { SUPERVISOR_SLOTS } from "@/lib/supervisor-limits";
 
 type Profile = {
   id: string;
@@ -254,9 +255,7 @@ export default function AdminSupervisorDetailPage({
               onChange={(e) => setNewSlot(Number(e.target.value))}
               className="py-1.5 px-2 border border-gray-300 rounded text-sm"
             >
-              <option value={1}>Slot 1</option>
-              <option value={2}>Slot 2</option>
-              <option value={3}>Slot 3</option>
+              {SUPERVISOR_SLOTS.map((n) => <option key={n} value={n}>Slot {n}</option>)}
             </select>
             <button
               onClick={assignCompany}

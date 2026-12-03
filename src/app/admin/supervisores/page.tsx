@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { MAX_SUPERVISORS, SUPERVISOR_SLOTS } from "@/lib/supervisor-limits";
 
 // Workspace de supervisores estilo Dynamics: panel maestro (lista) + ficha con
 // pestañas. Al asociar una empresa, el supervisor ve automáticamente a TODOS
@@ -109,11 +110,11 @@ export default function AdminSupervisoresPage() {
 
   async function asociarEmpresa(companyId: string) {
     if (!companyId || !selected) return;
-    // Primer slot libre (máx 3 supervisores por empresa)
+    // Primer slot libre (tope de supervisores por empresa)
     const res = await fetch(`/api/admin/company-supervisors?company_id=${companyId}`).then((r) => r.json());
     const ocupados = new Set((res.supervisors || []).map((s: any) => s.slot));
-    const slot = [1, 2, 3].find((n) => !ocupados.has(n));
-    if (!slot) { setMessage("Error: esa empresa ya tiene 3 supervisores (máximo)."); return; }
+    const slot = SUPERVISOR_SLOTS.find((n) => !ocupados.has(n));
+    if (!slot) { setMessage(`Error: esa empresa ya tiene ${MAX_SUPERVISORS} supervisores (máximo).`); return; }
 
     const post = await fetch("/api/admin/company-supervisors", {
       method: "POST",
@@ -375,13 +376,13 @@ function NewSupervisorModal({ companies, onClose, onDone }: {
     if (!res.ok) { setError(data.error || "No se pudo crear el perfil"); setSaving(false); return; }
     const profileId = data.profile?.id;
 
-    // 2) Asociarlo a la empresa en el primer cupo libre (máx. 3 por empresa)
+    // 2) Asociarlo a la empresa en el primer cupo libre (tope por empresa)
     const sup = await fetch(`/api/admin/company-supervisors?company_id=${companyId}`).then((r) => r.json());
     const ocupados = new Set((sup.supervisors || []).map((s: any) => s.slot));
     const yaEsta = (sup.supervisors || []).some((s: any) => s.profile_id === profileId);
     if (!yaEsta) {
-      const slot = [1, 2, 3].find((n) => !ocupados.has(n));
-      if (!slot) { setError("Esa empresa ya tiene 3 supervisores (máximo)."); setSaving(false); return; }
+      const slot = SUPERVISOR_SLOTS.find((n) => !ocupados.has(n));
+      if (!slot) { setError(`Esa empresa ya tiene ${MAX_SUPERVISORS} supervisores (máximo).`); setSaving(false); return; }
       const link = await fetch("/api/admin/company-supervisors", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

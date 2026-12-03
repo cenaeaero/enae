@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { Company } from "@/components/CompanyPicker";
+import { MAX_SUPERVISORS, SUPERVISOR_SLOTS } from "@/lib/supervisor-limits";
 
 export default function AdminEmpresasPage() {
   const [companies, setCompanies] = useState<Company[]>([]);
@@ -221,10 +222,10 @@ function SupervisorsBlock({ companyId }: { companyId: string }) {
 
   return (
     <div className="border-t border-gray-100 pt-3">
-      <p className="text-xs font-medium text-gray-500 mb-2">Supervisores (máx. 3)</p>
+      <p className="text-xs font-medium text-gray-500 mb-2">Supervisores (máx. {MAX_SUPERVISORS})</p>
       {err && <p className="text-xs text-red-600 mb-2">{err}</p>}
       <div className="space-y-2">
-        {[1, 2, 3].map((slot) => {
+        {SUPERVISOR_SLOTS.map((slot) => {
           const s = bySlot[slot];
           if (s) {
             return (

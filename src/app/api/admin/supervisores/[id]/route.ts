@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-service";
 import { requireAdmin } from "@/lib/auth-instructor";
+import { MAX_SUPERVISORS, SUPERVISOR_SLOTS, slotErrorMessage } from "@/lib/supervisor-limits";
 
 // Detalle de un supervisor (profile_id):
 //   - perfil
@@ -83,8 +84,8 @@ export async function POST(
   const { id: profileId } = await ctx.params;
   const body = await request.json();
   const { company_id, slot } = body;
-  if (!company_id || ![1, 2, 3].includes(Number(slot))) {
-    return NextResponse.json({ error: "company_id y slot(1..3) requeridos" }, { status: 400 });
+  if (!company_id || !SUPERVISOR_SLOTS.includes(Number(slot))) {
+    return NextResponse.json({ error: `company_id y slot(1..${MAX_SUPERVISORS}) requeridos` }, { status: 400 });
   }
 
   // Limpia ocupación previa del slot en esa empresa, y dup. del mismo profile
@@ -96,6 +97,6 @@ export async function POST(
     .insert({ company_id, profile_id: profileId, slot: Number(slot) })
     .select("id, slot, company_id")
     .single();
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) return NextResponse.json({ error: slotErrorMessage(error) }, { status: 500 });
   return NextResponse.json({ link: data });
 }

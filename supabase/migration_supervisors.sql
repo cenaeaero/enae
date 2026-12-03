@@ -1,6 +1,6 @@
 -- =============================================================================
 -- Portal del Supervisor de Empresa
--- - Hasta 3 supervisores por empresa
+-- - Hasta 3 supervisores por empresa (5 desde migration_supervisors_max5.sql)
 -- - Cada uno tiene un profile.role = 'supervisor'
 -- =============================================================================
 

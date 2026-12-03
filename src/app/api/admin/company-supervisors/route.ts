@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-service";
 import { requireAdmin } from "@/lib/auth-instructor";
+import { MAX_SUPERVISORS, SUPERVISOR_SLOTS, slotErrorMessage } from "@/lib/supervisor-limits";
 
 export async function GET(request: Request) {
   const auth = await requireAdmin();
@@ -25,8 +26,8 @@ export async function POST(request: Request) {
 
   const body = await request.json();
   const { company_id, profile_id, slot } = body;
-  if (!company_id || !profile_id || ![1,2,3].includes(Number(slot))) {
-    return NextResponse.json({ error: "company_id, profile_id, slot(1..3) requeridos" }, { status: 400 });
+  if (!company_id || !profile_id || !SUPERVISOR_SLOTS.includes(Number(slot))) {
+    return NextResponse.json({ error: `company_id, profile_id, slot(1..${MAX_SUPERVISORS}) requeridos` }, { status: 400 });
   }
 
   // No cambiamos el role del profile. Una persona puede ser student + supervisor a la vez.
@@ -42,7 +43,7 @@ export async function POST(request: Request) {
     .insert({ company_id, profile_id, slot: Number(slot) })
     .select("id, slot, profile_id, profiles(id, first_name, last_name, email)")
     .single();
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) return NextResponse.json({ error: slotErrorMessage(error) }, { status: 500 });
   return NextResponse.json({ supervisor: data });
 }
 
