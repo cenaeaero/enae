@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
 const nav = [
-  { href: "/supervisor", label: "Dashboard", icon: "📊" },
+  { href: "/supervisor", label: "Inicio", icon: "📊" },
   { href: "/supervisor/alumnos", label: "Mis Alumnos", icon: "🎓" },
   { href: "/supervisor/informes", label: "Informes", icon: "📊" },
   { href: "/supervisor/finanzas", label: "Finanzas", icon: "💰" },
@@ -44,32 +44,35 @@ export default function SupervisorLayout({ children }: { children: React.ReactNo
   if (!authChecked) return <div className="text-center py-16 text-gray-400">Cargando…</div>;
 
   return (
-    <div className="flex min-h-screen">
-      <aside className="w-60 bg-[#1a3a52] text-white shrink-0 hidden lg:flex lg:flex-col">
-        <div className="p-5 border-b border-blue-900">
-          <h2 className="font-bold text-lg">Supervisor</h2>
-          <p className="text-xs text-blue-200 truncate mt-1">{email}</p>
+    <div className="flex flex-col min-h-screen">
+      <header className="bg-[#0b2a4a] text-white sticky top-0 z-40 shadow print:hidden">
+        <div className="flex items-center gap-3 px-4 lg:px-6 py-2">
+          <Link href="/supervisor" className="shrink-0 leading-tight">
+            <span className="block font-bold text-sm">ENAE</span>
+            <span className="block text-[10px] text-blue-200">Portal Supervisor</span>
+          </Link>
+          <span className="flex-1 min-w-0 text-xs text-blue-200 truncate text-right sm:text-left sm:ml-4">{email}</span>
+          <Link href="/portal" className="hidden sm:block shrink-0 text-xs text-blue-200 hover:text-white">Cambiar portal</Link>
+          <Link href="/" className="hidden sm:block shrink-0 text-xs text-blue-200 hover:text-white">Volver al sitio</Link>
+          <button onClick={logout} className="shrink-0 text-xs text-red-200 hover:text-white">Cerrar sesión</button>
         </div>
-        <nav className="flex-1 p-3 space-y-1">
+        <nav aria-label="Secciones" className="flex overflow-x-auto px-1 lg:px-3 border-t border-white/10 [scrollbar-width:none]">
           {nav.map((n) => {
             const active = pathname === n.href || (n.href !== "/supervisor" && pathname.startsWith(n.href));
             return (
               <Link key={n.href} href={n.href}
-                className={`flex items-center gap-2 px-3 py-2 rounded text-sm transition ${
-                  active ? "bg-[#0072CE] text-white" : "text-blue-100 hover:bg-[#2a4a62]"
+                className={`relative shrink-0 px-3 py-2.5 text-[13px] whitespace-nowrap transition ${
+                  active
+                    ? "text-white font-semibold after:absolute after:left-3 after:right-3 after:bottom-0 after:h-[3px] after:bg-white after:rounded-t"
+                    : "text-blue-100/85 hover:text-white"
                 }`}>
-                <span>{n.icon}</span> {n.label}
+                {n.label}
               </Link>
             );
           })}
         </nav>
-        <div className="p-3 border-t border-blue-900 space-y-1">
-          <Link href="/portal" className="block px-3 py-1 text-xs text-blue-300 hover:text-white">⇄ Cambiar portal</Link>
-          <Link href="/" className="block px-3 py-1 text-xs text-blue-300 hover:text-white">← Volver al sitio</Link>
-          <button onClick={logout} className="block px-3 py-1 text-xs text-red-300 hover:text-red-100">Cerrar sesión</button>
-        </div>
-      </aside>
-      <main className="flex-1 bg-gray-50 p-6 lg:p-8 overflow-auto">{children}</main>
+      </header>
+      <main className="flex-1 bg-gray-50 p-4 sm:p-6 lg:p-8 overflow-auto print:bg-white print:p-0">{children}</main>
     </div>
   );
 }

@@ -423,6 +423,35 @@ export default function TpemsLayout({
             </div>
           </div>
         </div>
+        {/* Pestañas (no en la vista de curso, que usa toda la pantalla) */}
+        {!pathname.startsWith("/tpems/curso/") && !pathname.startsWith("/tpems/practica/") && (
+          <nav aria-label="Secciones" className="bg-[#0b2a4a] print:hidden">
+            <div className="max-w-7xl mx-auto flex overflow-x-auto px-1 [scrollbar-width:none]">
+              {[
+                { href: "/tpems", label: "Inicio" },
+                { href: "/tpems/cursos-disponibles", label: "Cursos disponibles" },
+                { href: "/tpems/mensajes", label: "Mensajes" },
+                { href: "/tpems/perfil", label: "Mi perfil" },
+                { href: "/tpems/transacciones", label: "Transacciones" },
+              ].map((t) => {
+                const active = pathname === t.href;
+                return (
+                  <Link key={t.href} href={t.href}
+                    className={`relative shrink-0 px-3 py-2.5 text-[13px] whitespace-nowrap transition ${
+                      active
+                        ? "text-white font-semibold after:absolute after:left-3 after:right-3 after:bottom-0 after:h-[3px] after:bg-white after:rounded-t"
+                        : "text-blue-100/85 hover:text-white"
+                    }`}>
+                    {t.label}
+                    {t.href === "/tpems/mensajes" && unreadCount > 0 && (
+                      <span className="ml-1.5 inline-flex items-center justify-center bg-red-500 text-white text-[10px] font-bold rounded-full min-w-[16px] h-[16px] px-1 align-middle">{unreadCount > 9 ? "9+" : unreadCount}</span>
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+        )}
       </header>
 
       {/* Main content */}

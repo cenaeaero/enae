@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import { isFreeFee } from "@/lib/fees";
+import LaunchTile, { LAUNCH_BG, LAUNCH_GRID } from "@/components/LaunchTile";
 
 type Registration = {
   id: string;
@@ -201,11 +202,29 @@ export default function TpemsDashboard() {
   }, []);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8">
-      <h1 className="text-2xl font-light text-gray-800 mb-6">
-        Your Courses{" "}
-        <span className="text-base text-gray-400">as Participant</span>
-      </h1>
+    <div className="max-w-5xl mx-auto px-4 py-6">
+      {/* Accesos */}
+      <div className={`rounded-lg p-3 sm:p-4 mb-6 ${LAUNCH_BG}`}>
+        <h1 className="text-white/95 text-sm font-semibold mb-3">Inicio</h1>
+        <div className={LAUNCH_GRID}>
+          <LaunchTile item={{ href: "#mis-cursos", label: "Mis cursos", icon: "📚", value: loading ? null : registrations.length, foot: "inscripciones" }} />
+          {registrations
+            .filter((r) => r.status === "confirmed" || r.status === "completed")
+            .slice(0, 4)
+            .map((r) => (
+              <LaunchTile key={r.id} item={{ href: `/tpems/curso/${r.id}`, label: r.course_title || "Curso", icon: "▶️", foot: r.status === "completed" ? "Completado · ver" : "Continuar curso" }} />
+            ))}
+          <LaunchTile item={{ href: "/tpems/cursos-disponibles", label: "Cursos disponibles", icon: "🧭", foot: "Inscribirme" }} />
+          <LaunchTile item={{ href: "/tpems/mensajes", label: "Mensajes", icon: "💬" }} />
+          <LaunchTile item={{ href: "/tpems/perfil", label: "Mi perfil", icon: "👤", foot: "Mis datos" }} />
+          <LaunchTile item={{ href: "/tpems/transacciones", label: "Transacciones", icon: "💳", foot: "Mis pagos" }} />
+          <LaunchTile item={{ href: "/tpems/cambiar-clave", label: "Cambiar contraseña", icon: "🔒" }} />
+        </div>
+      </div>
+
+      <h2 id="mis-cursos" className="text-2xl font-light text-gray-800 mb-6 scroll-mt-28">
+        Mis cursos
+      </h2>
 
       {(isSupervisor || isInstructor) && (
         <div className="mb-6 flex flex-wrap gap-2 bg-blue-50 border border-blue-200 rounded-lg p-3">

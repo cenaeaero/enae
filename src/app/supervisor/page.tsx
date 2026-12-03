@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import LaunchTile, { LAUNCH_BG, LAUNCH_GRID } from "@/components/LaunchTile";
 
 // Dashboard del Supervisor (estilo Dynamics): KPIs, avance por curso,
 // actividad reciente e informes descargables (CSV compatible con Excel).
@@ -135,7 +136,19 @@ export default function SupervisorDashboard() {
         </div>
       )}
 
-      {loading ? <p className="text-gray-400">Cargando…</p> : (
+      {/* Accesos */}
+      <div className={`rounded-lg p-3 sm:p-4 mt-3 ${LAUNCH_BG}`}>
+        <div className={LAUNCH_GRID}>
+          <LaunchTile item={{ href: `/supervisor/alumnos${suffix}`, label: "Mis alumnos", icon: "🎓", value: loading ? null : stats.total, foot: "alumnos" }} />
+          <LaunchTile item={{ href: `/supervisor/alumnos${suffix}`, label: "Alumnos en curso", icon: "📘", value: loading ? null : stats.enCurso, foot: "en curso" }} />
+          <LaunchTile item={{ href: `/supervisor/alumnos${suffix}`, label: "Cursos completados", icon: "✅", value: loading ? null : stats.completados, foot: "completados" }} />
+          <LaunchTile item={{ href: `/supervisor/informes${suffix}`, label: "Informes", icon: "📑", foot: "Descargar informes" }} />
+          <LaunchTile item={{ href: `/supervisor/finanzas${suffix}`, label: "Finanzas", icon: "💰", foot: "Cotizaciones y facturas" }} />
+          <LaunchTile item={{ href: "/portal", label: "Cambiar de portal", icon: "⇄" }} />
+        </div>
+      </div>
+
+      {loading ? <p className="text-gray-400 mt-4">Cargando…</p> : (
         <>
           {/* KPIs */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5 mt-3">
