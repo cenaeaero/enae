@@ -5,97 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import AdminSearch from "@/components/AdminSearch";
-
-type NavItem = { href: string; label: string; icon: string };
-type NavSection = { section?: string; items: NavItem[] };
-
-// Menú ordenado por el ciclo de vida del alumno (Auditoría 06-11-2026, Fase 2):
-// Inicio → Admisión → Formación → Operaciones Prácticas → Certificación DGAC → Egreso,
-// más los grupos de apoyo (Alumnos y Empresas, Comunicación, Finanzas, Sistema).
-const navSections: NavSection[] = [
-  {
-    items: [
-      { href: "/admin", label: "Bandeja de trabajo", icon: "📥" },
-    ],
-  },
-  {
-    section: "1 · Admisión",
-    items: [
-      { href: "/admin/inscripcion", label: "Inscripción manual", icon: "✏️" },
-      { href: "/admin/pagos", label: "Pagos", icon: "💳" },
-    ],
-  },
-  {
-    section: "2 · Formación",
-    items: [
-      { href: "/admin/programas", label: "Programas", icon: "📦" },
-      { href: "/admin/cursos", label: "Cursos", icon: "📚" },
-      { href: "/admin/clases-sincronas", label: "Clases sincrónicas", icon: "🎥" },
-      { href: "/admin/asistencia", label: "Asistencia", icon: "✅" },
-      { href: "/admin/calificaciones", label: "Calificaciones", icon: "🎯" },
-    ],
-  },
-  {
-    section: "3 · Operaciones Prácticas",
-    items: [
-      { href: "/admin/calendario-practicas", label: "Calendario de prácticas", icon: "🗓️" },
-      { href: "/admin/instructores", label: "Instructores y clases", icon: "🧑‍🏫" },
-      { href: "/admin/lugares-practica", label: "Lugares de práctica", icon: "📍" },
-    ],
-  },
-  {
-    section: "4 · Certificación DGAC",
-    items: [
-      { href: "/admin/tramites-dgac", label: "Trámites DGAC (tablero)", icon: "🗂️" },
-      { href: "/admin/apendice-c", label: "Apéndice C", icon: "📄" },
-      { href: "/admin/coordinacion-dgac", label: "Coordinación examen", icon: "🛩️" },
-      { href: "/admin/certificados", label: "Certificados DGAC", icon: "🏅" },
-    ],
-  },
-  {
-    section: "5 · Egreso",
-    items: [
-      { href: "/admin/diplomas", label: "Diplomas", icon: "📜" },
-      { href: "/admin/alumni", label: "Egresados", icon: "🎓" },
-    ],
-  },
-  {
-    section: "Alumnos y Empresas",
-    items: [
-      { href: "/admin/registros", label: "Alumnos", icon: "📋" },
-      { href: "/admin/empresas", label: "Empresas", icon: "🏢" },
-      { href: "/admin/supervisores", label: "Supervisores", icon: "🧑‍💼" },
-    ],
-  },
-  {
-    section: "Comunicación",
-    items: [
-      { href: "/admin/mensajes", label: "Mensajes", icon: "💬" },
-      { href: "/admin/marketing", label: "Marketing", icon: "📣" },
-      { href: "/admin/encuestas", label: "Encuestas", icon: "📝" },
-    ],
-  },
-  {
-    section: "Finanzas",
-    items: [
-      { href: "/admin/facturacion", label: "Facturación B2B", icon: "🧾" },
-      { href: "/admin/honorarios", label: "Honorarios", icon: "💼" },
-    ],
-  },
-  {
-    section: "Sistema",
-    items: [
-      { href: "/admin/perfiles", label: "Usuarios y perfiles", icon: "👥" },
-      { href: "/admin/duplicados", label: "Duplicados", icon: "🧹" },
-      { href: "/admin/huerfanos", label: "Huérfanos", icon: "🫥" },
-      { href: "/admin/ver-como", label: "Ver como", icon: "🕵️" },
-    ],
-  },
-];
-
-// Flat list for mobile nav (top items only to fit bottom bar)
-const MOBILE_HREFS = ["/admin", "/admin/registros", "/admin/instructores", "/admin/apendice-c", "/admin/pagos"];
-const navItems = navSections.flatMap((s) => s.items).filter((i) => MOBILE_HREFS.includes(i.href));
+import { NAV_SECTIONS, locate } from "@/lib/admin-nav";
 
 type PendingReg = {
   id: string;
@@ -116,6 +26,21 @@ export default function AdminLayout({
   const [notifOpen, setNotifOpen] = useState(false);
   const [pending, setPending] = useState<PendingReg[]>([]);
   const notifRef = useRef<HTMLDivElement>(null);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const menuRef = useRef<HTMLElement>(null);
+
+  // Cerrar el menú desplegable al navegar, al hacer clic fuera o con Escape
+  useEffect(() => { setOpenMenu(null); }, [pathname]);
+  useEffect(() => {
+    if (!openMenu) return;
+    function onDown(e: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setOpenMenu(null);
+    }
+    function onKey(e: KeyboardEvent) { if (e.key === "Escape") setOpenMenu(null); }
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
+  }, [openMenu]);
 
   async function loadPending() {
     try {
@@ -182,21 +107,29 @@ export default function AdminLayout({
   }
 
   const unread = pending.length;
+  const isHome = pathname === "/admin";
+  const here = locate(pathname);
+  const tab = "relative shrink-0 px-3 py-2.5 text-[13px] whitespace-nowrap transition";
+  const tabOn = "text-white font-semibold after:absolute after:left-3 after:right-3 after:bottom-0 after:h-[3px] after:bg-white after:rounded-t";
+  const tabOff = "text-blue-100/85 hover:text-white";
 
   return (
-    <div className="flex min-h-[calc(100vh-130px)]">
-      {/* Sidebar */}
-      <aside className="w-64 bg-[#001d3d] text-white shrink-0 hidden lg:flex lg:flex-col min-h-[calc(100vh-130px)]">
-        <div className="p-5 border-b border-blue-800 shrink-0 flex items-start justify-between gap-2">
-          <div>
-            <h2 className="font-bold text-lg">Panel Admin</h2>
-            <p className="text-xs text-blue-300 mt-0.5">ENAE Training</p>
+    <div className="flex flex-col min-h-screen">
+      {/* Barra superior */}
+      <header className="bg-[#0b2a4a] text-white sticky top-0 z-40 shadow">
+        <div className="flex items-center gap-3 px-4 lg:px-6 py-2">
+          <Link href="/admin" className="shrink-0 leading-tight">
+            <span className="block font-bold text-sm">ENAE</span>
+            <span className="block text-[10px] text-blue-200">Administración</span>
+          </Link>
+          <div className="flex-1 min-w-0 max-w-md mx-auto">
+            <AdminSearch />
           </div>
-          <div className="relative" ref={notifRef}>
+          <div className="relative shrink-0" ref={notifRef}>
             <button
               onClick={() => setNotifOpen((v) => !v)}
-              className="relative p-2 rounded-lg hover:bg-[#003366] transition"
-              aria-label="Notificaciones"
+              className="relative p-2 rounded-lg hover:bg-white/10 transition"
+              aria-label="Registros pendientes"
             >
               <svg className="w-5 h-5 text-blue-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
@@ -208,18 +141,14 @@ export default function AdminLayout({
               )}
             </button>
             {notifOpen && (
-              <div className="absolute left-full top-0 ml-3 w-80 bg-white rounded-lg shadow-xl border border-gray-200 z-50 text-gray-800">
+              <div className="absolute right-0 top-full mt-2 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-lg shadow-xl border border-gray-200 z-50 text-gray-800">
                 <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
                   <h3 className="text-sm font-semibold">Registros pendientes</h3>
-                  {unread > 0 && (
-                    <span className="text-xs text-gray-400">{unread} por revisar</span>
-                  )}
+                  {unread > 0 && <span className="text-xs text-gray-400">{unread} por revisar</span>}
                 </div>
                 <div className="max-h-80 overflow-y-auto">
                   {pending.length === 0 ? (
-                    <div className="px-4 py-8 text-center text-gray-400 text-sm">
-                      No hay registros pendientes
-                    </div>
+                    <div className="px-4 py-8 text-center text-gray-400 text-sm">No hay registros pendientes</div>
                   ) : (
                     pending.map((p) => (
                       <Link
@@ -228,12 +157,8 @@ export default function AdminLayout({
                         onClick={() => setNotifOpen(false)}
                         className="block px-4 py-3 border-b border-gray-50 hover:bg-gray-50"
                       >
-                        <div className="text-sm font-medium text-gray-800">
-                          {p.first_name} {p.last_name}
-                        </div>
-                        <div className="text-xs text-gray-500 truncate">
-                          {p.course_title || p.email}
-                        </div>
+                        <div className="text-sm font-medium text-gray-800">{p.first_name} {p.last_name}</div>
+                        <div className="text-xs text-gray-500 truncate">{p.course_title || p.email}</div>
                         <div className="text-[10px] text-gray-400 mt-0.5">{formatRelative(p.created_at)}</div>
                       </Link>
                     ))
@@ -249,83 +174,73 @@ export default function AdminLayout({
               </div>
             )}
           </div>
+          <Link href="/" className="hidden sm:block shrink-0 text-xs text-blue-200 hover:text-white">Volver al sitio</Link>
+          <button onClick={handleLogout} className="shrink-0 text-xs text-red-200 hover:text-white">Cerrar sesión</button>
         </div>
-        <div className="px-3 pt-3">
-          <AdminSearch />
-        </div>
-        <nav className="p-3 flex-1 overflow-y-auto">
-          {navSections.map((section, sIdx) => (
-            <div key={sIdx} className={sIdx > 0 ? "mt-4" : ""}>
-              {section.section && (
-                <p className="px-4 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-blue-400/70">
-                  {section.section}
-                </p>
-              )}
-              <div className="space-y-1">
-                {section.items.map((item) => {
-                  const isActive =
-                    pathname === item.href ||
-                    (item.href !== "/admin" && pathname.startsWith(item.href));
-                  return (
+
+        {/* Pestañas por área; cada una despliega sus páginas */}
+        <nav ref={menuRef} aria-label="Secciones" className="relative border-t border-white/10">
+          <div className="flex overflow-x-auto px-1 lg:px-3 [scrollbar-width:none]">
+            <Link href="/admin" className={`${tab} ${isHome ? tabOn : tabOff}`}>Inicio</Link>
+            {NAV_SECTIONS.map((section) => {
+              const active = here?.section.id === section.id && here.item.href !== "/admin/bandeja";
+              return (
+                <button
+                  key={section.id}
+                  type="button"
+                  aria-expanded={openMenu === section.id}
+                  onClick={() => setOpenMenu((v) => (v === section.id ? null : section.id))}
+                  className={`${tab} ${active ? tabOn : tabOff} ${openMenu === section.id ? "bg-white/10 text-white" : ""}`}
+                >
+                  {section.label}
+                </button>
+              );
+            })}
+          </div>
+          {openMenu && (() => {
+            const section = NAV_SECTIONS.find((x) => x.id === openMenu)!;
+            return (
+              <div className="absolute left-0 right-0 top-full bg-white text-gray-800 shadow-xl border-b border-gray-200">
+                <div className="max-w-[1500px] mx-auto px-4 lg:px-6 py-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1">
+                  {section.items.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`flex items-center gap-3 px-4 py-2 rounded-lg text-sm transition ${
-                        isActive
-                          ? "bg-[#0072CE] text-white"
-                          : "text-blue-200 hover:bg-[#003366]"
-                      }`}
+                      onClick={() => setOpenMenu(null)}
+                      className={`flex items-center gap-2 px-3 py-2 rounded text-sm hover:bg-blue-50 ${here?.item.href === item.href ? "bg-blue-50 text-[#0a4a8a] font-semibold" : ""}`}
                     >
-                      <span>{item.icon}</span>
+                      <span className="grayscale opacity-70" aria-hidden="true">{item.icon}</span>
                       {item.label}
                     </Link>
-                  );
-                })}
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })()}
         </nav>
-        <div className="p-4 border-t border-blue-800 space-y-1 shrink-0">
-          <Link
-            href="/"
-            className="flex items-center gap-2 px-4 py-2 text-xs text-blue-300 hover:text-white transition"
-          >
-            ← Volver al sitio
-          </Link>
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-2 px-4 py-2 text-xs text-red-300 hover:text-red-100 transition w-full"
-          >
-            Cerrar sesion
-          </button>
-        </div>
-      </aside>
+      </header>
 
-      {/* Mobile nav */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-[#001d3d] border-t border-blue-800 z-50 flex">
-        {navItems.map((item) => {
-          const isActive =
-            pathname === item.href ||
-            (item.href !== "/admin" && pathname.startsWith(item.href));
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex-1 flex flex-col items-center py-2 text-xs ${
-                isActive ? "text-[#0072CE]" : "text-blue-300"
-              }`}
-            >
-              <span className="text-lg">{item.icon}</span>
-              <span className="truncate max-w-[70px]">{item.label}</span>
-            </Link>
-          );
-        })}
-      </div>
-
-      {/* Main content */}
-      <main className="flex-1 bg-gray-50 p-6 lg:p-8 overflow-auto">
-        {children}
-      </main>
+      {/* Contenido */}
+      {isHome ? (
+        <main className="flex-1 p-4 lg:p-6 bg-gradient-to-b from-[#12365c] via-[#3f6694] to-[#8fb0d6]">
+          {children}
+        </main>
+      ) : (
+        <main className="flex-1 bg-gray-50 p-4 sm:p-6 lg:p-8 overflow-auto">
+          <nav aria-label="Ubicación" className="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-1.5">
+            <Link href="/admin" className="text-[#0072CE] hover:underline">← Inicio</Link>
+            {here && (
+              <>
+                <span>/</span>
+                <Link href={`/admin#${here.section.id}`} className="hover:underline">{here.section.label}</Link>
+                <span>/</span>
+                <Link href={here.item.href} className="hover:underline text-gray-700">{here.item.label}</Link>
+              </>
+            )}
+          </nav>
+          {children}
+        </main>
+      )}
     </div>
   );
 }
