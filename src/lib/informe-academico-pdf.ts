@@ -13,9 +13,6 @@ export const FIRMANTE = {
 export const DIRECCION = "Escuela de Navegación Aérea · Av. Providencia 1017, Of. 41, Providencia, Santiago";
 export const OPERACIONES = "Operaciones: Aeródromo Eulogio Sánchez, Tobalaba (SCTB)";
 
-export const CERT_DGAC = "Certificado por la Dirección General de Aeronáutica Civil N° AOC 1521";
-export const CERT_ISO = "Certificación ISO 9001:2015";
-
 type Seg = { t: string; b?: boolean };
 
 export type InformeOpts = {
@@ -61,7 +58,7 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
   const pw = doc.internal.pageSize.getWidth();
   const ph = doc.internal.pageSize.getHeight();
   const mx = 25;
-  const top = 68;
+  const top = 44;
   const bottom = ph - 24;
   const width = pw - mx * 2;
   const hoy = opts.fecha || new Date();
@@ -78,27 +75,8 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
     doc.text("Gerencia de Operaciones Aéreas y Oficina Académica", tx, 21.5);
     doc.text("Av. Providencia 1017, Of. 41, Providencia, Santiago", tx, 25.8);
     doc.text("escuela@enae.cl · www.enae.cl", tx, 30.1);
-    // Acreditación ISO (sellos UAF / IAF) a la derecha
-    const aw = 36;
-    if (opts.acreditacion) {
-      try { doc.addImage(opts.acreditacion, "PNG", pw - mx - aw, 10.5, aw, aw * 131 / 364); } catch { /* sin sellos */ }
-    }
-    doc.setFont("helvetica", "bold").setFontSize(7.6).setTextColor(...NAVY);
-    doc.text(CERT_ISO, pw - mx - aw / 2, opts.acreditacion ? 27.6 : 21.5, { align: "center" });
     doc.setDrawColor(...NAVY).setLineWidth(0.6).line(mx, 35, pw - mx, 35);
     doc.setLineWidth(0.15).line(mx, 36.2, pw - mx, 36.2);
-    // Franja destacada: certificación DGAC con su logo
-    const fy = 39.2, fh = 19;
-    doc.setFillColor(236, 241, 248).setDrawColor(...NAVY).setLineWidth(0.25);
-    doc.roundedRect(mx, fy, pw - mx * 2, fh, 1.2, 1.2, "FD");
-    doc.setFillColor(...NAVY).rect(mx, fy, 1.6, fh, "F");
-    const lh = fh - 2.4, lw = lh * 364 / 549;
-    if (opts.dgac) {
-      try { doc.addImage(opts.dgac, "PNG", mx + 5, fy + 1.2, lw, lh); } catch { /* sin logo DGAC */ }
-    }
-    const fx = mx + 5 + (opts.dgac ? lw + 5 : 0);
-    doc.setFont("helvetica", "bold").setFontSize(12).setTextColor(...NAVY);
-    doc.text(CERT_DGAC, fx, fy + fh / 2 + 1.5);
   }
 
   function nuevaPagina() {
@@ -285,7 +263,8 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
   }
 
   // Cierre y firma: se mantienen juntos en la misma página.
-  espacio(78);
+  // (reserva además el espacio de las certificaciones al pie de la última hoja)
+  espacio(78 + 30);
   y += 5;
   parrafo([
     { t: "Se extiende el presente informe " },
@@ -308,6 +287,36 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
   y = lineY + 28;
   doc.setFont("helvetica", "bold").setFontSize(10).setTextColor(...INK);
   doc.text(`SANTIAGO, ${fechaLarga(hoy)}.`, mx, y);
+
+  // Certificaciones, al pie de la última hoja (sobre el pie de página)
+  {
+    const yc = ph - 32.5;
+    const mid = pw / 2;
+    doc.setDrawColor(200, 208, 220).setLineWidth(0.2);
+    doc.line(mx, yc - 11.5, pw - mx, yc - 11.5);
+    doc.line(mid, yc - 7, mid, yc + 7);
+    // DGAC
+    const dh = 15, dw = dh * 364 / 549;
+    let lx = mx + 6;
+    if (opts.dgac) {
+      try { doc.addImage(opts.dgac, "PNG", lx, yc - dh / 2, dw, dh); lx += dw + 5; } catch { /* sin logo DGAC */ }
+    }
+    doc.setFont("helvetica", "normal").setFontSize(8.5).setTextColor(...GRAY);
+    doc.text("Certificado por la Dirección General", lx, yc - 3.4);
+    doc.text("de Aeronáutica Civil", lx, yc + 0.4);
+    doc.setFont("helvetica", "bold").setFontSize(10.5).setTextColor(...NAVY);
+    doc.text("N° AOC 1521", lx, yc + 5.6);
+    // ISO 9001:2015 (sellos UAF / IAF)
+    const aw = 34, ah = aw * 131 / 364;
+    let rx = mid + 8;
+    if (opts.acreditacion) {
+      try { doc.addImage(opts.acreditacion, "PNG", rx, yc - ah / 2, aw, ah); rx += aw + 5; } catch { /* sin sellos */ }
+    }
+    doc.setFont("helvetica", "normal").setFontSize(8.5).setTextColor(...GRAY);
+    doc.text("Certificación", rx, yc - 1);
+    doc.setFont("helvetica", "bold").setFontSize(10.5).setTextColor(...NAVY);
+    doc.text("ISO 9001:2015", rx, yc + 4.2);
+  }
 
   // Pie de página en todas las hojas
   const total = doc.getNumberOfPages();
