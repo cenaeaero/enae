@@ -91,7 +91,7 @@ export default function SupervisorFinanzasPage() {
   }, [cases]);
 
   return (
-    <div className="max-w-6xl">
+    <div className="w-full">
       <h1 className="text-2xl font-bold text-[#003366] mb-2">Finanzas</h1>
       <p className="text-sm text-gray-500 mb-6">Cotizaciones, órdenes de compra, HES, facturas y pagos de tu(s) empresa(s).</p>
 

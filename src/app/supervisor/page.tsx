@@ -120,7 +120,7 @@ export default function SupervisorDashboard() {
   const suffix = asCompany ? `?as_company=${asCompany}` : "";
 
   return (
-    <div className="max-w-6xl">
+    <div className="w-full">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
         <h1 className="text-2xl font-bold text-[#003366]">Panel del Supervisor</h1>
         <div className="flex flex-wrap gap-1.5">

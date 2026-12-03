@@ -40,11 +40,21 @@ function fmtDate(d: string | null | undefined) {
   return new Date(d).toLocaleDateString("es-CL", { day: "2-digit", month: "short", year: "numeric" });
 }
 
+type SortKey = "fecha_desc" | "fecha_asc" | "nombre_asc" | "nombre_desc";
+
+function byName(a: Reg, b: Reg) {
+  return `${a.last_name} ${a.first_name}`.localeCompare(`${b.last_name} ${b.first_name}`, "es", { sensitivity: "base" });
+}
+function byDate(a: Reg, b: Reg) {
+  return (Date.parse(a.created_at) || 0) - (Date.parse(b.created_at) || 0);
+}
+
 export default function SupervisorAlumnosPage() {
   const [regs, setRegs] = useState<Reg[]>([]);
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState("");
   const [fStatus, setFStatus] = useState("all");
+  const [sort, setSort] = useState<SortKey>("fecha_desc");
   const [exporting, setExporting] = useState<string | null>(null);
 
   useEffect(() => {
@@ -59,7 +69,7 @@ export default function SupervisorAlumnosPage() {
 
   const filtered = useMemo(() => {
     const term = q.toLowerCase();
-    return regs.filter((r) => {
+    const list = regs.filter((r) => {
       if (fStatus !== "all" && r.status !== fStatus) return false;
       if (!term) return true;
       return (
@@ -69,7 +79,16 @@ export default function SupervisorAlumnosPage() {
         (r.courses?.title || "").toLowerCase().includes(term)
       );
     });
-  }, [regs, q, fStatus]);
+    // Orden elegido; a igualdad, desempata por el otro criterio.
+    return list.sort((a, b) => {
+      switch (sort) {
+        case "fecha_asc": return byDate(a, b) || byName(a, b);
+        case "nombre_asc": return byName(a, b) || byDate(b, a);
+        case "nombre_desc": return byName(b, a) || byDate(b, a);
+        default: return byDate(b, a) || byName(a, b);
+      }
+    });
+  }, [regs, q, fStatus, sort]);
 
   // Resolver profile.id desde email (necesario para /api/supervisor/alumno/[id])
   async function exportPdfFor(email: string, firstName: string, lastName: string) {
@@ -123,7 +142,7 @@ export default function SupervisorAlumnosPage() {
   }
 
   return (
-    <div className="max-w-6xl">
+    <div className="w-full">
       <h1 className="text-2xl font-bold text-[#003366] mb-4">Mis Alumnos</h1>
       <div className="flex flex-wrap gap-2 mb-4">
         <input type="text" placeholder="Buscar por nombre, curso, email…"
@@ -135,15 +154,33 @@ export default function SupervisorAlumnosPage() {
           <option value="confirmed">En curso</option>
           <option value="completed">Completados</option>
         </select>
+        <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} aria-label="Ordenar por"
+          className="py-2 px-3 border border-gray-300 rounded text-sm">
+          <option value="fecha_desc">Inscripción: más recientes primero</option>
+          <option value="fecha_asc">Inscripción: más antiguas primero</option>
+          <option value="nombre_asc">Alumno: A → Z</option>
+          <option value="nombre_desc">Alumno: Z → A</option>
+        </select>
       </div>
 
       {loading ? <p className="text-gray-400">Cargando…</p> : (
-        <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
-          <table className="w-full text-sm">
+        <div className="bg-white border border-gray-200 rounded-lg overflow-x-auto">
+          <table className="w-full text-sm min-w-[860px]">
             <thead className="bg-gray-50 text-xs text-gray-500 uppercase">
               <tr>
-                <th className="text-left px-4 py-3">Alumno</th>
+                <th className="text-left px-4 py-3" aria-sort={sort === "nombre_asc" ? "ascending" : sort === "nombre_desc" ? "descending" : "none"}>
+                  <button type="button" onClick={() => setSort(sort === "nombre_asc" ? "nombre_desc" : "nombre_asc")}
+                    className="uppercase hover:text-[#003366]" title="Ordenar por alumno">
+                    Alumno {sort === "nombre_asc" ? "▲" : sort === "nombre_desc" ? "▼" : "↕"}
+                  </button>
+                </th>
                 <th className="text-left px-4 py-3">Curso</th>
+                <th className="text-left px-4 py-3 whitespace-nowrap" aria-sort={sort === "fecha_asc" ? "ascending" : sort === "fecha_desc" ? "descending" : "none"}>
+                  <button type="button" onClick={() => setSort(sort === "fecha_desc" ? "fecha_asc" : "fecha_desc")}
+                    className="uppercase hover:text-[#003366]" title="Ordenar por fecha de inscripción">
+                    Inscripción {sort === "fecha_asc" ? "▲" : sort === "fecha_desc" ? "▼" : "↕"}
+                  </button>
+                </th>
                 <th className="text-left px-4 py-3">Sesión</th>
                 <th className="text-left px-4 py-3">Estado</th>
                 <th className="text-right px-4 py-3">Nota</th>
@@ -159,6 +196,7 @@ export default function SupervisorAlumnosPage() {
                     <p className="text-xs text-gray-500">{r.email}</p>
                   </td>
                   <td className="px-4 py-3 text-gray-600 text-xs">{r.courses?.title}</td>
+                  <td className="px-4 py-3 text-gray-600 text-xs whitespace-nowrap">{fmtDate(r.created_at)}</td>
                   <td className="px-4 py-3 text-gray-600 text-xs">{r.sessions?.dates || "—"}</td>
                   <td className="px-4 py-3">
                     <span className={`text-xs font-medium px-2 py-0.5 rounded ${STATUS_COLORS[r.status]}`}>
@@ -185,7 +223,7 @@ export default function SupervisorAlumnosPage() {
                 </tr>
               ))}
               {filtered.length === 0 && (
-                <tr><td colSpan={7} className="px-4 py-8 text-center text-gray-400">Sin alumnos.</td></tr>
+                <tr><td colSpan={8} className="px-4 py-8 text-center text-gray-400">Sin alumnos.</td></tr>
               )}
             </tbody>
           </table>
