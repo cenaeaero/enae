@@ -13,6 +13,9 @@ export const FIRMANTE = {
 export const DIRECCION = "Escuela de Navegación Aérea · Av. Providencia 1017, Of. 41, Providencia, Santiago";
 export const OPERACIONES = "Operaciones: Aeródromo Eulogio Sánchez, Tobalaba (SCTB)";
 
+export const CERT_DGAC = "Certificado por la Dirección General de Aeronáutica Civil N° AOC 1521";
+export const CERT_ISO = "Certificación ISO 9001:2015";
+
 type Seg = { t: string; b?: boolean };
 
 export type InformeOpts = {
@@ -21,6 +24,7 @@ export type InformeOpts = {
   /** Imágenes como data URL (PNG). Si faltan, el informe sale sin ellas. */
   logo?: string | null;
   firma?: string | null;
+  acreditacion?: string | null;
   fecha?: Date;
 };
 
@@ -68,10 +72,19 @@ export function buildInformeAcademico(dossier: any, opts: InformeOpts = {}): jsP
     }
     const tx = opts.logo ? mx + 26 : mx;
     doc.setFont("helvetica", "bold").setFontSize(13).setTextColor(...NAVY);
-    doc.text("ESCUELA DE NAVEGACIÓN AÉREA", tx, 19);
+    doc.text("ESCUELA DE NAVEGACIÓN AÉREA", tx, 16.5);
     doc.setFont("helvetica", "normal").setFontSize(9).setTextColor(...GRAY);
-    doc.text("Gerencia de Operaciones Aéreas y Oficina Académica", tx, 24.5);
-    doc.text("Av. Providencia 1017, Of. 41, Providencia, Santiago", tx, 29);
+    doc.text("Gerencia de Operaciones Aéreas y Oficina Académica", tx, 21.5);
+    doc.text("Av. Providencia 1017, Of. 41, Providencia, Santiago", tx, 25.8);
+    doc.setFont("helvetica", "bold").setFontSize(7.6).setTextColor(...NAVY);
+    doc.text(CERT_DGAC, tx, 30.6);
+    // Acreditación ISO (sellos UAF / IAF) a la derecha
+    const aw = 36;
+    if (opts.acreditacion) {
+      try { doc.addImage(opts.acreditacion, "PNG", pw - mx - aw, 10.5, aw, aw * 131 / 364); } catch { /* sin sellos */ }
+    }
+    doc.setFont("helvetica", "bold").setFontSize(7.6).setTextColor(...NAVY);
+    doc.text(CERT_ISO, pw - mx - aw / 2, opts.acreditacion ? 27.6 : 21.5, { align: "center" });
     doc.setDrawColor(...NAVY).setLineWidth(0.6).line(mx, 35, pw - mx, 35);
     doc.setLineWidth(0.15).line(mx, 36.2, pw - mx, 36.2);
   }
@@ -313,11 +326,12 @@ async function dataUrl(src: string): Promise<string | null> {
 /** Genera y descarga el informe en el navegador. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function descargarInformeAcademico(dossier: any, opts: { detalle?: boolean } = {}) {
-  const [logo, firma] = await Promise.all([
+  const [logo, firma, acreditacion] = await Promise.all([
     dataUrl("/img/logo-enae.png"),
     dataUrl(encodeURI("/img/Firma Vivian García.png")),
+    dataUrl("/img/acreditacion-iso-uaf-iaf.png"),
   ]);
-  const doc = buildInformeAcademico(dossier, { ...opts, logo, firma });
+  const doc = buildInformeAcademico(dossier, { ...opts, logo, firma, acreditacion });
   const p = dossier.profile || {};
   doc.save(`Informe_Academico_${p.last_name || ""}_${p.first_name || ""}.pdf`.replace(/\s+/g, "_"));
 }
