@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { authErrorMessage, markPasswordChanged } from "@/lib/auth-errors";
 
 interface Props {
   isOpen: boolean;
@@ -43,16 +44,18 @@ export default function ForcePasswordChangeModal({ isOpen, onComplete }: Props) 
     });
 
     if (authError) {
-      setError(authError.message);
+      setError(authErrorMessage(authError));
       setSaving(false);
       return;
     }
 
-    // Mark must_change_password = false via API
-    try {
-      await fetch("/api/perfil/password-changed", { method: "POST" });
-    } catch {
-      // Non-critical, continue
+    // Mark must_change_password = false via API (si falla, el modal volvería
+    // a aparecer en la próxima visita: avisamos en vez de ignorarlo).
+    const flagCleared = await markPasswordChanged();
+    if (!flagCleared) {
+      setError("Tu contraseña se actualizó, pero no pudimos registrarlo. Recarga la página e inicia sesión con tu nueva contraseña.");
+      setSaving(false);
+      return;
     }
 
     setSaving(false);

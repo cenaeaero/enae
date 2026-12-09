@@ -1,19 +1,24 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
 import Image from "next/image";
+import { supabase } from "@/lib/supabase";
+import { authErrorMessage, markPasswordChanged } from "@/lib/auth-errors";
 
-// Use implicit flow client: the recovery email link arrives with hash
-// fragments (#access_token=...&type=recovery), which the PKCE-configured
-// @supabase/ssr client does not process. detectSessionInUrl + flowType:implicit
-// makes the SDK consume the hash on load and emit PASSWORD_RECOVERY.
-const supabase = createClient(
+// El correo de recuperación llega con fragmentos en el hash
+// (#access_token=...&type=recovery), que el cliente PKCE de @supabase/ssr no
+// procesa. Este cliente "implicit" solo sirve para leer ese hash; NO guarda la
+// sesión (persistSession: false). La sesión se traspasa de inmediato al
+// cliente normal (cookies) para que el servidor y el portal la reconozcan.
+const hashClient = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-  { auth: { flowType: "implicit", detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } }
+  { auth: { flowType: "implicit", detectSessionInUrl: true, persistSession: false, autoRefreshToken: false } }
 );
+
+const LINK_EXPIRED = "El enlace expiró o ya fue utilizado. Solicita uno nuevo desde el login.";
 
 export default function RestablecerClavePage() {
   return (
@@ -31,54 +36,76 @@ function RestablecerClaveContent() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [sessionReady, setSessionReady] = useState(false);
+  const [linkError, setLinkError] = useState("");
+  const handedOff = useRef(false);
 
   const isMinLength = newPassword.length >= 6;
   const passwordsMatch = confirmPassword.length > 0 && newPassword === confirmPassword;
   const canSubmit = isMinLength && passwordsMatch && !saving;
 
   useEffect(() => {
-    // The password reset email uses implicit flow (not PKCE), so the redirect
-    // arrives with hash fragments: #access_token=xxx&type=recovery
-    // createBrowserClient (detectSessionInUrl: true) automatically processes
-    // hash fragments and fires auth events.
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (session && (event === "SIGNED_IN" || event === "PASSWORD_RECOVERY" || event === "TOKEN_REFRESHED" || event === "INITIAL_SESSION")) {
+    let cancelled = false;
+
+    // Copia la sesión de recuperación al cliente con cookies.
+    async function handOff(accessToken: string, refreshToken: string) {
+      if (handedOff.current) return;
+      handedOff.current = true;
+      const { error: setErr } = await supabase.auth.setSession({
+        access_token: accessToken,
+        refresh_token: refreshToken,
+      });
+      if (cancelled) return;
+      if (setErr) {
+        handedOff.current = false;
+        setLinkError(LINK_EXPIRED);
+      } else {
         setSessionReady(true);
+      }
+    }
+
+    // El enlace puede llegar con un error en el hash (p. ej. otp_expired cuando
+    // el enlace ya se usó o un filtro de correo lo abrió antes que el usuario).
+    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    if (hash.get("error") || hash.get("error_code")) {
+      queueMicrotask(() => { if (!cancelled) setLinkError(LINK_EXPIRED); });
+      return () => { cancelled = true; };
+    }
+
+    const { data: { subscription } } = hashClient.auth.onAuthStateChange((event, session) => {
+      if (session && (event === "PASSWORD_RECOVERY" || event === "SIGNED_IN")) {
+        handOff(session.access_token, session.refresh_token);
       }
     });
 
-    // Also handle PKCE code flow as fallback (e.g. if email was sent before
-    // switching to implicit flow)
     const code = searchParams.get("code");
     if (code) {
-      supabase.auth.exchangeCodeForSession(code).then(({ error: codeError }) => {
-        if (!codeError) {
-          setSessionReady(true);
-        } else {
-          supabase.auth.getSession().then(({ data: { session } }) => {
-            if (session) {
-              setSessionReady(true);
-            } else {
-              setError("El enlace ha expirado o es invalido. Solicita uno nuevo.");
-            }
-          });
-        }
+      // Flujo PKCE (correos antiguos o reenviados desde /auth/callback):
+      // el verificador PKCE está en las cookies del cliente normal.
+      supabase.auth.exchangeCodeForSession(code).then(async ({ error: codeError }) => {
+        if (cancelled) return;
+        if (!codeError) return setSessionReady(true);
+        const { data: { session } } = await supabase.auth.getSession();
+        if (cancelled) return;
+        if (session) setSessionReady(true);
+        else setLinkError(LINK_EXPIRED);
       });
     } else {
-      // No code — check hash fragments were processed or existing session
-      // Give detectSessionInUrl a moment to process hash fragments
-      setTimeout(() => {
-        supabase.auth.getSession().then(({ data: { session } }) => {
-          if (session) {
-            setSessionReady(true);
-          } else if (!window.location.hash) {
-            setError("El enlace ha expirado o es invalido. Solicita uno nuevo.");
-          }
-        });
-      }, 1000);
+      // Sin código: esperamos a que hashClient procese el hash.
+      hashClient.auth.getSession().then(async ({ data: { session } }) => {
+        if (cancelled) return;
+        if (session) return handOff(session.access_token, session.refresh_token);
+        // Sin hash válido: sirve solo si ya hay una sesión activa en cookies.
+        const { data: { session: cookieSession } } = await supabase.auth.getSession();
+        if (cancelled || handedOff.current) return;
+        if (cookieSession) setSessionReady(true);
+        else setLinkError(LINK_EXPIRED);
+      });
     }
 
-    return () => subscription.unsubscribe();
+    return () => {
+      cancelled = true;
+      subscription.unsubscribe();
+    };
   }, [searchParams]);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -86,11 +113,11 @@ function RestablecerClaveContent() {
     setError("");
 
     if (!isMinLength) {
-      setError("La contrasena debe tener al menos 6 caracteres.");
+      setError("La contraseña debe tener al menos 6 caracteres.");
       return;
     }
     if (!passwordsMatch) {
-      setError("Las contrasenas no coinciden.");
+      setError("Las contraseñas no coinciden.");
       return;
     }
 
@@ -101,15 +128,20 @@ function RestablecerClaveContent() {
     });
 
     if (authError) {
-      setError(authError.message);
-    } else {
-      setSuccess(true);
-      // Also clear must_change_password flag
-      try {
-        await fetch("/api/perfil/password-changed", { method: "POST" });
-      } catch {}
+      setError(authErrorMessage(authError));
+      setSaving(false);
+      return;
     }
 
+    // Apaga la marca de "clave temporal" para que el portal no vuelva a
+    // exigir el cambio. Ahora sí hay sesión en cookies, así que el servidor
+    // reconoce al usuario.
+    const flagCleared = await markPasswordChanged();
+    if (!flagCleared) {
+      console.error("No se pudo marcar must_change_password = false tras el restablecimiento");
+    }
+
+    setSuccess(true);
     setSaving(false);
   }
 
@@ -129,7 +161,7 @@ function RestablecerClaveContent() {
             Tu contrasena ha sido restablecida exitosamente.
           </p>
           <a
-            href="/tpems"
+            href="/portal"
             className="inline-block bg-[#4FC3F7] hover:bg-[#29B6F6] text-white font-medium px-6 py-3 rounded-lg transition"
           >
             Ir al Portal de Alumnos
@@ -168,7 +200,16 @@ function RestablecerClaveContent() {
           Ingresa tu nueva contrasena.
         </p>
 
-        {!sessionReady ? (
+        {linkError ? (
+          <div className="text-center py-6">
+            <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-md text-sm mb-4">
+              {linkError}
+            </div>
+            <a href="/tpems/login" className="inline-block text-[#0288D1] hover:underline text-sm">
+              Solicitar un nuevo enlace
+            </a>
+          </div>
+        ) : !sessionReady ? (
           <div className="text-center py-8 text-gray-400 text-sm">
             Verificando enlace de restablecimiento...
           </div>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { authErrorMessage, markPasswordChanged } from "@/lib/auth-errors";
 
 export default function CambiarClavePage() {
   const [newPassword, setNewPassword] = useState("");
@@ -39,8 +40,9 @@ export default function CambiarClavePage() {
     });
 
     if (authError) {
-      setError(authError.message);
+      setError(authErrorMessage(authError));
     } else {
+      await markPasswordChanged();
       setMessage("Contraseña actualizada correctamente.");
       setNewPassword("");
       setConfirmPassword("");
