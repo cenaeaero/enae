@@ -37,7 +37,14 @@ function RestablecerClaveContent() {
   const [success, setSuccess] = useState(false);
   const [sessionReady, setSessionReady] = useState(false);
   const [linkError, setLinkError] = useState("");
+  const [verifying, setVerifying] = useState(false);
   const handedOff = useRef(false);
+
+  // Enlace nuevo (plantilla con {{ .TokenHash }}): el token de un solo uso NO se
+  // canjea al abrir la página, solo cuando el usuario pulsa "Continuar". Así los
+  // filtros de correo corporativos (Outlook Safe Links, Defender, etc.), que
+  // abren los enlaces para analizarlos, ya no lo gastan antes que el alumno.
+  const tokenHash = searchParams.get("token_hash");
 
   const isMinLength = newPassword.length >= 6;
   const passwordsMatch = confirmPassword.length > 0 && newPassword === confirmPassword;
@@ -45,6 +52,9 @@ function RestablecerClaveContent() {
 
   useEffect(() => {
     let cancelled = false;
+
+    // Con token_hash se espera el clic del usuario (ver continueWithToken).
+    if (tokenHash) return;
 
     // Copia la sesión de recuperación al cliente con cookies.
     async function handOff(accessToken: string, refreshToken: string) {
@@ -106,7 +116,26 @@ function RestablecerClaveContent() {
       cancelled = true;
       subscription.unsubscribe();
     };
-  }, [searchParams]);
+  }, [searchParams, tokenHash]);
+
+  async function continueWithToken() {
+    if (!tokenHash) return;
+    setVerifying(true);
+    setLinkError("");
+    const { error: otpError } = await supabase.auth.verifyOtp({
+      token_hash: tokenHash,
+      type: "recovery",
+    });
+    if (otpError) {
+      // Si ya hay sesión (p. ej. doble clic), igual se puede continuar.
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) setSessionReady(true);
+      else setLinkError(LINK_EXPIRED);
+    } else {
+      setSessionReady(true);
+    }
+    setVerifying(false);
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -208,6 +237,20 @@ function RestablecerClaveContent() {
             <a href="/tpems/login" className="inline-block text-[#0288D1] hover:underline text-sm">
               Solicitar un nuevo enlace
             </a>
+          </div>
+        ) : !sessionReady && tokenHash ? (
+          <div className="text-center py-4">
+            <p className="text-gray-500 text-sm mb-5">
+              Pulsa el botón para continuar con el restablecimiento de tu contraseña.
+            </p>
+            <button
+              type="button"
+              onClick={continueWithToken}
+              disabled={verifying}
+              className="w-full py-3.5 bg-[#4FC3F7] hover:bg-[#29B6F6] disabled:bg-[#B3E5FC] disabled:cursor-not-allowed text-white font-medium rounded-md transition text-base"
+            >
+              {verifying ? "Verificando..." : "Continuar"}
+            </button>
           </div>
         ) : !sessionReady ? (
           <div className="text-center py-8 text-gray-400 text-sm">
