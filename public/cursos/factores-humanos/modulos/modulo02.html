@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 2 — Gestión de la seguridad y del error · Factores Humanos para Controladores de Tránsito Aéreo · ENAE</title>
+<link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+
+<header class="header-curso">
+  <img class="logo-enae" src="../../../img/logo-enae.png" alt="ENAE">
+  <div class="marca">ENAE — Factores Humanos para Controladores de Tránsito Aéreo</div>
+  <h1>Módulo 2 · Gestión de la seguridad y del error</h1>
+  <div class="subtitulo">Sección 1: Conceptos básicos · 6 lecciones · Caso de reflexión · Autoevaluación</div>
+</header>
+
+<main class="contenedor">
+
+  <section class="bloque">
+    <h2>Presentación del módulo</h2>
+    <p>La aviación comercial es una de las actividades más seguras que existen. Ese resultado se debe a un cambio de enfoque: la seguridad dejó de entenderse como la reacción ante los accidentes y pasó a gestionarse como un proceso continuo de prevención, igual que cualquier otra función de la organización.</p>
+    <p>Este módulo tiene dos partes. La primera explica <strong>cómo se gestiona la seguridad operacional</strong> y por qué los accidentes son organizacionales. La segunda trata <strong>la gestión de las amenazas y del error</strong>: qué hace el controlador, en su posición, para que un error no termine en daño.</p>
+
+    <div class="objetivos">
+      <h3>Objetivos de aprendizaje</h3>
+      <ul>
+        <li>Explicar qué es la seguridad operacional y cómo evolucionó hacia los sistemas de gestión.</li>
+        <li>Describir el accidente organizacional con el modelo de Reason.</li>
+        <li>Clasificar los errores y distinguirlos de las violaciones.</li>
+        <li>Aplicar el proceso de gestión del riesgo y el marco de amenazas y errores (TEM) a una situación de control.</li>
+        <li>Reconocer el papel de la notificación y de la cultura justa en el aprendizaje de la organización.</li>
+      </ul>
+    </div>
+
+    <div class="indice-leccion">
+      <h4>Índice del módulo</h4>
+      <ol>
+        <li><a href="#l21">Lección 2.1 · ¿Qué es seguridad?</a></li>
+        <li><a href="#l22">Lección 2.2 · De los programas de prevención al sistema de gestión</a></li>
+        <li><a href="#l23">Lección 2.3 · El accidente organizacional</a></li>
+        <li><a href="#l24">Lección 2.4 · El error humano</a></li>
+        <li><a href="#l25">Lección 2.5 · Gestión del riesgo</a></li>
+        <li><a href="#l26">Lección 2.6 · Amenazas, errores y defensas en la posición de control</a></li>
+        <li><a href="#caso">Caso de reflexión</a></li>
+        <li><a href="#autoeval">Autoevaluación</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ LECCIÓN 2.1 ============ -->
+  <section class="bloque" id="l21">
+    <div class="leccion">
+      <span class="etiqueta">Lección 2.1</span>
+      <h2>¿Qué es seguridad?</h2>
+
+      <p>Antes de seguir, responda para usted mismo: ¿qué significa que una operación sea segura?</p>
+      <ul>
+        <li>¿Que no haya accidentes ni incidentes graves?</li>
+        <li>¿Que no existan peligros ni riesgos?</li>
+        <li>¿Que nadie cometa errores?</li>
+        <li>¿Que se cumplan todos los reglamentos?</li>
+      </ul>
+      <p>Ninguna de esas respuestas alcanza. Eliminar todos los accidentes es imposible, ninguna actividad humana está libre de riesgo, los errores son parte del desempeño normal, y una operación puede cumplir cada norma y aun así ser insegura.</p>
+
+      <div class="callout">
+        <strong>La definición que usa la aviación</strong>
+        La OACI describe la seguridad operacional como el estado en que los riesgos asociados a las actividades de aviación se reducen y controlan a un nivel aceptable. La seguridad no es la ausencia de riesgo: es mantenerlo bajo control mediante la identificación continua de peligros y la gestión de los riesgos.
+      </div>
+
+      <h3>Seguridad de qué</h3>
+      <p>La palabra <em>seguridad</em> se usa con apellidos distintos según el origen del daño que se quiere prevenir. Conviene no confundirlos:</p>
+      <table class="tabla-curso">
+        <thead>
+          <tr><th>Término</th><th>Qué previene</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Seguridad operacional</strong> (<em>safety</em>)</td><td>Daños originados en la propia operación: prácticas, procedimientos, equipos y decisiones. Es el tema de este curso.</td></tr>
+          <tr><td><strong>Seguridad de la aviación</strong> (<em>security</em>)</td><td>Actos de interferencia ilícita contra la aviación civil.</td></tr>
+          <tr><td>Seguridad de la información</td><td>Pérdida, alteración o acceso indebido a datos y sistemas, incluida la ciberseguridad.</td></tr>
+          <tr><td>Seguridad y salud en el trabajo</td><td>Daños a las personas por las condiciones en que trabajan.</td></tr>
+          <tr><td>Protección ambiental</td><td>Contaminación y daño al medio ambiente.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ LECCIÓN 2.2 ============ -->
+  <section class="bloque" id="l22">
+    <div class="leccion">
+      <span class="etiqueta">Lección 2.2</span>
+      <h2>De los programas de prevención al sistema de gestión</h2>
+
+      <p>Durante mucho tiempo, gestionar la seguridad consistió en establecer qué pasó, cuándo y quién tuvo la culpa. Ese enfoque resuelve daños ya ocurridos, pero explica poco sobre <em>por qué</em> ocurrieron y no evita que se repitan. La gestión actual se orienta a la ausencia de daño como resultado de la prevención.</p>
+
+      <h3>El sistema de gestión de la seguridad operacional</h3>
+      <p>Un sistema de gestión de la seguridad operacional (<strong>SMS</strong>, por sus siglas en inglés; también SGS o SMS en español) es la forma organizada de hacer esa prevención. La OACI lo exige a los proveedores de servicios de tránsito aéreo y lo estructura en cuatro componentes:</p>
+      <div class="flujo">
+        <div class="paso"><b>1. Política y objetivos</b><span>Compromiso de la dirección, responsabilidades definidas, personal clave y documentación.</span></div>
+        <div class="paso"><b>2. Gestión de riesgos</b><span>Identificar peligros, evaluar los riesgos y mitigarlos.</span></div>
+        <div class="paso"><b>3. Aseguramiento</b><span>Medir el desempeño, gestionar los cambios y mejorar el sistema.</span></div>
+        <div class="paso"><b>4. Promoción</b><span>Instrucción y comunicación para que todos conozcan su papel.</span></div>
+      </div>
+
+      <h3>Qué cambia respecto a un programa de prevención</h3>
+      <table class="tabla-curso">
+        <thead>
+          <tr><th>Programa de prevención</th><th>Sistema de gestión</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Responsabilidad del especialista en prevención.</td><td>Responsabilidad de la dirección y de cada persona.</td></tr>
+          <tr><td>Reacciona a los sucesos.</td><td>Combina lo reactivo, lo proactivo y lo predictivo.</td></tr>
+          <tr><td>Actividad separada de la operación.</td><td>Integrado a la estrategia y a las decisiones de la organización.</td></tr>
+          <tr><td>Busca al responsable.</td><td>Busca las causas y las condiciones que las hicieron posibles.</td></tr>
+        </tbody>
+      </table>
+      <p>La transición no es sencilla. Las personas actúan desde su experiencia, y un programa que "ha funcionado" genera resistencia al cambio. Por eso el SMS depende menos de sus documentos que de la cultura de la organización.</p>
+
+      <h3>Cultura de seguridad y cultura justa</h3>
+      <p>Una organización solo puede gestionar los errores que conoce. Para conocerlos necesita que las personas los notifiquen, y nadie notifica si teme ser castigado por un error honesto.</p>
+      <div class="callout exito">
+        <strong>Cultura justa</strong>
+        En una cultura justa no se sanciona a las personas por acciones, omisiones o decisiones acordes con su experiencia y formación. No se toleran, en cambio, la negligencia grave, las infracciones deliberadas ni los actos destructivos. La cultura justa distingue entre el error y la conducta inaceptable; es distinta de la impunidad.
+      </div>
+      <p>Las fuentes de información del sistema son varias y se complementan: notificación obligatoria y voluntaria de sucesos, investigaciones internas, auditorías, registro automático de datos de la operación y observación de operaciones normales.</p>
+
+      <h3>La seguridad también es económica</h3>
+      <p>La falta de seguridad tiene costos directos (daños, investigaciones, multas, seguros, litigios) e indirectos (reprocesos, pérdida de capacidad, reputación). Los daños, los defectos y los derroches son tres caras del mismo problema, y una gestión integrada de seguridad y calidad los aborda juntos.</p>
+    </div>
+  </section>
+
+  <!-- ============ LECCIÓN 2.3 ============ -->
+  <section class="bloque" id="l23">
+    <div class="leccion">
+      <span class="etiqueta">Lección 2.3</span>
+      <h2>El accidente organizacional</h2>
+
+      <p>Dos ideas resumen lo aprendido en décadas de investigación de accidentes: los sucesos que producen pérdidas rara vez tienen una causa única, y no son producto del azar. El psicólogo británico James Reason las reunió en el modelo que hoy usa toda la industria.</p>
+
+      <h3>El modelo de Reason</h3>
+      <p>Entre un peligro y el daño hay varias capas de defensa. Ninguna es perfecta: cada una tiene debilidades, que el modelo representa como agujeros. El accidente ocurre cuando los agujeros de todas las capas se alinean.</p>
+
+      <div class="capas" role="img" aria-label="Modelo de Reason: cuatro capas de defensa sucesivas, cada una con una debilidad">
+        <div class="capa latente"><b>Organización</b><small>Políticas, recursos, planificación, cultura</small></div>
+        <div class="capa latente"><b>Supervisión</b><small>Dotación, turnos, seguimiento</small></div>
+        <div class="capa latente"><b>Condiciones del puesto</b><small>Fatiga, carga de trabajo, equipos, entorno</small></div>
+        <div class="capa"><b>Actos en la primera línea</b><small>Errores y violaciones de quien opera</small></div>
+      </div>
+      <p class="capas-pie">Las tres primeras capas contienen condiciones latentes; la última, fallas activas.</p>
+
+      <table class="tabla-curso">
+        <thead>
+          <tr><th></th><th>Fallas activas</th><th>Condiciones latentes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Quién</strong></td><td>Personal de primera línea: controladores, pilotos, técnicos.</td><td>Quienes diseñan, planifican, asignan recursos y supervisan.</td></tr>
+          <tr><td><strong>Efecto</strong></td><td>Inmediato y visible.</td><td>Diferido: pueden permanecer ocultas por años.</td></tr>
+          <tr><td><strong>Ejemplo</strong></td><td>Una autorización a un nivel ya ocupado.</td><td>Un procedimiento ambiguo, una dotación insuficiente, una alarma mal configurada.</td></tr>
+        </tbody>
+      </table>
+
+      <p>La consecuencia práctica es que la organización mantiene control directo sobre las condiciones latentes: políticas, planificación, comunicación, asignación de recursos y supervisión. Prevenir el accidente organizacional significa:</p>
+      <ul>
+        <li>identificar y mejorar las condiciones de trabajo;</li>
+        <li>vigilar los procesos de la organización;</li>
+        <li>reforzar las defensas;</li>
+        <li>contener las fallas activas cuando se producen.</li>
+      </ul>
+
+      <h3>Lo que no se ve</h3>
+      <p>Por cada accidente hay muchos incidentes, y por cada incidente, una cantidad mucho mayor de errores que se corrigieron a tiempo y no dejaron huella. Las organizaciones investigan los accidentes porque son visibles, pero la mayor parte de la información útil está en la base de esa pirámide. Solo se accede a ella si las personas notifican.</p>
+
+      <div class="callout aviso">
+        <strong>Las consecuencias no son proporcionales</strong>
+        Un mismo error puede no tener efecto alguno o terminar en un accidente, según las circunstancias en que ocurre. Por eso la gravedad del resultado no sirve para juzgar a la persona que se equivocó.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LECCIÓN 2.4 ============ -->
+  <section class="bloque" id="l24">
+    <div class="leccion">
+      <span class="etiqueta">Lección 2.4</span>
+      <h2>El error humano</h2>
+
+      <p>Que errar es humano se sabe desde la Antigüedad. Lo nuevo es tratarlo como un dato del sistema y no como una falta moral. En términos operacionales, un <strong>error</strong> es una acción u omisión que lleva a un desvío respecto de las intenciones o expectativas de quien opera o de su organización.</p>
+      <p>Durante años, la expresión "error del piloto" cerró las investigaciones. Quedarse ahí asegura que el accidente se repita, porque la persona que estuvo activamente involucrada era solo el último eslabón. Lo mismo vale para el "error del controlador".</p>
+
+      <h3>Error y violación</h3>
+      <table class="tabla-curso">
+        <thead>
+          <tr><th>Tipo</th><th>Descripción</th><th>Ejemplo en control de tránsito aéreo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Desliz</strong></td><td>La intención era correcta, pero la acción salió distinta.</td><td>Decir "nivel 320" queriendo decir "nivel 230".</td></tr>
+          <tr><td><strong>Lapsus</strong></td><td>Falla de memoria: se omite un paso.</td><td>Olvidar una coordinación pendiente tras una interrupción.</td></tr>
+          <tr><td><strong>Equivocación</strong></td><td>La acción sigue el plan, pero el plan era inadecuado.</td><td>Elegir una secuencia de aproximación que no resuelve el conflicto.</td></tr>
+          <tr><td><strong>Violación</strong></td><td>Desvío deliberado de una norma o procedimiento.</td><td>Omitir de forma habitual un paso del relevo "porque nunca pasa nada".</td></tr>
+        </tbody>
+      </table>
+      <p>Los tres primeros son no intencionales. La violación es intencional, aunque rara vez busca causar daño: suele nacer de querer hacer el trabajo más rápido. El riesgo mayor es que se vuelva rutina y termine siendo la norma real de la dependencia.</p>
+
+      <h3>Por qué ocurren los errores</h3>
+      <p>El error aparece cuando el desempeño requerido no se alcanza, por una de dos razones:</p>
+      <div class="spec-grid">
+        <div class="spec-card"><strong>La capacidad está disminuida</strong><span class="valor">Fatiga, estrés, malestar físico, sobrecarga de trabajo, distracciones.</span></div>
+        <div class="spec-card"><strong>La exigencia es excesiva</strong><span class="valor">Carga de trabajo demasiado alta, instrucción insuficiente, objetivos poco realistas.</span></div>
+      </div>
+      <p>Las fuentes del error están en los mismos elementos del modelo SHELL. Procedimientos, equipos, entorno y personas son las mejores defensas cuando están bien ajustados, y las principales amenazas cuando no lo están.</p>
+
+      <h3>Lo que tienen en común muchos accidentes</h3>
+      <ul>
+        <li>El personal estaba calificado y entrenado.</li>
+        <li>Nadie quería provocar un accidente.</li>
+        <li>Todos actuaban de manera normal y rutinaria.</li>
+        <li>Alguien notó algo extraño y no lo dijo, o lo dijo sin firmeza.</li>
+        <li>El error no fue identificado ni abordado a tiempo.</li>
+        <li>Todos pensaban que la situación estaba bajo control.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ LECCIÓN 2.5 ============ -->
+  <section class="bloque" id="l25">
+    <div class="leccion">
+      <span class="etiqueta">Lección 2.5</span>
+      <h2>Gestión del riesgo</h2>
+
+      <p>La gestión del riesgo es la fase preventiva. Antes de decidir si un sistema es seguro hay que definir qué nivel de riesgo es aceptable, porque la seguridad absoluta no existe.</p>
+
+      <div class="spec-grid">
+        <div class="spec-card"><strong>Peligro</strong><span class="valor">Condición u objeto que puede causar o contribuir a un accidente o incidente.</span></div>
+        <div class="spec-card"><strong>Riesgo</strong><span class="valor">Probabilidad y gravedad previstas de las consecuencias de un peligro.</span></div>
+      </div>
+      <p>El riesgo es una estimación; lo que puede causar daño es el peligro. Por eso se actúa sobre los peligros para reducir el riesgo.</p>
+
+      <h3>El proceso</h3>
+      <div class="flujo">
+        <div class="paso"><b>1. Identificar</b><span>¿Qué peligros hay en esta operación o en este cambio?</span></div>
+        <div class="paso"><b>2. Analizar</b><span>¿Qué tan probable es la consecuencia y qué tan grave sería?</span></div>
+        <div class="paso"><b>3. Evaluar</b><span>¿El riesgo resultante es tolerable?</span></div>
+        <div class="paso"><b>4. Controlar</b><span>Eliminar el peligro, reducir la probabilidad o reducir la gravedad.</span></div>
+        <div class="paso"><b>5. Verificar</b><span>¿La medida se aplicó? ¿Cuál es el riesgo que queda?</span></div>
+      </div>
+
+      <h3>Matriz de riesgo</h3>
+      <p>La probabilidad y la gravedad se combinan en una matriz que ordena los riesgos en tres regiones. La siguiente es una versión simplificada con fines de instrucción; cada organización define la suya en su SMS.</p>
+      <table class="matriz">
+        <thead>
+          <tr><th>Probabilidad</th><th>Gravedad menor</th><th>Gravedad importante</th><th>Gravedad catastrófica</th></tr>
+        </thead>
+        <tbody>
+          <tr><th class="fila">Frecuente</th><td class="r-medio">Tolerable</td><td class="r-alto">Intolerable</td><td class="r-alto">Intolerable</td></tr>
+          <tr><th class="fila">Ocasional</th><td class="r-bajo">Aceptable</td><td class="r-medio">Tolerable</td><td class="r-alto">Intolerable</td></tr>
+          <tr><th class="fila">Improbable</th><td class="r-bajo">Aceptable</td><td class="r-bajo">Aceptable</td><td class="r-medio">Tolerable</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Intolerable:</strong> la operación no continúa en esas condiciones.</li>
+        <li><strong>Tolerable:</strong> se acepta solo con medidas de mitigación y seguimiento.</li>
+        <li><strong>Aceptable:</strong> no requiere medidas adicionales, pero se mantiene bajo vigilancia.</li>
+      </ul>
+
+      <h3>Cómo se debilitan las defensas</h3>
+      <p>Las defensas que se construyen sobre los peligros se desgastan con la operación diaria. En una dependencia de control, los "agujeros" se abren con cualquier cosa que aumente la probabilidad de error o reduzca la capacidad de detectarlo:</p>
+      <ul>
+        <li>aumento de la carga de trabajo o combinación de sectores;</li>
+        <li>meteorología adversa y desvíos;</li>
+        <li>aeronaves con problemas o en emergencia;</li>
+        <li>degradación de equipos;</li>
+        <li>factores de salud y problemas personales;</li>
+        <li>coordinaciones deficientes, olvidos y desvíos de los procedimientos.</li>
+      </ul>
+      <p>Lo difícil es que muchas veces no se sabe dónde ni cuándo se está abriendo un agujero. De ahí la importancia de las defensas redundantes: el controlador que vigila, las alertas del sistema y la verificación de la tripulación.</p>
+    </div>
+  </section>
+
+  <!-- ============ LECCIÓN 2.6 ============ -->
+  <section class="bloque" id="l26">
+    <div class="leccion">
+      <span class="etiqueta">Lección 2.6</span>
+      <h2>Amenazas, errores y defensas en la posición de control</h2>
+
+      <p>La formación en factores humanos empezó a fines de los años setenta con los pilotos y se centró en las relaciones entre personas. Hoy el marco de referencia es más amplio: la <strong>gestión de amenazas y errores</strong> (TEM), que la OACI adaptó al control de tránsito aéreo.</p>
+
+      <h3>Los tres conceptos del TEM</h3>
+      <table class="tabla-curso">
+        <thead>
+          <tr><th>Concepto</th><th>Qué es</th><th>Ejemplos</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Amenaza</strong></td><td>Suceso o error fuera del control del controlador que aumenta la complejidad de la operación.</td><td>Indicativos similares, meteorología, una falla de equipo, un error de colación de un piloto, un espacio aéreo restringido activado sin aviso.</td></tr>
+          <tr><td><strong>Error</strong></td><td>Acción u omisión del propio controlador que produce un desvío de lo previsto.</td><td>No detectar una colación incorrecta, ingresar un dato equivocado, omitir una coordinación.</td></tr>
+          <tr><td><strong>Estado no deseado</strong></td><td>Situación operacional con margen de seguridad reducido, resultado de una amenaza o un error mal gestionados.</td><td>Una aeronave ascendiendo a un nivel no autorizado; separación a punto de perderse.</td></tr>
+        </tbody>
+      </table>
+      <p>Las amenazas y los errores forman parte de cualquier turno normal. Lo que distingue una operación segura es que se detectan y se gestionan antes de llegar al estado no deseado, o que este se recupera a tiempo.</p>
+
+      <h3>Las cuatro fases de la gestión del error</h3>
+      <div class="flujo">
+        <div class="paso"><b>Prevenir</b><span>Gestión del riesgo: anticipar amenazas y preparar defensas.</span></div>
+        <div class="paso"><b>Detectar</b><span>Atrapar el error cuando ocurre: vigilancia, colación, verificación cruzada.</span></div>
+        <div class="paso"><b>Controlar</b><span>Resolver el problema que el error generó y recuperar la seguridad.</span></div>
+        <div class="paso"><b>Aprender</b><span>Notificar, analizar y mejorar, para la persona y para la organización.</span></div>
+      </div>
+
+      <h3>Resolver el problema: el modelo DECIDE</h3>
+      <p>Una vez atrapado el error, queda una situación no deseada que hay que resolver. El modelo DECIDE ordena ese proceso:</p>
+      <div class="flujo">
+        <div class="paso"><span class="letra">D</span><b>Detecte</b><span>que ocurrió algo que requiere solución.</span></div>
+        <div class="paso"><span class="letra">E</span><b>Estime</b><span>la situación y reúna la información disponible.</span></div>
+        <div class="paso"><span class="letra">C</span><b>Considere</b><span>las alternativas y elija la mejor.</span></div>
+        <div class="paso"><span class="letra">I</span><b>Implemente</b><span>la solución elegida.</span></div>
+        <div class="paso"><span class="letra">D</span><b>Determine</b><span>si dio el resultado esperado.</span></div>
+        <div class="paso"><span class="letra">E</span><b>Evalúe</b><span>lo ocurrido y notifíquelo.</span></div>
+      </div>
+
+      <h3>El TRM como defensa</h3>
+      <p>Las defensas frente al error son de distinto tipo: una dirección sensata, buena instrucción, procedimientos bien definidos, tecnología adecuada y equipos que aplican TRM. Las cuatro primeras dependen sobre todo de la organización; la última se ejerce en cada turno. Un equipo que aplica TRM:</p>
+      <ul>
+        <li>trabaja coordinado, dentro de la sala y con las tripulaciones;</li>
+        <li>mantiene mejor la conciencia situacional;</li>
+        <li>se comunica con más precisión;</li>
+        <li>toma mejores decisiones;</li>
+        <li>detecta antes los errores propios y ajenos.</li>
+      </ul>
+      <div class="callout">
+        <strong>Una regla para recordar: ABCDE</strong>
+        <strong>A</strong>prendizaje continuo · <strong>B</strong>arreras al error · <strong>C</strong>omunicación eficiente · <strong>D</strong>etección temprana · <strong>E</strong>standarización.
+      </div>
+
+      <h3>Por qué se producen las violaciones</h3>
+      <p>La mayoría empieza por "torcer un poco" la regla. Cuatro factores las favorecen:</p>
+      <ol>
+        <li><strong>Resignación:</strong> "así se ha hecho siempre aquí".</li>
+        <li><strong>Exceso de confianza:</strong> "yo sé manejarlo".</li>
+        <li><strong>Oportunidad:</strong> nadie está mirando o el atajo está a mano.</li>
+        <li><strong>Mala planificación:</strong> el procedimiento no se puede cumplir en el tiempo o con los recursos disponibles.</li>
+      </ol>
+      <p>El cuarto factor es una condición latente: cuando un procedimiento se incumple de forma generalizada, conviene revisar el procedimiento antes que a las personas.</p>
+    </div>
+  </section>
+
+  <!-- ============ CASO DE REFLEXIÓN ============ -->
+  <section id="caso">
+    <div class="caso-practico">
+      <div class="header-caso">
+        <div class="icono">CR</div>
+        <h2 style="margin:0;border:none;">Caso de reflexión — Indicativos similares</h2>
+      </div>
+
+      <div class="escenario">
+        <strong>Escenario</strong>
+        <p>En un sector de aproximación operan a la vez dos vuelos de la misma compañía con indicativos casi idénticos, que difieren en un solo dígito. El sector trabaja combinado con el adyacente por falta de dotación. El controlador autoriza el descenso a uno de ellos; el otro, que esperaba esa misma autorización, la colaciona. Las dos colaciones se superponen y el controlador escucha solo una parte. Segundos después observa en la presentación que el vuelo equivocado inicia el descenso hacia un nivel ocupado. Lo detiene de inmediato, restablece la situación y los vuelos mantienen la separación.</p>
+      </div>
+
+      <strong>Preguntas guía</strong>
+      <ul class="preguntas-caso">
+        <li>Clasifique los elementos del escenario en amenazas, errores y estado no deseado.</li>
+        <li>¿Qué condiciones latentes identifica?</li>
+        <li>¿Qué defensa funcionó? ¿Cuáles fallaron?</li>
+        <li>¿Debería notificarse este suceso aunque no hubo pérdida de separación? ¿Por qué?</li>
+      </ul>
+
+      <details class="respuestas-modelo">
+        <summary>Respuesta modelo (haga clic para expandir tras resolver)</summary>
+        <div style="padding:14px 6px;">
+          <p><strong>Amenazas:</strong> los indicativos similares, la colación del piloto equivocado y la superposición de transmisiones. <strong>Error:</strong> no confirmar una colación que se escuchó incompleta. <strong>Estado no deseado:</strong> una aeronave descendiendo sin autorización hacia un nivel ocupado.</p>
+          <p><strong>Condiciones latentes:</strong> sectores combinados por falta de dotación, que elevan la carga de trabajo, y la programación de dos vuelos con indicativos casi iguales en la misma franja horaria.</p>
+          <p><strong>Defensas:</strong> falló la colación como barrera, porque no se verificó completa. Funcionó la vigilancia del controlador sobre la presentación, que permitió detectar el desvío y recuperar la situación.</p>
+          <p><strong>Notificación:</strong> sí. Que no haya habido daño no significa que no haya nada que aprender. La notificación permite a la organización actuar sobre las condiciones latentes, por ejemplo pidiendo a la compañía que cambie uno de los indicativos. En una cultura justa, este tipo de reporte no tiene consecuencias para quien lo hace.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ AUTOEVALUACIÓN ============ -->
+  <section class="bloque" id="autoeval">
+    <h2>Autoevaluación</h2>
+    <p>Responda mentalmente cada pregunta antes de abrir la respuesta. No lleva calificación.</p>
+    <div class="autoeval">
+      <div class="item">
+        <p>¿Por qué "cero accidentes" no es una buena definición de seguridad?</p>
+        <details><summary>Ver respuesta</summary><p>Porque el riesgo no se puede eliminar por completo, y una operación puede no haber tenido accidentes y aun así estar operando con riesgos fuera de control. La seguridad es mantener el riesgo en un nivel aceptable.</p></details>
+      </div>
+      <div class="item">
+        <p>¿Cuáles son los cuatro componentes de un SMS?</p>
+        <details><summary>Ver respuesta</summary><p>Política y objetivos de seguridad operacional, gestión de riesgos, aseguramiento y promoción.</p></details>
+      </div>
+      <div class="item">
+        <p>¿Qué diferencia una falla activa de una condición latente?</p>
+        <details><summary>Ver respuesta</summary><p>La falla activa la comete el personal de primera línea y tiene efecto inmediato. La condición latente se origina en decisiones de diseño, planificación o gestión y puede permanecer oculta mucho tiempo.</p></details>
+      </div>
+      <div class="item">
+        <p>¿Qué distingue un error de una violación?</p>
+        <details><summary>Ver respuesta</summary><p>La intención. El error no es intencional; la violación es un desvío deliberado de una norma o procedimiento.</p></details>
+      </div>
+      <div class="item">
+        <p>En el marco TEM, ¿qué es un estado no deseado?</p>
+        <details><summary>Ver respuesta</summary><p>Una situación operacional con el margen de seguridad reducido, resultado de una amenaza o un error que no se gestionaron a tiempo.</p></details>
+      </div>
+      <div class="item">
+        <p>¿Qué protege y qué no protege la cultura justa?</p>
+        <details><summary>Ver respuesta</summary><p>Protege a quien comete un error honesto, acorde con su experiencia y formación. No protege la negligencia grave, las infracciones deliberadas ni los actos destructivos.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2>Resumen del módulo</h2>
+    <ul>
+      <li>La seguridad operacional es mantener el riesgo en un nivel aceptable mediante la identificación de peligros y la gestión de riesgos.</li>
+      <li>El SMS integra la seguridad a la gestión de la organización y es responsabilidad de la dirección y de cada persona.</li>
+      <li>Los accidentes son organizacionales: resultan de la combinación de condiciones latentes y fallas activas.</li>
+      <li>El error es parte del desempeño normal. Se gestiona previniendo, detectando, controlando y aprendiendo.</li>
+      <li>Las amenazas y los errores se manejan en cada turno; el TRM es la defensa que ejerce el propio equipo.</li>
+      <li>Sin notificación no hay aprendizaje, y sin cultura justa no hay notificación.</li>
+    </ul>
+
+    <h3>Referencias de consulta</h3>
+    <ul>
+      <li>OACI, Anexo 19 al Convenio sobre Aviación Civil Internacional — Gestión de la seguridad operacional.</li>
+      <li>OACI, Doc 9859 — Manual de gestión de la seguridad operacional.</li>
+      <li>OACI, Circular 314 — Manejo de amenazas y errores (TEM) en el control de tránsito aéreo.</li>
+      <li>OACI, Doc 9910 — Manual sobre la observación de la seguridad operacional en las operaciones normales (NOSS).</li>
+      <li>Reason, J. — <em>Managing the Risks of Organizational Accidents</em>.</li>
+    </ul>
+  </section>
+
+  <nav class="nav-modulos">
+    <a href="modulo01.html"><small>Anterior</small>← Módulo 1 · Conceptos básicos</a>
+    <a class="next" href="modulo03.html"><small>Siguiente</small>Módulo 3 · El entorno de trabajo →</a>
+  </nav>
+
+</main>
+
+<footer class="pie-curso">
+  <p>© 2026 ENAE — Factores Humanos para Controladores de Tránsito Aéreo · Módulo 2</p>
+</footer>
+
+</body>
+</html>

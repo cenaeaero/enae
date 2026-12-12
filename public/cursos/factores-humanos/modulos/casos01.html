@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casos de estudio (parte 1) — Torre y aproximación · Factores Humanos para Controladores de Tránsito Aéreo · ENAE</title>
+<link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+
+<header class="header-curso">
+  <img class="logo-enae" src="../../../img/logo-enae.png" alt="ENAE">
+  <div class="marca">ENAE — Factores Humanos para Controladores de Tránsito Aéreo</div>
+  <h1>Casos de estudio — Parte 1 de 2</h1>
+  <div class="subtitulo">Sección 3: Aplicación · Los doce factores · Seis casos de torre de control y aproximación</div>
+</header>
+
+<main class="contenedor">
+
+  <section class="bloque">
+    <h2>Presentación</h2>
+    <p>Los seis módulos anteriores entregaron conceptos. Esta sección los pone a trabajar sobre diez sucesos de control de tránsito aéreo. Ninguno terminó en accidente: en todos, alguna barrera funcionó a tiempo. Por eso sirven para aprender, porque muestran cómo se alinean las fallas y también qué las detuvo.</p>
+
+    <div class="callout aviso">
+      <strong>Sobre estos casos</strong>
+      Se basan en incidentes reales investigados en Chile en la década de 2000. Están resumidos y anonimizados: no se identifican operadores, aeronaves, personas ni fechas, y los lugares se describen de forma genérica. Los equipos y procedimientos corresponden a esa época. El propósito es comprender por qué las acciones de cada persona tenían sentido para ella en ese momento, no asignar culpas.
+    </div>
+
+    <div class="objetivos">
+      <h3>Objetivos de aprendizaje</h3>
+      <ul>
+        <li>Reconocer en un suceso real los factores humanos estudiados en el curso.</li>
+        <li>Distinguir las fallas activas de las condiciones latentes que las hicieron posibles.</li>
+        <li>Identificar las barreras que fallaron y las que funcionaron.</li>
+        <li>Proponer defensas a nivel personal, de equipo y de organización.</li>
+      </ul>
+    </div>
+
+    <div class="indice-leccion">
+      <h4>Índice de la parte 1</h4>
+      <ol>
+        <li><a href="#factores">Los doce factores</a></li>
+        <li><a href="#metodo">Cómo trabajar un caso</a></li>
+        <li><a href="#c1">Caso 1 · Dos despegues a la vez</a></li>
+        <li><a href="#c2">Caso 2 · La pista que no se veía</a></li>
+        <li><a href="#c3">Caso 3 · El avión que ya estaba en el hangar</a></li>
+        <li><a href="#c4">Caso 4 · "Extienda tramo con el viento"</a></li>
+        <li><a href="#c5">Caso 5 · El segundo venía más rápido</a></li>
+        <li><a href="#c6">Caso 6 · La frustrada que nadie esperaba</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ LOS DOCE FACTORES ============ -->
+  <section class="bloque" id="factores">
+    <h2>Los doce factores</h2>
+    <p>En los años noventa, tras varios accidentes relacionados con el mantenimiento, Gordon Dupont elaboró para la autoridad de transporte de Canadá una lista de doce condiciones que preceden con frecuencia a un error. Nació para técnicos de mantenimiento y se extendió luego a pilotos, despachadores, personal de plataforma y controladores, porque las doce condiciones son comunes a todos; lo que cambia es cómo se presentan en cada puesto. La lista es una ayuda de memoria, no un modelo causal. Casi todos sus elementos se trataron ya en los módulos.</p>
+
+    <table class="tabla-curso">
+      <thead>
+        <tr><th>Factor</th><th>En qué consiste</th><th>Dónde se estudió</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. Problemas de comunicación</strong></td><td>No lograr que el otro entienda, o no entender; no escuchar.</td><td>Lección 5.1</td></tr>
+        <tr><td><strong>2. Complacencia</strong></td><td>Exceso de confianza que baja el nivel de alerta.</td><td>Lección 4.5</td></tr>
+        <tr><td><strong>3. Falta de conocimiento</strong></td><td>Experiencia o capacitación insuficiente para la tarea.</td><td>Lección 4.1</td></tr>
+        <tr><td><strong>4. Distracción</strong></td><td>La atención se aparta de su foco, por una interrupción o por un estado emocional.</td><td>Lección 4.4</td></tr>
+        <tr><td><strong>5. Dificultades de trabajo en equipo</strong></td><td>Falta de acción conjunta y coordinada.</td><td>Lección 5.3</td></tr>
+        <tr><td><strong>6. Fatiga</strong></td><td>Menor capacidad de desempeño por falta de sueño, vigilia prolongada o carga.</td><td>Lección 4.7</td></tr>
+        <tr><td><strong>7. Dificultad para usar los recursos</strong></td><td>No emplear, o no tener, las herramientas, la información o la ayuda disponibles.</td><td>Lecciones 4.8 y 6.3</td></tr>
+        <tr><td><strong>8. Presión</strong></td><td>Sentirse obligado a actuar con prisa o fuera de las condiciones normales.</td><td>Lecciones 4.6 y 4.9</td></tr>
+        <tr><td><strong>9. Falta de asertividad</strong></td><td>No expresar a tiempo una duda, una necesidad o un desacuerdo.</td><td>Lección 5.2</td></tr>
+        <tr><td><strong>10. Estrés</strong></td><td>Demanda que supera la capacidad de respuesta y altera el desempeño.</td><td>Lección 4.6</td></tr>
+        <tr><td><strong>11. Pérdida de conciencia situacional</strong></td><td>Imagen incompleta o equivocada de lo que ocurre y de lo que viene.</td><td>Lección 4.4</td></tr>
+        <tr><td><strong>12. Normas inapropiadas</strong></td><td>Costumbres del grupo que se apartan de los procedimientos formales.</td><td>Lecciones 2.6 y 3.4</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ MÉTODO ============ -->
+  <section class="bloque" id="metodo">
+    <h2>Cómo trabajar un caso</h2>
+    <div class="flujo">
+      <div class="paso"><span class="letra">1</span><b>Leer el relato</b><span>Sin abrir el análisis.</span></div>
+      <div class="paso"><span class="letra">2</span><b>Ponerse en el puesto</b><span>¿Qué veía, sabía y esperaba cada persona?</span></div>
+      <div class="paso"><span class="letra">3</span><b>Identificar</b><span>Amenazas, errores y factores de la lista.</span></div>
+      <div class="paso"><span class="letra">4</span><b>Buscar lo latente</b><span>¿Qué condiciones de la organización lo facilitaron?</span></div>
+      <div class="paso"><span class="letra">5</span><b>Barreras</b><span>¿Cuáles fallaron, cuáles funcionaron, cuáles faltaban?</span></div>
+      <div class="paso"><span class="letra">6</span><b>Comparar</b><span>Abrir el análisis y contrastarlo con el propio.</span></div>
+    </div>
+    <p>El análisis que acompaña a cada caso no es la única lectura posible. Si el suyo difiere y puede fundamentarlo, es igual de válido.</p>
+  </section>
+
+  <!-- ============ CASO 1 ============ -->
+  <section id="c1">
+    <div class="caso-practico">
+      <div class="header-caso">
+        <div class="icono">1</div>
+        <h2 style="margin:0;border:none;">Caso 1 — Dos despegues a la vez</h2>
+      </div>
+      <p><strong>Dependencia:</strong> torre de control · <strong>Suceso:</strong> despegue abortado por instrucción de la torre</p>
+
+      <div class="escenario">
+        <strong>Qué pasó</strong>
+        <p>Un aeropuerto había comenzado hacía poco a operar con dos pistas paralelas. Dos vuelos IFR ruedan para salir, uno hacia cada pista. Al segundo se lo detiene seis minutos en una calle de rodaje por otro tránsito, sin informarle la demora ni su número en la secuencia. El primero queda alineado en la pista principal. El segundo entra a la paralela, se declara listo y recibe la instrucción de mantener fuera de pista. El controlador local acuerda con el centro de control un nuevo orden de salida, con dos minutos entre ambos. Segundos después el centro libera a los dos. El controlador autoriza el despegue del primero y, cuatro segundos más tarde, el del segundo. Ambos inician la carrera. Unos cincuenta segundos después la torre ordena al segundo mantener posición, y la tripulación aborta. El vuelo vuelve al umbral y despega cinco minutos más tarde, veinte minutos después de haber iniciado el rodaje.</p>
+      </div>
+
+      <strong>Preguntas guía</strong>
+      <ul class="preguntas-caso">
+        <li>¿Qué imagen del tráfico tenía el controlador al dar la segunda autorización?</li>
+        <li>¿Qué papel tuvo que la operación con pistas paralelas fuera reciente?</li>
+        <li>¿Qué efecto tuvo no informar las demoras a las tripulaciones?</li>
+      </ul>
+
+      <details class="respuestas-modelo">
+        <summary>Análisis (abrir después de resolver)</summary>
+        <div style="padding:14px 6px;">
+          <p><strong>Lo que estableció la investigación:</strong> se autorizaron despegues simultáneos sin tener asegurada la separación IFR entre ambos. Contribuyeron la falta de vigilancia sobre el rodaje del segundo vuelo, la poca experiencia de la dependencia con pistas paralelas y la disposición de las posiciones en la torre.</p>
+          <p><strong>Factores:</strong> distracción y pérdida de conciencia situacional (el controlador acababa de acordar una secuencia con dos minutos de diferencia y actuó contra ella); falta de conocimiento, entendida como falta de práctica en un escenario nuevo.</p>
+          <p><strong>Condición latente:</strong> un cambio operacional mayor puesto en servicio sin que los hábitos de trabajo estuvieran consolidados. Es un asunto de gestión del cambio (Módulo 2), más que de una persona.</p>
+          <p><strong>Barreras:</strong> falló la secuencia acordada; funcionó la vigilancia visual de la pista, aunque tarde.</p>
+          <p><strong>Para llevarse:</strong> la "liberación" del centro autoriza a despegar, no obliga a hacerlo de inmediato. Tras cualquier cambio de plan conviene una pausa para reconstruir la imagen antes de transmitir.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ CASO 2 ============ -->
+  <section id="c2">
+    <div class="caso-practico">
+      <div class="header-caso">
+        <div class="icono">2</div>
+        <h2 style="margin:0;border:none;">Caso 2 — La pista que no se veía</h2>
+      </div>
+      <p><strong>Dependencia:</strong> torre de control · <strong>Suceso:</strong> aterrizaje con la pista ocupada</p>
+
+      <div class="escenario">
+        <strong>Qué pasó</strong>
+        <p>Madrugada con niebla: visibilidad de unos 1.000 metros y menos en la pista. Dos vuelos internacionales vienen en secuencia ILS, separados ocho millas. El controlador local autoriza a aterrizar al primero cuando lo tiene a la vista, y lo pierde de vista a una milla de la pista. No consulta el radar de superficie. Dos minutos después supone que ya aterrizó, le indica por qué calle abandonar la pista y lo envía a la frecuencia de control terrestre. Acto seguido autoriza a aterrizar al segundo. El primero, sin embargo, pasó de largo la calle indicada y no llamó a control terrestre, donde nadie advirtió su ausencia. Un minuto después llama a la torre: está al final de la pista y pregunta por dónde salir. El controlador lo envía a una zona de giro y no cancela la autorización del segundo. La tripulación que viene en final, inquieta, pregunta directamente a la otra aeronave si sigue en la pista. El segundo vuelo aterriza.</p>
+      </div>
+
+      <strong>Preguntas guía</strong>
+      <ul class="preguntas-caso">
+        <li>¿En qué supuestos se apoyó el controlador y cómo pudo verificarlos?</li>
+        <li>Cuando el primer vuelo avisa que sigue en la pista, ¿por qué cree que no se ordenó la aproximación frustrada?</li>
+        <li>¿Quiénes más pudieron interrumpir la secuencia?</li>
+      </ul>
+
+      <details class="respuestas-modelo">
+        <summary>Análisis (abrir después de resolver)</summary>
+        <div style="padding:14px 6px;">
+          <p><strong>Lo que estableció la investigación:</strong> pérdida de conciencia situacional del controlador local; no se usaron los sistemas de visualización; la baja visibilidad no se compensó con más vigilancia; control terrestre y el supervisor no intervinieron; la aeronave no siguió la instrucción de salida ni cambió de frecuencia. Redujeron el riesgo el aviso de la primera tripulación y la inquietud de la segunda.</p>
+          <p><strong>Factores:</strong> pérdida de conciencia situacional; dificultad para usar los recursos (el radar de superficie existía); problemas de trabajo en equipo (un tránsito esperado que no llama es una señal); complacencia.</p>
+          <p><strong>El momento clave:</strong> con información nueva y poco tiempo, el controlador mantuvo el plan en curso. Es la dificultad para abandonar la opción ya elegida, que la lección 4.9 señala entre lo que deteriora una decisión. La pregunta "¿está libre la pista?" tenía una sola respuesta segura.</p>
+          <p><strong>Barreras:</strong> fallaron la observación visual, la verificación en pantalla y la coordinación entre posiciones. Funcionó la última: las tripulaciones hablando entre sí.</p>
+          <p><strong>Para llevarse:</strong> cuando se pierde la referencia visual, "supongo que aterrizó" debe reemplazarse por una verificación. En baja visibilidad, el informe de pista libre es la barrera.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ CASO 3 ============ -->
+  <section id="c3">
+    <div class="caso-practico">
+      <div class="header-caso">
+        <div class="icono">3</div>
+        <h2 style="margin:0;border:none;">Caso 3 — El avión que ya estaba en el hangar</h2>
+      </div>
+      <p><strong>Dependencia:</strong> torre de control de un aeródromo regional · <strong>Suceso:</strong> activación innecesaria del servicio de alerta</p>
+
+      <div class="escenario">
+        <strong>Qué pasó</strong>
+        <p>Una avioneta de club aéreo regresa de un vuelo local VFR. La torre le indica primero un circuito para una pista; el piloto pide la opuesta, y se le niega por un reactor comercial que va a despegar. Dos minutos después la torre cambia de plan y le da aproximación directa a la pista que pidió. El reactor despega y es transferido. En ese mismo minuto la avioneta notifica final largo y recibe la autorización de aterrizaje. El controlador no vuelve a mirarla. Seis minutos más tarde le pide su distancia y no obtiene respuesta. La llama una docena de veces en cuatro minutos, informa a aproximación, y se activa el servicio de alerta. Otra aeronave del club, lista para salir, queda retenida. Su piloto comenta entonces que hace cuatro o cinco minutos vio entrar un avión al hangar. Una llamada telefónica lo confirma: la avioneta aterrizó, rodó y se guardó sin que la torre la viera.</p>
+      </div>
+
+      <strong>Preguntas guía</strong>
+      <ul class="preguntas-caso">
+        <li>¿Qué ocupaba la atención del controlador cuando autorizó el aterrizaje?</li>
+        <li>¿Qué habría pasado si en esos minutos otro tránsito hubiese necesitado la pista?</li>
+        <li>¿Qué responsabilidad cabe al piloto?</li>
+      </ul>
+
+      <details class="respuestas-modelo">
+        <summary>Análisis (abrir después de resolver)</summary>
+        <div style="padding:14px 6px;">
+          <p><strong>Lo que estableció la investigación:</strong> el controlador de aeródromo no observó el arribo, el rodaje ni el ingreso al hangar. Se recomendó entrenamiento y difundir el caso para reforzar la vigilancia constante.</p>
+          <p><strong>Factores:</strong> complacencia y distracción. La autorización de aterrizaje se vivió como el cierre de la tarea, cuando la tarea termina con la aeronave fuera de la pista. La atención se fue con el reactor comercial, percibido como el tránsito importante.</p>
+          <p><strong>Lo que el informe no examinó:</strong> el piloto no notificó pista libre, y dos cambios de plan en dos minutos pudieron dejar al controlador con una imagen confusa de por dónde llegaría la avioneta.</p>
+          <p><strong>Barreras:</strong> falló la vigilancia visual. Funcionó, por azar, un tercero que había visto algo y lo dijo.</p>
+          <p><strong>Para llevarse:</strong> el suceso parece menor, y lo es por su resultado. Lo que revela es una pista sin vigilar durante seis minutos. El tránsito "fácil" es el que menos atención recibe.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ CASO 4 ============ -->
+  <section id="c4">
+    <div class="caso-practico">
+      <div class="header-caso">
+        <div class="icono">4</div>
+        <h2 style="margin:0;border:none;">Caso 4 — "Extienda tramo con el viento"</h2>
+      </div>
+      <p><strong>Dependencia:</strong> torre de control y centro de control · <strong>Suceso:</strong> descenso hacia el terreno de noche, con alarma de proximidad a bordo</p>
+
+      <div class="escenario">
+        <strong>Qué pasó</strong>
+        <p>Cerca de la medianoche, un reactor comercial en su cuarto tramo del día pide al centro una aproximación visual. Con la pista a la vista, el centro la autoriza con navegación propia. La torre, que quiere sacar una salida antes, pide al centro que el vuelo entre a base más lejos. El centro responde "va contigo, tú lo manejas" y lo transfiere. En la torre, la frecuencia la lleva una persona en proceso de habilitación, bajo la supervisión de su instructor. El copiloto tarda medio minuto en llamar y notifica, en inglés y con interferencia, que está por entrar a base. El mensaje no se entiende; no se pide repetir ni se mira la pantalla radar. La torre ordena extender el tramo con el viento y esperar autorización para base, sin dar el motivo ni un límite. La tripulación deshace el viraje y vuela hacia una zona sin luces, con cerros, buscando un tránsito que no existe. Desciende sin advertirlo. Un minuto después se aprueba el viraje; al iniciarlo, los pilotos ven un cerro a su nivel y suena la alarma de proximidad al terreno. Ascienden, lo rodean y aterrizan. Las pantallas del centro y de la torre mostraban una alerta de altitud; en ambas dependencias se entendió que no les correspondía actuar.</p>
+      </div>
+
+      <strong>Preguntas guía</strong>
+      <ul class="preguntas-caso">
+        <li>¿Qué entendió cada dependencia en la coordinación "va contigo, tú lo manejas"?</li>
+        <li>¿Qué información le faltó a la tripulación para manejar la extensión con seguridad?</li>
+        <li>¿De quién era la alerta de altitud?</li>
+        <li>¿Qué exige a quien instruye tener a un alumno en la frecuencia?</li>
+      </ul>
+
+      <details class="respuestas-modelo">
+        <summary>Análisis (abrir después de resolver)</summary>
+        <div style="padding:14px 6px;">
+          <p><strong>Lo que estableció la investigación:</strong> la torre alteró una aproximación visual nocturna ya autorizada, con una maniobra que hace perder la pista de vista; la tripulación perdió conciencia situacional, con el efecto de "agujero negro" propio de volar de noche sobre terreno sin luces; y no se dio información pese a la alerta en pantalla. Además: coordinación ineficiente entre dependencias, fraseología sin límite ni motivo, no se usó el radar de la torre, la torre no tenía información sobre los cerros, y la carta de acuerdo permitía extender el circuito varias millas sin considerar obstáculos. La tripulación acumulaba siete horas de vuelo.</p>
+          <p><strong>Factores:</strong> problemas de comunicación en tres puntos (la coordinación ambigua, el mensaje no entendido y no aclarado, la instrucción incompleta); pérdida de conciencia situacional en tierra y a bordo; presión por despachar la salida; dificultades de trabajo en equipo entre dependencias; fatiga probable en la cabina.</p>
+          <p><strong>Condiciones latentes:</strong> una carta de acuerdo que no consideraba el terreno, y la creencia extendida de que en una aproximación visual el terreno es asunto exclusivo del piloto. Esa creencia convirtió una alerta en algo que dos dependencias vieron y ninguna atendió.</p>
+          <p><strong>Barreras:</strong> funcionó la última, el sistema de a bordo.</p>
+          <p><strong>Para llevarse:</strong> no entender un mensaje y no pedir que lo repitan es decidir sin información. Una instrucción que saca a una aeronave de su trayectoria lleva motivo y límite. Una alerta se atiende aunque "no sea mía". Quien instruye sigue siendo responsable de la posición.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ CASO 5 ============ -->
+  <section id="c5">
+    <div class="caso-practico">
+      <div class="header-caso">
+        <div class="icono">5</div>
+        <h2 style="margin:0;border:none;">Caso 5 — El segundo venía más rápido</h2>
+      </div>
+      <p><strong>Dependencia:</strong> control de aproximación radar · <strong>Suceso:</strong> pérdida de separación, aproximación frustrada y vectores bajo la altitud mínima</p>
+
+      <div class="escenario">
+        <strong>Qué pasó</strong>
+        <p>De noche, el centro transfiere a aproximación dos reactores en secuencia hacia el mismo aeropuerto, con cuatro minutos y 29 millas entre ellos. A ninguno se le asigna velocidad ni número en la secuencia. El segundo desciende mucho más rápido: a 36 millas la diferencia es de más de 120 nudos y la distancia ya bajó a 17 millas; poco después, a 10. El controlador da información de tránsito y autoriza la aproximación sin restricciones. Lo comenta con la torre en tono de broma; la respuesta es "que pase de largo no más". Con el segundo a 17 millas del aeropuerto le pide la velocidad mínima de aproximación y lo pasa a la torre. Con el primero a una milla de la pista y el segundo a menos de cuatro, a 700 pies de diferencia y con la alerta de conflicto activada, pide por medio de la torre que el segundo frustre. En lugar de dejarlo volar la aproximación frustrada publicada, lo saca con vectores, con una instrucción larga que incluye alternativas. El piloto contesta que no entendió. Sigue un rumbo hacia un sector cuya altitud mínima supera en miles de pies la que lleva el avión, y otro que el piloto no ejecuta: intercepta por su cuenta y aterriza.</p>
+      </div>
+
+      <strong>Preguntas guía</strong>
+      <ul class="preguntas-caso">
+        <li>¿Cuándo era evidente el problema y qué herramientas había para resolverlo?</li>
+        <li>¿Qué dice el intercambio con la torre sobre cómo se veía la situación?</li>
+        <li>¿Por qué es más riesgosa la segunda parte del suceso que la primera?</li>
+      </ul>
+
+      <details class="respuestas-modelo">
+        <summary>Análisis (abrir después de resolver)</summary>
+        <div style="padding:14px 6px;">
+          <p><strong>Lo que estableció la investigación:</strong> gestión sin anticipación; se dejó que los tránsitos se separaran solos y se reaccionó tarde, cuando un ajuste de velocidad a tiempo lo habría resuelto. Después, de noche, se abandonó la frustrada publicada y se vectorizó por debajo de las altitudes mínimas, con instrucciones confusas. Se recomendó reentrenar en técnicas radar a todos los controladores de la unidad.</p>
+          <p><strong>Factores:</strong> complacencia (un problema visible durante diez minutos tratado como anécdota); normas inapropiadas (improvisar vectores donde hay un procedimiento publicado); dificultades de trabajo en equipo (la torre participa de la broma y no cuestiona); comunicación (una instrucción con alternativas a una tripulación en plena frustrada).</p>
+          <p><strong>Condición latente:</strong> que la recomendación alcance a toda la unidad indica que la práctica no era de una sola persona.</p>
+          <p><strong>Barreras:</strong> funcionaron la alerta de conflicto y la tripulación, que pidió aclaración y dejó de seguir un vector que no le convencía.</p>
+          <p><strong>Para llevarse:</strong> la aproximación frustrada publicada garantiza el franqueamiento de obstáculos; un vector improvisado no. Y una primera falla resuelta con prisa suele producir la segunda.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ CASO 6 ============ -->
+  <section id="c6">
+    <div class="caso-practico">
+      <div class="header-caso">
+        <div class="icono">6</div>
+        <h2 style="margin:0;border:none;">Caso 6 — La frustrada que nadie esperaba</h2>
+      </div>
+      <p><strong>Dependencia:</strong> control de aproximación radar y torre · <strong>Suceso:</strong> cuasicolisión, con aviso de resolución del sistema anticolisión de a bordo</p>
+
+      <div class="escenario">
+        <strong>Qué pasó</strong>
+        <p>Un reactor militar practica vuelo instrumental en un circuito de espera a 4.000 pies sobre una radioayuda. Un reactor comercial es autorizado a una aproximación ILS con turbulencia moderada, techo de 2.000 pies y visibilidad de 4.000 metros. A nueve millas se lo transfiere a la torre. Diecisiete segundos después, sin que la aproximación esté asegurada, el controlador autoriza al militar a descender a 3.000 pies, que es la altitud de la aproximación frustrada publicada. El comercial tarda más de un minuto en llamar a la torre, y enseguida frustra por una alerta de cizalladura. El controlador pide, a través de la torre, que mantenga 2.000 pies; la tripulación responde "atento un minuto" y no vuelve a acusar recibo. La torre no avisa que falta ese acuse. El controlador ordena al militar ascenso inmediato a 4.000; este colaciona, pero desciende 300 pies antes de subir. Las dos aeronaves se acercan de frente. A media milla ambas viran, el comercial por indicación de su sistema anticolisión, y se cruzan a una décima de milla y a la misma altitud.</p>
+      </div>
+
+      <strong>Preguntas guía</strong>
+      <ul class="preguntas-caso">
+        <li>¿Sobre qué supuesto se autorizó el descenso del avión en espera?</li>
+        <li>¿Qué información existía sobre la probabilidad de una frustrada?</li>
+        <li>¿Dónde se perdió tiempo en la cadena de comunicaciones?</li>
+      </ul>
+
+      <details class="respuestas-modelo">
+        <summary>Análisis (abrir después de resolver)</summary>
+        <div style="padding:14px 6px;">
+          <p><strong>Lo que estableció la investigación:</strong> se autorizó el descenso a la altitud de la frustrada con la aproximación aún no asegurada, suponiendo que se completaría. La dependencia no contaba con antecedentes sobre la cizalladura, recurrente en la zona. Las correcciones no se ejecutaron de inmediato, la torre no informó la falta de acuse y, perdida la separación, no se dio información de tránsito. Se recomendó no ceder a la presión de las tripulaciones por ocupar niveles, y secuenciar por procedimiento.</p>
+          <p><strong>Factores:</strong> presión (liberar un nivel que alguien pedía); normas inapropiadas (ocupar la trayectoria de la frustrada antes de tiempo); pérdida de conciencia situacional en el nivel de proyección: no se anticipó la frustrada pese a la turbulencia; dificultades de trabajo en equipo y de comunicación entre aproximación, torre y dos tripulaciones, con instrucciones retransmitidas.</p>
+          <p><strong>Condición latente:</strong> un fenómeno meteorológico conocido por los pilotos de la zona que no figuraba entre los datos de la dependencia.</p>
+          <p><strong>Barreras:</strong> fallaron la separación por procedimiento y las instrucciones correctivas. Funcionaron el sistema anticolisión y la maniobra de ambas tripulaciones.</p>
+          <p><strong>Para llevarse:</strong> una aproximación no ha terminado hasta que el avión aterriza; la trayectoria de la frustrada se protege hasta entonces. Las instrucciones urgentes pierden segundos decisivos en cada retransmisión.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <nav class="nav-modulos">
+    <a href="modulo06.html"><small>Anterior</small>← Módulo 6 · La información y el equipamiento</a>
+    <a class="next" href="casos02.html"><small>Siguiente</small>Casos de estudio · Parte 2 →</a>
+  </nav>
+
+</main>
+
+<footer class="pie-curso">
+  <p>© 2026 ENAE — Factores Humanos para Controladores de Tránsito Aéreo · Casos de estudio, parte 1</p>
+</footer>
+
+</body>
+</html>
