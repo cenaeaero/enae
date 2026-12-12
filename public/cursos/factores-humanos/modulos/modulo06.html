@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 6 — La información y el equipamiento · Factores Humanos para Controladores de Tránsito Aéreo · ENAE</title>
+<link rel="stylesheet" href="../assets/curso.css">
+</head>
+<body>
+
+<header class="header-curso">
+  <img class="logo-enae" src="../../../img/logo-enae.png" alt="ENAE">
+  <div class="marca">ENAE — Factores Humanos para Controladores de Tránsito Aéreo</div>
+  <h1>Módulo 6 · La información y el equipamiento</h1>
+  <div class="subtitulo">Sección 2: Modelo SHELL · Software, hardware y automatización · 4 lecciones · Caso de reflexión · Autoevaluación</div>
+</header>
+
+<main class="contenedor">
+
+  <section class="bloque">
+    <h2>Presentación del módulo</h2>
+    <p>Los módulos anteriores recorrieron el entorno, la persona y las relaciones entre personas. Queda por tratar lo que el controlador tiene delante: la información con la que trabaja y los equipos con los que la obtiene y actúa. En el modelo SHELL son dos interfaces.</p>
+
+    <div class="spec-grid">
+      <div class="spec-card"><strong>L–S · Persona e información</strong><span class="valor">Normas, procedimientos, cartas, publicaciones y datos.</span></div>
+      <div class="spec-card"><strong>L–H · Persona y equipamiento</strong><span class="valor">Consola, presentación de vigilancia, comunicaciones y herramientas automatizadas.</span></div>
+      <div class="spec-card"><strong>S–H y entorno</strong><span class="valor">La información que cargan los equipos y las condiciones que ambos necesitan.</span></div>
+    </div>
+
+    <div class="objetivos">
+      <h3>Objetivos de aprendizaje</h3>
+      <ul>
+        <li>Explicar cómo se reparte la responsabilidad sobre los recursos del puesto de trabajo.</li>
+        <li>Aplicar criterios de control de la información operacional: vigencia, fuente y disponibilidad.</li>
+        <li>Describir qué cambia en el trabajo del controlador cuando una tarea se automatiza.</li>
+        <li>Reconocer los riesgos humanos de la automatización y las prácticas que los contienen.</li>
+        <li>Actuar con criterio ante alertas, fallas y modos degradados.</li>
+      </ul>
+    </div>
+
+    <div class="indice-leccion">
+      <h4>Índice del módulo</h4>
+      <ol>
+        <li><a href="#l61">Lección 6.1 · Los recursos del puesto de trabajo</a></li>
+        <li><a href="#l62">Lección 6.2 · Manejo de la información</a></li>
+        <li><a href="#l63">Lección 6.3 · El equipamiento y la automatización</a></li>
+        <li><a href="#l64">Lección 6.4 · Fallas, modos degradados y nuevas tecnologías</a></li>
+        <li><a href="#caso">Caso de reflexión</a></li>
+        <li><a href="#autoeval">Autoevaluación</a></li>
+        <li><a href="#resumen">Resumen y referencias</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ LECCIÓN 6.1 ============ -->
+  <section class="bloque" id="l61">
+    <div class="leccion">
+      <span class="etiqueta">Lección 6.1</span>
+      <h2>Los recursos del puesto de trabajo</h2>
+
+      <p>Los sistemas de gestión de la calidad piden a toda organización que determine, proporcione y mantenga la infraestructura que necesita para prestar su servicio: edificios y espacios de trabajo, equipos (físicos y lógicos), tecnologías de información y comunicación, y servicios de apoyo. En un proveedor de servicios de navegación aérea eso abarca desde la sala de control hasta el último enlace de datos.</p>
+
+      <table class="tabla-curso">
+        <thead>
+          <tr><th>A la organización le corresponde</th><th>Al controlador le corresponde</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Proveer equipos e información adecuados y mantenerlos.</td><td>Conocerlos a fondo, incluidos sus límites.</td></tr>
+          <tr><td>Asegurar que la documentación esté vigente y disponible en la posición.</td><td>Usar la versión vigente y avisar cuando encuentra una que no lo es.</td></tr>
+          <tr><td>Evaluar los cambios antes de introducirlos y capacitar para ellos.</td><td>Participar en esa evaluación y capacitarse.</td></tr>
+          <tr><td>Proveer las condiciones de entorno que los equipos requieren.</td><td>Cuidar esas condiciones en la sala.</td></tr>
+          <tr><td>Recibir y atender las notificaciones de fallas.</td><td>Notificar cada falla o comportamiento extraño, aunque se haya resuelto solo.</td></tr>
+        </tbody>
+      </table>
+      <p>La última fila importa más de lo que parece. Quien usa el equipo ocho horas diarias es quien primero advierte que algo cambió. Una anomalía que se tolera sin notificar deja de verse, por el mismo mecanismo de normalización de la desviación descrito en el Módulo 4.</p>
+    </div>
+  </section>
+
+  <!-- ============ LECCIÓN 6.2 ============ -->
+  <section class="bloque" id="l62">
+    <div class="leccion">
+      <span class="etiqueta">Lección 6.2</span>
+      <h2>Manejo de la información</h2>
+
+      <p>El controlador trabaja con una gran cantidad de información, y toda su conciencia situacional descansa en ella. Una decisión correcta sobre un dato vencido es una decisión equivocada. En el modelo SHELL, "software" designa todo ese soporte lógico, no solo los programas.</p>
+
+      <h3>Qué información</h3>
+      <div class="spec-grid">
+        <div class="spec-card"><strong>Normativa</strong><span class="valor">Reglamentos, normas y procedimientos nacionales; documentos de la OACI que les dan origen.</span></div>
+        <div class="spec-card"><strong>Local</strong><span class="valor">Manual de la dependencia, cartas de acuerdo con dependencias vecinas, instrucciones de la posición.</span></div>
+        <div class="spec-card"><strong>Aeronáutica</strong><span class="valor">AIP, cartas, rutas, SID y STAR, espacios aéreos, ayudas a la navegación.</span></div>
+        <div class="spec-card"><strong>Temporal</strong><span class="valor">NOTAM, circulares, restricciones del día, estado de pistas, equipos y ayudas.</span></div>
+        <div class="spec-card"><strong>Dinámica</strong><span class="valor">Planes de vuelo, datos de vigilancia, meteorología, coordinaciones.</span></div>
+        <div class="spec-card"><strong>De seguridad</strong><span class="valor">Informes de incidentes, lecciones aprendidas, boletines.</span></div>
+      </div>
+
+      <h3>Qué se le exige a un documento</h3>
+      <div class="flujo">
+        <div class="paso"><b>Aprobado</b><span>Alguien con autoridad lo revisó antes de emitirlo.</span></div>
+        <div class="paso"><b>Actualizado</b><span>Se revisa y se identifica qué cambió y cuál es la versión vigente.</span></div>
+        <div class="paso"><b>Disponible</b><span>Está en la posición donde se usa, legible y fácil de ubicar.</span></div>
+        <div class="paso"><b>Único</b><span>Las versiones obsoletas se retiran o se marcan como tales.</span></div>
+      </div>
+      <p>A esto se suma identificar los documentos de origen externo y controlar cómo se distribuyen.</p>
+
+      <h3>Los riesgos de hoy</h3>
+      <p>Con la documentación electrónica, el problema dejó de ser la hoja vieja archivada en la carpeta. Los riesgos actuales son otros:</p>
+      <ul>
+        <li><strong>Copias no controladas:</strong> la captura de pantalla en el teléfono, el archivo guardado en el escritorio, el apunte personal que nadie actualiza.</li>
+        <li><strong>Canales informales:</strong> un cambio operacional que circula por mensajería antes, o en lugar, del canal oficial.</li>
+        <li><strong>Exceso:</strong> listados de NOTAM tan largos que el aviso relevante se pierde entre los que no lo son.</li>
+        <li><strong>Desfase:</strong> la base de datos del sistema y la publicación vigente no coinciden tras un cambio de ciclo AIRAC.</li>
+        <li><strong>Dependencia de la pantalla:</strong> si el sistema documental no está disponible, no hay respaldo a mano.</li>
+      </ul>
+
+      <h3>Buenas prácticas</h3>
+      <ol>
+        <li>Consultar la fuente oficial y vigente, no la memoria ni la copia personal.</li>
+        <li>Revisar antes del turno lo que cambió: NOTAM, instrucciones nuevas, estado de equipos.</li>
+        <li>En el relevo, transmitir toda la información temporal que el sistema no muestra.</li>
+        <li>Ante dos fuentes que se contradicen, indagar antes de actuar.</li>
+        <li>Notificar el documento ambiguo, erróneo o desactualizado, y el dato del sistema que no coincide con la publicación.</li>
+        <li>Saber dónde está el respaldo si el sistema documental cae.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ LECCIÓN 6.3 ============ -->
+  <section class="bloque" id="l63">
+    <div class="leccion">
+      <span class="etiqueta">Lección 6.3</span>
+      <h2>El equipamiento y la automatización</h2>
+
+      <p>La consola del controlador reúne presentación de vigilancia, procesamiento de planes de vuelo, comunicaciones de voz y datos, y un conjunto creciente de herramientas de apoyo. Buena parte de lo que antes hacía una persona lo hace ahora el sistema. Eso cambió la relación con el equipo: de operarlo a supervisarlo.</p>
+
+      <h3>Qué cambió</h3>
+      <table class="tabla-curso">
+        <thead>
+          <tr><th>Tarea</th><th>Sin automatización</th><th>Con automatización</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Imagen del tráfico</strong></td><td>Se construye mentalmente con informes de posición.</td><td>Se observa en pantalla, con datos de radar, ADS-B o multilateración.</td></tr>
+          <tr><td><strong>Estimadas</strong></td><td>Cálculo del controlador.</td><td>Calculadas y actualizadas por el sistema.</td></tr>
+          <tr><td><strong>Detección de conflictos</strong></td><td>Proyección mental sobre las fichas.</td><td>Alertas de corto plazo (STCA) y herramientas de mediano plazo.</td></tr>
+          <tr><td><strong>Terreno y espacios restringidos</strong></td><td>Conocimiento geográfico del controlador.</td><td>Avisos de altitud mínima (MSAW) y de proximidad a áreas (APW).</td></tr>
+          <tr><td><strong>Fichas de progreso</strong></td><td>Escritas a mano.</td><td>Impresas o electrónicas, alimentadas por el plan de vuelo.</td></tr>
+          <tr><td><strong>Códigos transpondedor</strong></td><td>Asignación manual.</td><td>Asignación automática.</td></tr>
+          <tr><td><strong>Coordinación y transferencia</strong></td><td>Por voz.</td><td>Intercambio automático de datos entre centros (OLDI, AIDC).</td></tr>
+          <tr><td><strong>Nivel y velocidad</strong></td><td>Informados por el piloto.</td><td>Leídos en la etiqueta; con Modo S, también los valores seleccionados a bordo.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Para qué se automatiza</h3>
+      <ul>
+        <li>Atender más tráfico en el mismo espacio aéreo.</li>
+        <li>Reducir errores de cálculo y de transcripción.</li>
+        <li>Presentar los datos de forma clara y oportuna.</li>
+        <li>Detectar antes los conflictos y las desviaciones.</li>
+        <li>Dejar al controlador más tiempo para analizar y decidir.</li>
+      </ul>
+
+      <h3>Lo que la automatización hace con el trabajo</h3>
+      <p>La automatización no elimina el trabajo humano: lo transforma. El controlador calcula menos y vigila más, y aparecen tareas nuevas, como configurar la presentación, manejar ventanas, ingresar datos e interpretar alertas. De ahí salen sus efectos sobre el desempeño.</p>
+      <div class="callout">
+        <strong>Las ironías de la automatización</strong>
+        Lisanne Bainbridge las describió en 1983 y siguen vigentes. Se automatiza lo que se sabe automatizar y se deja a la persona lo que no. A esa persona se le pide vigilar un sistema que casi nunca falla, tarea para la que el ser humano está mal dotado, y tomar el control justo cuando falla, que es el momento más difícil y para el que tiene menos práctica.
+      </div>
+
+      <table class="tabla-curso">
+        <thead>
+          <tr><th>Riesgo</th><th>Cómo aparece</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Fuera del circuito</strong></td><td>El sistema arma la imagen y el controlador la recibe hecha. Entiende bien el presente y peor lo que viene; si el sistema cae, tarda en reconstruirla.</td></tr>
+          <tr><td><strong>Exceso de confianza</strong></td><td>Se deja de verificar lo que el sistema muestra. Es la complacencia del Módulo 4 aplicada al equipo.</td></tr>
+          <tr><td><strong>Falta de confianza</strong></td><td>Se ignora o desactiva una herramienta que funciona, a menudo tras varias alertas molestas.</td></tr>
+          <tr><td><strong>Pérdida de destreza</strong></td><td>Las habilidades manuales que no se usan se deterioran: separación por procedimientos, cálculo de estimadas, control sin vigilancia.</td></tr>
+          <tr><td><strong>Confusión de modo</strong></td><td>No se sabe en qué estado está el sistema: qué filtros hay activos, qué fuente alimenta la pantalla, qué función está inhibida.</td></tr>
+          <tr><td><strong>Sorpresa</strong></td><td>El sistema hace algo que el controlador no esperaba ni entiende.</td></tr>
+          <tr><td><strong>Carga desplazada</strong></td><td>Baja en los períodos tranquilos, cuando sobraba capacidad, y sube en los críticos, cuando hay que ingresar datos y atender alertas.</td></tr>
+          <tr><td><strong>Errores nuevos</strong></td><td>Etiqueta mal correlacionada, dato mal ingresado que el sistema propaga, selección sobre la aeronave equivocada.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Alertas</h3>
+      <p>Las redes de seguridad basadas en tierra, como STCA, MSAW y APW, son la última barrera antes de las de a bordo. Tres ideas para trabajar con ellas:</p>
+      <ul>
+        <li><strong>Toda alerta se atiende.</strong> Se verifica y se actúa o se descarta con fundamento. Reconocerla por reflejo equivale a no tenerla.</li>
+        <li><strong>La alerta molesta se notifica.</strong> Una alerta que suena sin motivo muchas veces enseña a ignorarla. La solución es ajustar sus parámetros, y eso solo ocurre si alguien lo informa.</li>
+        <li><strong>No reemplazan la vigilancia.</strong> Están diseñadas para avisar con poco margen. Planificar el tráfico contando con ellas es usarlas para lo que no son.</li>
+      </ul>
+
+      <h3>Buenas prácticas</h3>
+      <ol>
+        <li>Conocer qué hace cada herramienta, con qué datos y dónde deja de ser fiable.</li>
+        <li>Verificar al asumir la posición cómo está configurada: escala, filtros, fuentes, funciones inhibidas.</li>
+        <li>Mantener la propia proyección del tráfico y contrastarla con la del sistema.</li>
+        <li>Verificar lo que se ingresa: el sistema propaga un dato erróneo con la misma eficiencia que uno correcto.</li>
+        <li>Confirmar que las coordinaciones automáticas se completaron.</li>
+        <li>Practicar las habilidades manuales en simulador con la periodicidad prevista.</li>
+        <li>Si el sistema hace algo que no se entiende, tratarlo como una señal y notificarlo.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ LECCIÓN 6.4 ============ -->
+  <section class="bloque" id="l64">
+    <div class="leccion">
+      <span class="etiqueta">Lección 6.4</span>
+      <h2>Fallas, modos degradados y nuevas tecnologías</h2>
+
+      <h3>Cuando el sistema falla</h3>
+      <p>Los sistemas de control rara vez fallan por completo. Lo habitual es que se degraden por partes: se pierde una fuente de vigilancia, cae el procesamiento de planes de vuelo y quedan las trazas sin etiqueta, falla un enlace con el centro vecino. Cada pérdida devuelve al controlador una tarea que el sistema hacía por él.</p>
+      <div class="flujo">
+        <div class="paso"><span class="letra">1</span><b>Reconocer</b><span>Advertir qué se perdió y qué sigue siendo fiable.</span></div>
+        <div class="paso"><span class="letra">2</span><b>Asegurar</b><span>Mantener la separación con lo que queda; reducir la complejidad.</span></div>
+        <div class="paso"><span class="letra">3</span><b>Avisar</b><span>Supervisor, soporte técnico, sectores y dependencias afectados.</span></div>
+        <div class="paso"><span class="letra">4</span><b>Aplicar</b><span>El procedimiento de contingencia previsto para esa falla.</span></div>
+        <div class="paso"><span class="letra">5</span><b>Regular</b><span>Limitar el tráfico a lo que el modo degradado permite.</span></div>
+      </div>
+      <div class="callout alerta">
+        <strong>La falla silenciosa</strong>
+        La falla más peligrosa es la que no se anuncia: una presentación congelada que sigue pareciendo normal, un dato que dejó de actualizarse, un mensaje de coordinación que no salió. Contra ella solo sirve el hábito de contrastar lo que muestra el sistema con otras fuentes y con lo que uno espera ver.
+      </div>
+      <p>El paso de vuelta al modo normal también es un momento de riesgo: hay que verificar que el sistema recuperó todos los datos y que coinciden con la situación real antes de volver a confiar en él.</p>
+
+      <h3>El entorno al servicio del equipo</h3>
+      <p>Los equipos necesitan condiciones para funcionar y para ser leídos: temperatura y energía estables, iluminación que no produzca reflejos en las pantallas, nivel de ruido que deje oír las alertas, y un puesto ergonómico. El Módulo 3 trató estas condiciones desde la persona; aquí se añade que cuidarlas es también cuidar el equipo. A ellas se suma hoy la protección de los sistemas frente a accesos indebidos: dispositivos ajenos conectados a una consola o contraseñas compartidas son un riesgo operacional.</p>
+
+      <h3>Lo que está cambiando</h3>
+      <table class="tabla-curso">
+        <thead>
+          <tr><th>Tecnología</th><th>Qué pide al controlador</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Fichas electrónicas</strong></td><td>Sustituir el gesto físico de mover y anotar una ficha, que ayudaba a la memoria, por otras rutinas.</td></tr>
+          <tr><td><strong>Enlace de datos (CPDLC)</strong></td><td>Gestionar dos canales, voz y datos, y saber cuándo usar cada uno.</td></tr>
+          <tr><td><strong>Vigilancia ADS-B y por satélite</strong></td><td>Entender que el dato lo origina la aeronave y conocer sus indicadores de calidad.</td></tr>
+          <tr><td><strong>Torres remotas y digitales</strong></td><td>Construir la imagen del aeródromo a través de cámaras y sensores, sin vista directa.</td></tr>
+          <tr><td><strong>Gestión de llegadas y salidas, operaciones basadas en trayectorias</strong></td><td>Trabajar con secuencias y trayectorias propuestas por el sistema y decidir cuándo apartarse de ellas.</td></tr>
+          <tr><td><strong>Apoyo con inteligencia artificial</strong></td><td>Evaluar una recomendación sin poder ver siempre cómo se obtuvo, y conservar la decisión.</td></tr>
+          <tr><td><strong>Aeronaves no tripuladas</strong></td><td>Integrar usuarios con otros tiempos de respuesta y otras formas de comunicación.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Automatización centrada en la persona</h3>
+      <p>La OACI sostiene desde los años noventa que la automatización debe diseñarse para apoyar al operador, que sigue siendo responsable de la seguridad. En la práctica eso significa que el controlador:</p>
+      <ul>
+        <li>permanece informado de lo que el sistema hace y de por qué;</li>
+        <li>puede vigilarlo y, llegado el caso, anularlo;</li>
+        <li>recibe un sistema predecible, que no lo sorprende;</li>
+        <li>es consultado cuando se diseña o se cambia, y capacitado antes de usarlo.</li>
+      </ul>
+      <p>Todo cambio de equipo o de versión es además un cambio en el sistema de trabajo, y debe pasar por la gestión del cambio del SMS vista en el Módulo 2. La participación de los controladores en ese proceso es la mejor fuente de información sobre cómo se usará de verdad.</p>
+    </div>
+  </section>
+
+  <!-- ============ CASO DE REFLEXIÓN ============ -->
+  <section id="caso">
+    <div class="caso-practico">
+      <div class="header-caso">
+        <div class="icono">CR</div>
+        <h2 style="margin:0;border:none;">Caso de reflexión — La versión nueva</h2>
+      </div>
+
+      <div class="escenario">
+        <strong>Escenario</strong>
+        <p>Un centro de control puso en servicio el fin de semana una nueva versión de su sistema. Entre los cambios, descritos en una nota de doce páginas que se distribuyó por correo el viernes, figura que el aviso de coordinación automática no completada con el centro vecino ya no aparece como ventana emergente: ahora es un cambio de color en un campo de la etiqueta. El martes, un controlador que volvió de sus días libres asume un sector con tráfico moderado. Leyó la nota "por encima". Durante el relevo, su colega le comenta que "el sistema anda un poco raro desde la actualización" y que el lunes hubo que coordinar por voz un par de vuelos. Media hora después, un vuelo llega al límite del sector con el campo de la etiqueta en otro color. El controlador no lo advierte y transfiere las comunicaciones. El centro vecino llama: no tenía datos de ese vuelo.</p>
+      </div>
+
+      <strong>Preguntas guía</strong>
+      <ul class="preguntas-caso">
+        <li>¿Qué falló en el manejo de la información antes del turno?</li>
+        <li>¿Qué riesgos de la automatización aparecen?</li>
+        <li>¿Qué debió ocurrir con lo observado el lunes?</li>
+        <li>¿Qué responsabilidades corresponden a la organización y cuáles al controlador?</li>
+      </ul>
+
+      <details class="respuestas-modelo">
+        <summary>Respuesta modelo (haga clic para expandir tras resolver)</summary>
+        <div style="padding:14px 6px;">
+          <p><strong>Información:</strong> un cambio que afecta una defensa de seguridad se comunicó en un documento largo, por correo y sin destacar lo esencial. El controlador no lo leyó con atención, y el relevo transmitió una impresión ("anda raro") en lugar de un dato ("el aviso de coordinación fallida ahora es un color en la etiqueta").</p>
+          <p><strong>Automatización:</strong> exceso de confianza en que la coordinación automática se completa siempre; confusión de modo, porque el controlador no sabía cómo se presenta ahora el aviso; y una falla casi silenciosa, pues el nuevo aviso es mucho menos visible que el anterior.</p>
+          <p><strong>El lunes:</strong> las coordinaciones que hubo que hacer por voz debieron notificarse ese mismo día como anomalía del sistema. Habría permitido advertir al resto de los turnos y revisar el cambio.</p>
+          <p><strong>Responsabilidades:</strong> a la organización, evaluar el cambio con controladores antes de la puesta en servicio, capacitar, y comunicar lo crítico de forma breve y verificada. Al controlador, informarse antes de asumir la posición, preguntar cuando un colega dice que algo "anda raro" y confirmar las coordinaciones mientras no se confía en el sistema.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ AUTOEVALUACIÓN ============ -->
+  <section class="bloque" id="autoeval">
+    <h2>Autoevaluación</h2>
+    <p>Responda mentalmente cada pregunta antes de abrir la respuesta. No lleva calificación.</p>
+    <div class="autoeval">
+      <div class="item">
+        <p>¿Qué cuatro condiciones debe cumplir un documento operacional?</p>
+        <details><summary>Ver respuesta</summary><p>Estar aprobado, estar actualizado con la versión identificada, estar disponible y legible en el punto de uso, y ser único: las versiones obsoletas se retiran o se marcan.</p></details>
+      </div>
+      <div class="item">
+        <p>¿Por qué una copia personal de un procedimiento es un riesgo?</p>
+        <details><summary>Ver respuesta</summary><p>Porque nadie la actualiza. Puede seguir usándose después de que el documento oficial cambió.</p></details>
+      </div>
+      <div class="item">
+        <p>¿Qué significa quedar "fuera del circuito"?</p>
+        <details><summary>Ver respuesta</summary><p>Que el sistema construye la imagen del tráfico y el controlador solo la recibe. Comprende peor la evolución futura y tarda en retomar el control si el sistema falla.</p></details>
+      </div>
+      <div class="item">
+        <p>¿Qué se hace con una alerta que suena con frecuencia sin motivo?</p>
+        <details><summary>Ver respuesta</summary><p>Se atiende cada vez y se notifica, para que se ajusten sus parámetros. Acostumbrarse a ignorarla anula la barrera.</p></details>
+      </div>
+      <div class="item">
+        <p>¿Por qué es tan peligrosa una falla silenciosa?</p>
+        <details><summary>Ver respuesta</summary><p>Porque el sistema sigue pareciendo normal y el controlador continúa confiando en datos que ya no son válidos. Solo se detecta contrastando con otras fuentes.</p></details>
+      </div>
+      <div class="item">
+        <p>¿Qué principios definen una automatización centrada en la persona?</p>
+        <details><summary>Ver respuesta</summary><p>El operador sigue siendo responsable; está informado de lo que hace el sistema; puede vigilarlo y anularlo; el sistema es predecible; y el operador participa en su diseño y es capacitado.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="resumen">
+    <h2>Resumen del módulo</h2>
+    <ul>
+      <li>La organización provee y mantiene los recursos; el controlador los conoce, los usa bien y notifica sus fallas.</li>
+      <li>La información operacional vale si es vigente, oficial y está disponible en la posición.</li>
+      <li>La automatización transforma el trabajo: menos cálculo, más supervisión, y errores de un tipo nuevo.</li>
+      <li>La confianza en el sistema debe ser proporcional a lo que se sabe de él: ni ciega ni nula.</li>
+      <li>Las alertas se atienden y las anomalías se notifican, aunque se resuelvan solas.</li>
+      <li>Los modos degradados se enfrentan con procedimientos practicados y menos tráfico.</li>
+    </ul>
+    <p>Con este módulo termina el recorrido por el modelo SHELL: el entorno (Módulo 3), la persona (Módulo 4), las personas (Módulo 5) y la información y el equipamiento (Módulo 6).</p>
+
+    <h3>Referencias de consulta</h3>
+    <ul>
+      <li>OACI, Doc 9683 — Manual de instrucción sobre factores humanos.</li>
+      <li>OACI, Doc 9758 — Directrices sobre factores humanos para los sistemas de gestión del tránsito aéreo.</li>
+      <li>OACI, Circular 249 — Los factores humanos en los sistemas CNS/ATM.</li>
+      <li>OACI, Anexo 15 — Servicios de información aeronáutica.</li>
+      <li>OACI, Doc 9750 — Plan mundial de navegación aérea.</li>
+      <li>ISO 9001:2015 — apartados 7.1.3 (infraestructura) y 7.5 (información documentada).</li>
+      <li>Bainbridge, L. (1983) — "Ironies of automation", <em>Automatica</em>.</li>
+      <li>Parasuraman, R. y Riley, V. (1997) — "Humans and automation: use, misuse, disuse, abuse", <em>Human Factors</em>.</li>
+    </ul>
+  </section>
+
+  <nav class="nav-modulos">
+    <a href="modulo05b.html"><small>Anterior</small>← Módulo 5 · Parte 2</a>
+    <a class="next" href="casos01.html"><small>Siguiente</small>Casos de estudio · Parte 1 →</a>
+  </nav>
+
+</main>
+
+<footer class="pie-curso">
+  <p>© 2026 ENAE — Factores Humanos para Controladores de Tránsito Aéreo · Módulo 6</p>
+</footer>
+
+</body>
+</html>
