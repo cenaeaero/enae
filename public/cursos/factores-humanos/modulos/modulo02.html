@@ -12,7 +12,7 @@
   <img class="logo-enae" src="../../../img/logo-enae.png" alt="ENAE">
   <div class="marca">ENAE — Factores Humanos para Controladores de Tránsito Aéreo</div>
   <h1>Módulo 2 · Gestión de la seguridad y del error</h1>
-  <div class="subtitulo">Sección 1: Conceptos básicos · 6 lecciones · Caso de reflexión · Autoevaluación</div>
+  <div class="subtitulo">Sección 1: Conceptos básicos · 7 lecciones · Caso de reflexión · Autoevaluación</div>
 </header>
 
 <main class="contenedor">
@@ -29,6 +29,7 @@
         <li>Describir el accidente organizacional con el modelo de Reason.</li>
         <li>Clasificar los errores y distinguirlos de las violaciones.</li>
         <li>Aplicar el proceso de gestión del riesgo y el marco de amenazas y errores (TEM) a una situación de control.</li>
+        <li>Representar un riesgo con un diagrama de corbatín (Bow Tie) y ubicar en él los factores humanos.</li>
         <li>Reconocer el papel de la notificación y de la cultura justa en el aprendizaje de la organización.</li>
       </ul>
     </div>
@@ -42,6 +43,7 @@
         <li><a href="#l24">Lección 2.4 · El error humano</a></li>
         <li><a href="#l25">Lección 2.5 · Gestión del riesgo</a></li>
         <li><a href="#l26">Lección 2.6 · Amenazas, errores y defensas en la posición de control</a></li>
+        <li><a href="#l27">Lección 2.7 · El diagrama de corbatín (Bow Tie)</a></li>
         <li><a href="#caso">Caso de reflexión</a></li>
         <li><a href="#autoeval">Autoevaluación</a></li>
       </ol>
@@ -341,6 +343,88 @@
     </div>
   </section>
 
+  <!-- ============ LECCIÓN 2.7 ============ -->
+  <section class="bloque" id="l27">
+    <div class="leccion">
+      <span class="etiqueta">Lección 2.7</span>
+      <h2>El diagrama de corbatín (Bow Tie)</h2>
+
+      <p>La matriz de la lección 2.5 dice cuánto pesa un riesgo. No dice qué lo mantiene bajo control ni qué tan firmes son esos controles. Para eso se usa el diagrama de corbatín, conocido por su nombre en inglés, <em>Bow Tie</em>: una representación del riesgo en una sola figura, con lo que puede provocar un suceso a la izquierda, lo que puede resultar de él a la derecha y las barreras entre ambos.</p>
+
+      <h3>Los elementos</h3>
+      <table class="tabla-curso">
+        <thead>
+          <tr><th>Elemento</th><th>Qué es</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Peligro</strong></td><td>La actividad o condición normal de la operación que tiene potencial de daño.</td></tr>
+          <tr><td><strong>Evento central</strong></td><td>El momento en que se pierde el control sobre el peligro. Todavía no hay daño.</td></tr>
+          <tr><td><strong>Amenazas</strong></td><td>Lo que puede llevar al evento central. Cada una es una línea independiente.</td></tr>
+          <tr><td><strong>Barreras preventivas</strong></td><td>Lo que impide que una amenaza llegue al evento central.</td></tr>
+          <tr><td><strong>Consecuencias</strong></td><td>Los resultados posibles del evento central.</td></tr>
+          <tr><td><strong>Barreras de recuperación</strong></td><td>Lo que evita la consecuencia o reduce su gravedad una vez ocurrido el evento.</td></tr>
+          <tr><td><strong>Factores de degradación</strong></td><td>Condiciones que debilitan una barrera. Cada uno puede tener sus propios controles.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Un ejemplo: la pista</h3>
+      <div class="corbatin" role="img" aria-label="Diagrama de corbatín: a la izquierda las amenazas y las barreras preventivas, al centro el evento, a la derecha las barreras de recuperación y las consecuencias">
+        <div class="peligro"><b>Peligro</b><small>Aeronaves y vehículos que usan una misma pista</small></div>
+        <div class="col"><b>Amenazas</b><span>Un vehículo cruza sin autorización</span><span>Una aeronave no abandona la pista por donde se le indicó</span><span>Una autorización la toma otra aeronave, por indicativos similares</span></div>
+        <div class="col barrera"><b>Barreras preventivas</b><span>Fraseología y colación</span><span>Vigilancia visual de la pista</span><span>Radar de superficie</span><span>Señales y barras de parada</span></div>
+        <div class="evento"><b>Evento central</b><small>Pista ocupada con una aeronave autorizada a usarla</small></div>
+        <div class="col barrera"><b>Barreras de recuperación</b><span>Detección por el controlador o por una alerta</span><span>Orden de aproximación frustrada o de abortar el despegue</span><span>Vigilancia de las tripulaciones</span></div>
+        <div class="col consecuencia"><b>Consecuencias</b><span>Colisión en pista</span><span>Frustrada a baja altura</span><span>Despegue abortado a alta velocidad</span></div>
+        <div class="degradacion"><b>Factores de degradación</b><small>Niebla · fatiga · carga de trabajo alta · complacencia · relevo incompleto · equipo fuera de servicio</small></div>
+      </div>
+      <p class="capas-pie">Se lee de izquierda a derecha: amenaza, barrera, evento, barrera, consecuencia.</p>
+
+      <h3>Dónde están los factores humanos</h3>
+      <p>En control de tránsito aéreo, buena parte de las barreras son personas haciendo algo: escuchar una colación, mirar la pista, hacer un relevo completo. Casi todo lo que este curso estudia actúa sobre ellas. La fatiga, el estrés, la complacencia o una comunicación deficiente rara vez causan un suceso de forma directa; lo que hacen es debilitar una barrera. En el diagrama se anotan como factores de degradación, y cada uno debería tener un control.</p>
+      <table class="tabla-curso">
+        <thead>
+          <tr><th>Barrera</th><th>Qué la debilita</th><th>Control</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Escucha de la colación</strong></td><td>Se oye lo que se espera oír; frecuencia congestionada.</td><td>Fraseología normalizada; menos instrucciones por transmisión.</td></tr>
+          <tr><td><strong>Vigilancia visual de la pista</strong></td><td>Baja visibilidad; atención puesta ya en el tránsito siguiente.</td><td>Radar de superficie; exigir el informe de pista libre.</td></tr>
+          <tr><td><strong>Relevo de posición</strong></td><td>Prisa; pendientes que solo están en la memoria de quien entrega.</td><td>Relevo con estructura fija; marcas normalizadas.</td></tr>
+          <tr><td><strong>Respuesta a una alerta</strong></td><td>Alertas frecuentes sin motivo, que enseñan a ignorarlas.</td><td>Notificarlas para ajustar sus parámetros.</td></tr>
+          <tr><td><strong>Aviso de un colega</strong></td><td>Diferencia de experiencia o jerarquía; temor a equivocarse.</td><td>Asertividad; un clima que agradece el aviso.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout aviso">
+        <strong>"Error humano" no es una amenaza</strong>
+        Anotar "error del controlador" en la columna de amenazas no explica nada y no lleva a ninguna medida. Lo útil es preguntar qué barrera dependía de esa persona y qué condiciones la debilitaron.
+      </div>
+
+      <h3>Cómo se construye</h3>
+      <div class="flujo">
+        <div class="paso"><span class="letra">1</span><b>Peligro</b><span>¿Qué actividad se analiza?</span></div>
+        <div class="paso"><span class="letra">2</span><b>Evento central</b><span>¿Cómo se ve la pérdida de control?</span></div>
+        <div class="paso"><span class="letra">3</span><b>Amenazas</b><span>¿Qué puede provocarlo?</span></div>
+        <div class="paso"><span class="letra">4</span><b>Consecuencias</b><span>¿Qué puede resultar?</span></div>
+        <div class="paso"><span class="letra">5</span><b>Barreras</b><span>¿Qué hay hoy a cada lado?</span></div>
+        <div class="paso"><span class="letra">6</span><b>Degradación</b><span>¿Qué debilita cada barrera y qué lo controla?</span></div>
+      </div>
+      <p>Una barrera sirve si cumple tres condiciones: puede detener la secuencia por sí sola, alguien responde por ella y se puede comprobar que funciona. "Tener cuidado" no es una barrera.</p>
+
+      <h3>Relación con lo ya visto</h3>
+      <ul>
+        <li><strong>Con el modelo de Reason (2.3):</strong> las barreras son las capas de defensa, y los factores de degradación son sus agujeros.</li>
+        <li><strong>Con la matriz de riesgo (2.5):</strong> la matriz valora el riesgo; el corbatín muestra qué lo sostiene en ese valor.</li>
+        <li><strong>Con el TEM (2.6):</strong> el lado izquierdo son las amenazas, y el evento central se parece al estado no deseado: un punto del que todavía se puede volver.</li>
+      </ul>
+
+      <h3>Para qué sirve y para qué no</h3>
+      <div class="spec-grid">
+        <div class="spec-card"><strong>Sirve para</strong><span class="valor">Ver de una vez cuántas barreras hay, cuáles dependen de una sola persona y cuáles comparten una misma debilidad. Explicar un riesgo a quien no es especialista. Ordenar un incidente después de ocurrido.</span></div>
+        <div class="spec-card"><strong>No sirve para</strong><span class="valor">Calcular probabilidades: es un método cualitativo. Representar bien la interacción entre factores, porque trata cada amenaza como una línea separada.</span></div>
+      </div>
+      <p>La última limitación importa en factores humanos. Fatiga, carga alta y un equipo degradado suelen presentarse juntos y debilitan varias barreras a la vez. Cuando el mismo factor de degradación aparece bajo varias barreras del diagrama, esas barreras no son independientes, y el riesgo es mayor de lo que el dibujo sugiere.</p>
+    </div>
+  </section>
+
   <!-- ============ CASO DE REFLEXIÓN ============ -->
   <section id="caso">
     <div class="caso-practico">
@@ -403,6 +487,10 @@
         <p>¿Qué protege y qué no protege la cultura justa?</p>
         <details><summary>Ver respuesta</summary><p>Protege a quien comete un error honesto, acorde con su experiencia y formación. No protege la negligencia grave, las infracciones deliberadas ni los actos destructivos.</p></details>
       </div>
+      <div class="item">
+        <p>En un diagrama de corbatín, ¿dónde se ubican la fatiga o la complacencia?</p>
+        <details><summary>Ver respuesta</summary><p>Como factores de degradación: no son amenazas directas, sino condiciones que debilitan una barrera. Cada una debería tener su propio control.</p></details>
+      </div>
     </div>
   </section>
 
@@ -413,6 +501,7 @@
       <li>El SMS integra la seguridad a la gestión de la organización y es responsabilidad de la dirección y de cada persona.</li>
       <li>Los accidentes son organizacionales: resultan de la combinación de condiciones latentes y fallas activas.</li>
       <li>El error es parte del desempeño normal. Se gestiona previniendo, detectando, controlando y aprendiendo.</li>
+      <li>El diagrama de corbatín muestra qué barreras sostienen un riesgo y qué las debilita; ahí se ubican los factores humanos.</li>
       <li>Las amenazas y los errores se manejan en cada turno; el TRM es la defensa que ejerce el propio equipo.</li>
       <li>Sin notificación no hay aprendizaje, y sin cultura justa no hay notificación.</li>
     </ul>
@@ -424,6 +513,7 @@
       <li>OACI, Circular 314 — Manejo de amenazas y errores (TEM) en el control de tránsito aéreo.</li>
       <li>OACI, Doc 9910 — Manual sobre la observación de la seguridad operacional en las operaciones normales (NOSS).</li>
       <li>Reason, J. — <em>Managing the Risks of Organizational Accidents</em>.</li>
+      <li>Autoridad de Aviación Civil del Reino Unido (CAA) — Modelos Bow Tie de evaluación de riesgos.</li>
     </ul>
   </section>
 
