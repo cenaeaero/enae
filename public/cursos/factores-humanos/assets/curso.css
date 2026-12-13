@@ -848,6 +848,19 @@ section.bloque .hitos li { margin: 0 0 14px 0; padding-left: 18px; position: rel
 .int-btn.int-celda:hover:not([aria-disabled=true]) { filter: brightness(0.94); }
 .int-btn.int-celda.activo { border-color: var(--azul-aeronautico); }
 
+/* animacion */
+.int-anim-marco { background: #0b2233; border-radius: var(--radio) var(--radio) 0 0; overflow: hidden; }
+.int-anim-marco svg { width: 100%; height: auto; display: block; }
+.int-estela { fill: none; stroke: var(--azul-cielo); stroke-width: 2; stroke-dasharray: 5 5; opacity: 0.8; }
+.int-anim-pie { display: flex; gap: 12px; align-items: flex-start; background: var(--azul-aeronautico); color: var(--blanco); padding: 12px 16px; min-height: 76px; border-radius: 0 0 var(--radio) var(--radio); }
+.int-anim-paso { font-size: 12px; font-weight: 700; background: var(--acento); color: #1d2b36; border-radius: 20px; padding: 2px 9px; white-space: nowrap; margin-top: 3px; }
+.int-anim-texto { font-size: 15.5px; line-height: 1.5; }
+.int-anim-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+.int-anim-controles .int-btn { min-width: 118px; text-align: center; }
+.int-anim-controles input[type=range] { flex: 1 1 180px; accent-color: var(--acento); }
+.int-anim-reloj { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--gris-suave); }
+.int-anim-voz { font-size: 14px; color: var(--gris-suave); cursor: pointer; }
+
 @media (max-width: 700px) {
   .interactivo { padding: 16px 14px; }
   .int-explorar.con-figura { grid-template-columns: 1fr; }
