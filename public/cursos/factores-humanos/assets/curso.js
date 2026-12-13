@@ -3,7 +3,7 @@
    Cada actividad es un <div class="interactivo" data-tipo="..."> con su
    configuración en un <script type="application/json"> interior.
    Tipos: quiz, clasificar, tarjetas, ordenar, escenario, explorar,
-          deslizador, matriz.
+          deslizador, matriz, animacion.
    Nada se guarda ni se envía: son actividades de práctica.
    ========================================================================== */
 (function () {
@@ -51,7 +51,7 @@
   var NOMBRES = {
     quiz: 'Compruebe lo aprendido', clasificar: 'Clasifique', tarjetas: 'Tarjetas',
     ordenar: 'Ordene', escenario: 'Usted decide', explorar: 'Explore',
-    deslizador: 'Experimente', matriz: 'Experimente'
+    deslizador: 'Experimente', matriz: 'Experimente', animacion: 'Animación'
   };
 
   /* ---------- quiz ---------- */
@@ -380,6 +380,118 @@
     });
     tabla.appendChild(tbody); envoltura.appendChild(tabla);
     cuerpo.appendChild(envoltura); cuerpo.appendChild(panel);
+  };
+
+  /* ---------- animacion ---------- */
+  /* Reconstrucción animada sobre un SVG: los elementos con data-clave se mueven
+     por puntos [t, x, y], aparecen o desaparecen y cambian de texto según el tiempo. */
+  TIPOS.animacion = function (c, cuerpo, raiz) {
+    var svg = raiz.querySelector('svg');
+    if (!svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var dur = c.duracion, t = 0, activo = false, previo = null, escenaAct = -1, narrar = false;
+    var els = {};
+    Array.prototype.forEach.call(svg.querySelectorAll('[data-clave]'), function (g) { els[g.getAttribute('data-clave')] = g; });
+    var pistas = (c.pistas || []).filter(function (p) { return els[p.clave]; });
+    pistas.forEach(function (p) {
+      p._ang = 0;
+      if (p.estela) {
+        p._linea = document.createElementNS(NS, 'polyline');
+        p._linea.setAttribute('class', 'int-estela');
+        if (typeof p.estela === 'string') p._linea.style.stroke = p.estela;
+        els[p.clave].parentNode.insertBefore(p._linea, els[p.clave]);
+      }
+    });
+    function visible(r) {
+      if (!r) return true;
+      for (var i = 0; i < r.length; i++) if (t >= r[i][0] && (t < r[i][1] || r[i][1] >= dur)) return true;
+      return false;
+    }
+    function pintar() {
+      pistas.forEach(function (p) {
+        var pts = p.puntos, x = pts[0][1], y = pts[0][2], rastro = [], i;
+        for (i = 0; i < pts.length; i++) {
+          if (t >= pts[i][0]) { x = pts[i][1]; y = pts[i][2]; rastro.push(x + ',' + y); }
+          else {
+            var a = pts[i - 1] || pts[i], f = pts[i][0] === a[0] ? 0 : (t - a[0]) / (pts[i][0] - a[0]);
+            if (i > 0) {
+              x = a[1] + (pts[i][1] - a[1]) * f; y = a[2] + (pts[i][2] - a[2]) * f;
+              if (pts[i][1] !== a[1] || pts[i][2] !== a[2]) p._ang = Math.atan2(pts[i][2] - a[2], pts[i][1] - a[1]) * 180 / Math.PI;
+            }
+            break;
+          }
+          if (i > 0 && (pts[i][1] !== pts[i - 1][1] || pts[i][2] !== pts[i - 1][2]))
+            p._ang = Math.atan2(pts[i][2] - pts[i - 1][2], pts[i][1] - pts[i - 1][1]) * 180 / Math.PI;
+        }
+        rastro.push(x.toFixed(1) + ',' + y.toFixed(1));
+        var g = els[p.clave], ver = visible(p.visible);
+        g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')' + (p.rota ? ' rotate(' + p._ang.toFixed(1) + ')' : ''));
+        g.style.display = ver ? '' : 'none';
+        if (p._linea) { p._linea.setAttribute('points', rastro.join(' ')); p._linea.style.display = ver ? '' : 'none'; }
+      });
+      (c.capas || []).forEach(function (k) { if (els[k.clave]) els[k.clave].style.display = visible(k.visible) ? '' : 'none'; });
+      (c.etiquetas || []).forEach(function (e) {
+        var n = els[e.clave], v = null;
+        if (!n) return;
+        e.valores.forEach(function (par) { if (t >= par[0]) v = par[1]; });
+        if (v != null && n.textContent !== v) n.textContent = v;
+      });
+      var idx = 0;
+      c.escenas.forEach(function (e, i) { if (t >= e.desde) idx = i; });
+      if (idx !== escenaAct) {
+        escenaAct = idx;
+        texto.textContent = c.escenas[idx].texto;
+        paso.textContent = (idx + 1) + ' / ' + c.escenas.length;
+        if (narrar && activo && window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(c.escenas[idx].texto);
+          u.lang = 'es-CL';
+          window.speechSynthesis.speak(u);
+        }
+      }
+      barra.value = Math.round(t * 10);
+      reloj.textContent = mmss(t) + ' / ' + mmss(dur);
+    }
+    function mmss(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+    function cuadro(ahora) {
+      if (!activo) return;
+      if (previo != null) t = Math.min(dur, t + (ahora - previo) / 1000);
+      previo = ahora;
+      pintar();
+      if (t >= dur) { detener(); play.textContent = 'Ver de nuevo'; return; }
+      window.requestAnimationFrame(cuadro);
+    }
+    function detener() {
+      activo = false; previo = null; play.textContent = 'Reproducir';
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    }
+    var marco = el('div', 'int-anim-marco'); marco.appendChild(svg);
+    var pie = el('div', 'int-anim-pie');
+    var paso = el('span', 'int-anim-paso');
+    var texto = el('p', 'int-anim-texto'); texto.setAttribute('aria-live', 'polite');
+    pie.appendChild(paso); pie.appendChild(texto);
+    var ctl = el('div', 'int-anim-controles');
+    var play = boton('Reproducir');
+    play.addEventListener('click', function () {
+      if (activo) { detener(); return; }
+      if (t >= dur) { t = 0; escenaAct = -1; }
+      activo = true; play.textContent = 'Pausa';
+      escenaAct = -1; pintar();
+      window.requestAnimationFrame(cuadro);
+    });
+    var barra = el('input'); barra.type = 'range'; barra.min = 0; barra.max = Math.round(dur * 10); barra.value = 0;
+    barra.setAttribute('aria-label', 'Avance de la animación');
+    barra.addEventListener('input', function () { t = Number(barra.value) / 10; previo = null; pintar(); });
+    var reloj = el('span', 'int-anim-reloj');
+    ctl.appendChild(play); ctl.appendChild(barra); ctl.appendChild(reloj);
+    if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
+      var lab = el('label', 'int-anim-voz'), chk = el('input'); chk.type = 'checkbox';
+      chk.addEventListener('change', function () { narrar = chk.checked; if (!narrar) window.speechSynthesis.cancel(); });
+      lab.appendChild(chk); lab.appendChild(document.createTextNode(' Leer en voz alta'));
+      ctl.appendChild(lab);
+    }
+    cuerpo.appendChild(marco); cuerpo.appendChild(pie); cuerpo.appendChild(ctl);
+    pintar();
   };
 
   /* ---------- montaje ---------- */

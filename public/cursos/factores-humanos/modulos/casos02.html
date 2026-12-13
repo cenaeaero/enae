@@ -284,6 +284,99 @@
         <figcaption>Figura C.9 · Tres omisiones sucesivas dejan al vuelo sin transferencia hasta el límite del sector.</figcaption>
       </figure>
 
+      <div class="interactivo" data-tipo="animacion">
+        <svg viewBox="0 0 720 400" role="img" aria-label="Reconstrucción animada en planta: el vuelo recorre el sector, se suceden tres omisiones, cruza el límite sin transferencia y el centro vecino consulta por un vuelo del que no tiene ningún dato">
+          <defs>
+            <marker id="a9-fn" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 10 10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e58e26"/></marker>
+          </defs>
+          <rect x="460" y="80" width="240" height="210" fill="#82ccdd" opacity="0.12"/>
+          <rect x="20" y="80" width="680" height="210" fill="none" stroke="#3c6382" stroke-width="2"/>
+          <line x1="460" y1="80" x2="460" y2="290" stroke="#ffffff" stroke-width="2" stroke-dasharray="7 5"/>
+          <line x1="30" y1="185" x2="690" y2="185" stroke="#3c6382" stroke-width="1.5" stroke-dasharray="2 6"/>
+          <g font-family="-apple-system, 'Segoe UI', Arial, sans-serif" font-size="14">
+            <text x="240" y="30" text-anchor="middle" fill="#82ccdd" font-weight="bold">Sector del centro propio</text>
+            <text x="580" y="30" text-anchor="middle" fill="#82ccdd" font-weight="bold">Centro vecino</text>
+            <g data-clave="m1">
+              <line x1="106" y1="191" x2="106" y2="209" stroke="#e58e26" stroke-width="2"/>
+              <circle cx="106" cy="221" r="12" fill="#e58e26"/>
+              <text x="106" y="226" text-anchor="middle" fill="#0b2233" font-weight="bold">1</text>
+              <text x="106" y="252" text-anchor="middle" fill="#ffffff">Se le pide omitir</text>
+              <text x="106" y="270" text-anchor="middle" fill="#ffffff">informes de posición</text>
+            </g>
+            <g data-clave="m2">
+              <line x1="184" y1="179" x2="184" y2="161" stroke="#e58e26" stroke-width="2"/>
+              <circle cx="184" cy="149" r="12" fill="#e58e26"/>
+              <text x="184" y="154" text-anchor="middle" fill="#0b2233" font-weight="bold">2</text>
+              <text x="184" y="108" text-anchor="middle" fill="#ffffff">Ficha con marca</text>
+              <text x="184" y="126" text-anchor="middle" fill="#ffffff">fuera de norma</text>
+            </g>
+            <g data-clave="m3">
+              <line x1="276" y1="191" x2="276" y2="209" stroke="#e58e26" stroke-width="2"/>
+              <circle cx="276" cy="221" r="12" fill="#e58e26"/>
+              <text x="276" y="226" text-anchor="middle" fill="#0b2233" font-weight="bold">3</text>
+              <text x="276" y="252" text-anchor="middle" fill="#ffffff">Relevo sin avisar</text>
+              <text x="276" y="270" text-anchor="middle" fill="#ffffff">la transferencia</text>
+            </g>
+            <g data-clave="hora">
+              <line x1="24" y1="312" x2="456" y2="312" stroke="#82ccdd" stroke-width="1.5"/>
+              <line x1="24" y1="305" x2="24" y2="319" stroke="#82ccdd" stroke-width="1.5"/>
+              <line x1="456" y1="305" x2="456" y2="319" stroke="#82ccdd" stroke-width="1.5"/>
+              <text x="240" y="334" text-anchor="middle" fill="#82ccdd">Más de una hora en el sector</text>
+            </g>
+            <g data-clave="limite">
+              <text x="460" y="62" text-anchor="middle" fill="#f1c40f" font-weight="bold">Límite: termina el servicio radar</text>
+            </g>
+            <g data-clave="duda">
+              <text x="580" y="104" text-anchor="middle" fill="#ffffff">6 minutos después</text>
+              <circle cx="580" cy="134" r="22" fill="none" stroke="#e74c3c" stroke-width="3"/>
+              <text x="580" y="144" text-anchor="middle" fill="#e74c3c" font-size="28" font-weight="bold">?</text>
+              <text x="580" y="250" text-anchor="middle" fill="#e74c3c" font-weight="bold">Sin ningún dato</text>
+              <text x="580" y="268" text-anchor="middle" fill="#e74c3c" font-weight="bold">del vuelo</text>
+            </g>
+            <g data-clave="tel">
+              <line x1="554" y1="134" x2="472" y2="134" stroke="#e58e26" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#a9-fn)"/>
+              <text x="512" y="154" text-anchor="middle" fill="#e58e26">Teléfono</text>
+            </g>
+            <g data-clave="barrera">
+              <text x="580" y="312" text-anchor="middle" fill="#2ecc71" font-weight="bold">Detectó el centro receptor</text>
+            </g>
+            <text data-clave="estado" x="360" y="380" text-anchor="middle" fill="#f1c40f" font-weight="bold">Vuelo en radar · transferencia pendiente</text>
+          </g>
+          <g data-clave="v9"><polygon points="12,0 2,-2 -4,-10 -7,-10 -4,-2 -11,-1.5 -13,-5 -15,-5 -14,0 -15,5 -13,5 -11,1.5 -4,2 -7,10 -4,10 2,2" fill="#ffffff"/></g>
+        </svg>
+        <script type="application/json">{
+          "titulo": "Reconstrucción animada del Caso 9",
+          "instruccion": "Reproduzca la secuencia y observe en qué momento se pierde cada oportunidad de hacer la transferencia.",
+          "duracion": 96,
+          "escenas": [
+            {"desde":0,"texto":"Un vuelo de carga con destino internacional queda nivelado en ruta dentro del sector. El controlador acusa recibo."},
+            {"desde":10,"texto":"Primera omisión: el controlador le pide omitir los informes de posición, porque lo tiene en radar."},
+            {"desde":22,"texto":"Ese controlador debía coordinar la transferencia con el centro del país vecino y no lo hace. En la ficha deja una marca que no es la establecida en el manual local para una transferencia hecha."},
+            {"desde":36,"texto":"Al entregar la posición no advierte a su relevo que la transferencia está pendiente. El entrante ve el tránsito en pantalla, no nota que falta la marca y no pregunta."},
+            {"desde":48,"texto":"Durante más de una hora el vuelo recorre el sector con la transferencia sin hacer."},
+            {"desde":58,"texto":"Al llegar al límite, el centro termina el servicio radar e indica a la tripulación llamar al centro vecino. El vuelo cruza sin transferencia."},
+            {"desde":70,"texto":"Seis minutos después, desde el centro vecino consultan por teléfono: los está llamando un vuelo del que no tienen ningún dato."},
+            {"desde":82,"texto":"Fallaron la coordinación, la ficha, el relevo y la revisión del entrante. La barrera que funcionó fue el centro receptor, que detectó el vuelo."}
+          ],
+          "pistas": [
+            {"clave":"v9","puntos":[[0,40,185],[96,670.0,185]],"rota":true,"estela":true}
+          ],
+          "capas": [
+            {"clave":"m1","visible":[[10,96]]},
+            {"clave":"m2","visible":[[22,96]]},
+            {"clave":"m3","visible":[[36,96]]},
+            {"clave":"hora","visible":[[48,96]]},
+            {"clave":"limite","visible":[[62,96]]},
+            {"clave":"duda","visible":[[70,96]]},
+            {"clave":"tel","visible":[[72,96]]},
+            {"clave":"barrera","visible":[[82,96]]}
+          ],
+          "etiquetas": [
+            {"clave":"estado","valores":[[0,"Vuelo en radar · transferencia pendiente"],[10,"Sin informes de posición · transferencia pendiente"],[64,"Servicio radar terminado · sin transferencia"],[72,"El centro vecino consulta por teléfono"]]}
+          ]
+        }</script>
+      </div>
+
       <strong>Preguntas guía</strong>
       <ul class="preguntas-caso">
         <li>¿Qué tiene en común este caso con el anterior?</li>
@@ -372,6 +465,102 @@
         </svg>
         <figcaption>Figura C.10 · El viraje ordenado lleva al reactor hacia el tránsito del que se lo quería separar. Esquema sin escala.</figcaption>
       </figure>
+
+      <div class="interactivo" data-tipo="animacion">
+        <svg viewBox="0 0 720 400" role="img" aria-label="Reconstrucción animada en planta: el reactor recibe la orden de virar por la derecha, el piloto pregunta por el sentido, la orden se repite, las aeronaves quedan a 2,2 millas y 600 pies, el supervisor releva y se produce una segunda pérdida de separación con una aeronave que salía de la espera">
+          <defs>
+            <marker id="a10-fr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 10 10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e74c3c"/></marker>
+            <marker id="a10-fv" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 10 10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2ecc71"/></marker>
+          </defs>
+          <g font-family="-apple-system, 'Segoe UI', Arial, sans-serif" font-size="14">
+            <rect x="580" y="112" width="100" height="14" rx="3" fill="#3c6382"/>
+            <line x1="590" y1="119" x2="670" y2="119" stroke="#ffffff" stroke-width="2" stroke-dasharray="8 6"/>
+            <text x="630" y="148" text-anchor="middle" fill="#ffffff">Aeropuerto</text>
+            <circle cx="630" cy="92" r="10" fill="none" stroke="#ffffff" stroke-width="2"/>
+            <line x1="623" y1="85" x2="637" y2="99" stroke="#e74c3c" stroke-width="3"/>
+            <line x1="637" y1="85" x2="623" y2="99" stroke="#e74c3c" stroke-width="3"/>
+            <text x="608" y="66" text-anchor="middle" fill="#ffffff">Radioayuda fuera de servicio</text>
+            <rect x="440" y="270" width="120" height="40" rx="20" fill="none" stroke="#3c6382" stroke-width="2" stroke-dasharray="6 5"/>
+            <text x="500" y="344" text-anchor="middle" fill="#82ccdd">Dos aeronaves en espera</text>
+            <g data-clave="llegada"><text x="390" y="392" fill="#e58e26" font-weight="bold">Llegada por el sur</text></g>
+            <g data-clave="orden">
+              <path d="M280,140 Q320,140 320,176" fill="none" stroke="#e74c3c" stroke-width="3" marker-end="url(#a10-fr)"/>
+              <path d="M280,140 Q320,140 320,104" fill="none" stroke="#2ecc71" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#a10-fv)"/>
+              <text x="334" y="98" fill="#2ecc71" font-weight="bold">Viraje que separa: izquierda</text>
+              <text x="300" y="190" text-anchor="end" fill="#e74c3c" font-weight="bold">Viraje ordenado: derecha</text>
+            </g>
+            <g data-clave="pregunta">
+              <text x="20" y="34" fill="#ffffff">Piloto: «¿Me confirma izquierda?»</text>
+            </g>
+            <g data-clave="respuesta">
+              <text x="20" y="56" fill="#f1c40f" font-weight="bold">Control: «Negativo, derecha, de inmediato»</text>
+            </g>
+            <text data-clave="veces" x="20" y="78" fill="#e58e26" font-weight="bold"></text>
+            <g data-clave="avisos">
+              <text x="20" y="350" fill="#82ccdd">Colegas y supervisor avisan; no lo registra</text>
+            </g>
+            <g data-clave="perdida1">
+              <circle cx="342" cy="215" r="48" fill="none" stroke="#e74c3c" stroke-width="3" stroke-dasharray="6 5"/>
+              <text x="342" y="306" text-anchor="middle" fill="#e74c3c" font-weight="bold">2,2 millas y 600 pies</text>
+            </g>
+            <g data-clave="minima">
+              <text x="20" y="374" fill="#f1c40f" font-weight="bold">Reactor bajo la altitud mínima de vectorización</text>
+            </g>
+            <g data-clave="relevo">
+              <text x="20" y="350" fill="#82ccdd" font-weight="bold">El supervisor releva y toma la posición</text>
+            </g>
+            <g data-clave="perdida2">
+              <circle cx="415" cy="255" r="46" fill="none" stroke="#e74c3c" stroke-width="3" stroke-dasharray="6 5"/>
+              <text x="415" y="200" text-anchor="middle" fill="#e74c3c" font-weight="bold">2,4 millas</text>
+            </g>
+            <g data-clave="barrera">
+              <text x="20" y="34" fill="#2ecc71" font-weight="bold">Barrera que funcionó: la tripulación cuestionó la orden</text>
+            </g>
+          </g>
+          <g data-clave="h1"><polygon points="12,0 2,-2 -4,-10 -7,-10 -4,-2 -11,-1.5 -13,-5 -15,-5 -14,0 -15,5 -13,5 -11,1.5 -4,2 -7,10 -4,10 2,2" fill="#82ccdd"/></g>
+          <g data-clave="h2"><polygon points="12,0 2,-2 -4,-10 -7,-10 -4,-2 -11,-1.5 -13,-5 -15,-5 -14,0 -15,5 -13,5 -11,1.5 -4,2 -7,10 -4,10 2,2" fill="#82ccdd"/></g>
+          <g data-clave="sur"><polygon points="12,0 2,-2 -4,-10 -7,-10 -4,-2 -11,-1.5 -13,-5 -15,-5 -14,0 -15,5 -13,5 -11,1.5 -4,2 -7,10 -4,10 2,2" fill="#e58e26"/></g>
+          <g data-clave="reactor"><polygon points="12,0 2,-2 -4,-10 -7,-10 -4,-2 -11,-1.5 -13,-5 -15,-5 -14,0 -15,5 -13,5 -11,1.5 -4,2 -7,10 -4,10 2,2" fill="#ffffff"/></g>
+          <g data-clave="rot"><text x="0" y="0" text-anchor="middle" fill="#ffffff" font-weight="bold" font-family="-apple-system, 'Segoe UI', Arial, sans-serif" font-size="14">Reactor</text></g>
+        </svg>
+        <script type="application/json">{
+          "titulo": "Reconstrucción animada del Caso 10",
+          "instruccion": "Reproduzca la secuencia y fíjese en cuántas veces alguien avisa del error antes de que las aeronaves se acerquen.",
+          "duracion": 96,
+          "escenas": [
+            {"desde":0,"texto":"Sector de llegadas: el controlador da vectores a varias llegadas, con dos aeronaves más en espera. Trabaja en una frecuencia alterna y la radioayuda del aeropuerto está fuera de servicio."},
+            {"desde":12,"texto":"Para separar a un reactor de otro que llega por el sur, le ordena virar por la derecha a un rumbo. El viraje que separa es por la izquierda."},
+            {"desde":22,"texto":"El piloto no colaciona el sentido y pregunta: «¿Me confirma izquierda?». La respuesta es «Negativo, derecha, de inmediato»."},
+            {"desde":31,"texto":"El piloto vuelve a preguntar y el controlador repite la orden al menos cuatro veces. Colegas de los sectores contiguos y el supervisor le advierten que el viraje está equivocado; no lo registra."},
+            {"desde":44,"texto":"Las aeronaves quedan a 2,2 millas y 600 pies. Ambas tripulaciones tienen al otro tránsito, una en su sistema anticolisión y otra a la vista. El reactor desciende además bajo la altitud mínima de vectorización."},
+            {"desde":58,"texto":"El supervisor releva al controlador y toma la posición. Recibe una situación ya deteriorada."},
+            {"desde":66,"texto":"Al reincorporar al reactor a la secuencia se produce una segunda pérdida de separación, de 2,4 millas, con una de las aeronaves que salía de la espera."},
+            {"desde":82,"texto":"La barrera que funcionó fue la tripulación, que cuestionó la instrucción. Los avisos del equipo eran correctos y no llegaron; el supervisor relevó, pero ya con la situación deteriorada."}
+          ],
+          "pistas": [
+            {"clave":"h1","puntos":[[0,446.79,304.53],[0.17,445.86,304.14],[2.72,440.0,290.0],[5.27,445.86,275.86],[7.82,460.0,270.0],[21.15,540,270],[23.71,554.14,275.86],[26.26,560.0,290.0],[28.81,554.14,304.14],[31.36,540.0,310.0],[44.69,460,310],[47.24,445.86,304.14],[49.8,440.0,290.0],[52.35,445.86,275.86],[54.9,460.0,270.0],[68.23,540,270],[70.78,554.14,275.86],[73.33,560.0,290.0],[75.88,554.14,304.14],[78.44,540.0,310.0],[91.77,460,310],[94.32,445.86,304.14],[96,442.0,294.83]],"rota":true},
+            {"clave":"h2","puntos":[[0,553.21,275.47],[0.17,554.14,275.86],[2.72,560.0,290.0],[5.27,554.14,304.14],[7.82,540.0,310.0],[21.15,460,310],[23.71,445.86,304.14],[26.26,440.0,290.0],[28.81,445.86,275.86],[31.36,460.0,270.0],[44.69,540,270],[47.24,554.14,275.86],[49.8,560.0,290.0],[52.35,554.14,304.14],[54.9,540.0,310.0],[68.23,460,310],[70.78,445.86,304.14],[73.33,440,290],[84,440,226.0],[96,502.74,190.67]],"rota":true},
+            {"clave":"sur","puntos":[[0,365,384],[96,365,96]],"rota":true,"estela":"#e58e26"},
+            {"clave":"reactor","puntos":[[0.0,40,140],[40.0,280,140],[43.45,300.0,145.36],[46.9,314.64,160.0],[50.35,320.0,180.0],[64.02,320,262],[67.85,328.79,283.21],[71.67,350.0,292.0],[75.5,371.21,283.21],[80,390.3,264.12],[96,390.3,168.12]],"rota":true,"estela":true},
+            {"clave":"rot","puntos":[[0.0,40,118],[40.0,280,118],[43.45,280.67,132.36],[46.9,275.97,156.0],[50.35,262.0,185.0],[64.02,262,267],[67.85,270.79,288.21],[71.67,292.0,297.0],[75.5,313.21,288.21],[80,332.3,269.12],[96,332.3,173.12]]}
+          ],
+          "capas": [
+            {"clave":"llegada","visible":[[0,44]]},
+            {"clave":"orden","visible":[[12,44]]},
+            {"clave":"pregunta","visible":[[22,44]]},
+            {"clave":"respuesta","visible":[[26,50]]},
+            {"clave":"avisos","visible":[[34,58]]},
+            {"clave":"perdida1","visible":[[50,63]]},
+            {"clave":"minima","visible":[[52,66]]},
+            {"clave":"relevo","visible":[[58,96]]},
+            {"clave":"perdida2","visible":[[76,84]]},
+            {"clave":"barrera","visible":[[84,96]]}
+          ],
+          "etiquetas": [
+            {"clave":"veces","valores":[[0,""],[26,"Orden repetida: 1 vez"],[32,"Orden repetida: 2 veces"],[36,"Orden repetida: 3 veces"],[40,"Orden repetida: al menos 4 veces"],[58,""]]}
+          ]
+        }</script>
+      </div>
 
       <strong>Preguntas guía</strong>
       <ul class="preguntas-caso">
