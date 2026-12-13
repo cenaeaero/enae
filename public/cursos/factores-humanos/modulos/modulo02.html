@@ -70,6 +70,32 @@
         La OACI describe la seguridad operacional como el estado en que los riesgos asociados a las actividades de aviación se reducen y controlan a un nivel aceptable. La seguridad no es la ausencia de riesgo: es mantenerlo bajo control mediante la identificación continua de peligros y la gestión de los riesgos.
       </div>
 
+      <figure class="figura">
+        <svg viewBox="0 0 720 300" role="img" aria-label="Dos barras de riesgo: sin gestión, el riesgo supera el nivel aceptable; con identificación de peligros y gestión de riesgos queda bajo ese nivel, pero no llega a cero" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs>
+            <marker id="f21-flecha" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0a3d62"/></marker>
+          </defs>
+          <rect x="0" y="0" width="720" height="300" rx="8" fill="#f4f6f8"/>
+          <text x="70" y="32" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Riesgo</text>
+          <path d="M70 42V250H660" fill="none" stroke="#2c3e50" stroke-width="2"/>
+          <rect x="110" y="62" width="100" height="188" rx="6" fill="#c0392b"/>
+          <rect x="470" y="200" width="100" height="50" rx="6" fill="#27ae60"/>
+          <path d="M70 160H660" stroke="#e58e26" stroke-width="3" stroke-dasharray="10 6"/>
+          <text x="655" y="150" text-anchor="end" font-size="15" font-weight="bold" fill="#e58e26">Nivel aceptable</text>
+          <text x="340" y="86" text-anchor="middle" font-size="15" fill="#0a3d62">Identificación continua de peligros</text>
+          <text x="340" y="106" text-anchor="middle" font-size="15" fill="#0a3d62">y gestión de los riesgos</text>
+          <path d="M228 124H450" stroke="#0a3d62" stroke-width="3" marker-end="url(#f21-flecha)"/>
+          <text x="520" y="190" text-anchor="middle" font-size="14" fill="#2c3e50">No llega a cero</text>
+          <text x="160" y="274" text-anchor="middle" font-size="15" fill="#2c3e50">Riesgo sin controlar</text>
+          <text x="520" y="274" text-anchor="middle" font-size="15" fill="#2c3e50">Riesgo controlado</text>
+        </svg>
+        <figcaption>Figura 2.1 · Seguridad operacional no es riesgo cero: es mantener el riesgo bajo un nivel aceptable.</figcaption>
+      </figure>
+
+      <div class="interactivo" data-tipo="quiz">
+        <script type="application/json">{"titulo": "¿Segura o solo sin accidentes?", "instruccion": "Tres situaciones para aplicar la definición de seguridad operacional.", "preguntas": [{"p": "El jefe de una torre afirma: «Aquí se cumple cada reglamento, así que la operación es segura». ¿Qué le falta a ese razonamiento?", "opciones": ["Nada: cumplir todas las normas equivale a ser seguro", "Comprobar que los riesgos están identificados y bajo control", "Demostrar que ningún controlador comete errores", "Demostrar que en la torre no existe peligro alguno"], "correcta": 1, "porque": "Una operación puede cumplir cada norma y aun así ser insegura. La seguridad es mantener los riesgos reducidos y controlados a un nivel aceptable."}, {"p": "Un vehículo entra al área de maniobras porque el procedimiento de cruce de pista está mal redactado. ¿De qué tipo de seguridad se trata?", "opciones": ["Seguridad operacional (safety)", "Seguridad de la aviación (security)", "Seguridad de la información", "Protección ambiental"], "correcta": 0, "porque": "El daño posible nace de la propia operación: un procedimiento. Eso es seguridad operacional."}, {"p": "Alguien accede sin permiso al sistema de planes de vuelo de un centro de control y altera datos. ¿Qué tipo de seguridad está en juego en primer lugar?", "opciones": ["Seguridad y salud en el trabajo", "Protección ambiental", "Seguridad de la información", "Seguridad operacional (safety)"], "correcta": 2, "porque": "La seguridad de la información previene la pérdida, la alteración o el acceso indebido a datos y sistemas, incluida la ciberseguridad."}]}</script>
+      </div>
+
       <h3>Seguridad de qué</h3>
       <p>La palabra <em>seguridad</em> se usa con apellidos distintos según el origen del daño que se quiere prevenir. Conviene no confundirlos:</p>
       <table class="tabla-curso">
@@ -104,6 +130,10 @@
         <div class="paso"><b>4. Promoción</b><span>Instrucción y comunicación para que todos conozcan su papel.</span></div>
       </div>
 
+      <div class="interactivo" data-tipo="tarjetas">
+        <script type="application/json">{"titulo": "¿A qué componente del SMS corresponde?", "instruccion": "Antes de girar cada tarjeta, decidir cuál de los cuatro componentes describe.", "tarjetas": [{"frente": "La dirección firma un compromiso con la seguridad y define quién responde de qué", "dorso": "Política y objetivos: compromiso de la dirección, responsabilidades definidas, personal clave y documentación."}, {"frente": "Antes de combinar dos sectores en la noche, la dependencia identifica los peligros y decide cómo mitigarlos", "dorso": "Gestión de riesgos: identificar peligros, evaluar los riesgos y mitigarlos."}, {"frente": "Tras poner en servicio un equipo nuevo, se mide si el desempeño de seguridad se mantuvo", "dorso": "Aseguramiento: medir el desempeño, gestionar los cambios y mejorar el sistema."}, {"frente": "Los controladores reciben instrucción sobre cómo notificar y se les comunica lo aprendido de los sucesos", "dorso": "Promoción: instrucción y comunicación para que todos conozcan su papel."}]}</script>
+      </div>
+
       <h3>Qué cambia respecto a un programa de prevención</h3>
       <table class="tabla-curso">
         <thead>
@@ -123,6 +153,61 @@
       <div class="callout exito">
         <strong>Cultura justa</strong>
         En una cultura justa no se sanciona a las personas por acciones, omisiones o decisiones acordes con su experiencia y formación. No se toleran, en cambio, la negligencia grave, las infracciones deliberadas ni los actos destructivos. La cultura justa distingue entre el error y la conducta inaceptable; es distinta de la impunidad.
+      </div>
+
+      <figure class="figura">
+        <svg viewBox="0 0 720 320" role="img" aria-label="Dos cadenas. Con cultura justa: el error honesto no se sanciona, las personas notifican, la organización conoce sus errores y puede gestionarlos. Con temor al castigo: nadie notifica, los errores quedan ocultos y no hay nada que gestionar" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs>
+            <marker id="f22-a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#0a3d62"/></marker>
+            <marker id="f22-b" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c0392b"/></marker>
+          </defs>
+          <rect x="0" y="0" width="720" height="320" rx="8" fill="#f4f6f8"/>
+          <text x="15" y="32" font-size="16" font-weight="bold" fill="#0a3d62">Con cultura justa</text>
+          <rect x="15" y="46" width="145" height="84" rx="8" fill="#0a3d62"/>
+          <text x="87" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Cultura justa</text>
+          <text x="87" y="96" text-anchor="middle" font-size="14" fill="#ffffff">El error honesto</text>
+          <text x="87" y="114" text-anchor="middle" font-size="14" fill="#ffffff">no se sanciona</text>
+          <path d="M164 88H184" stroke="#0a3d62" stroke-width="3" marker-end="url(#f22-a)"/>
+          <rect x="190" y="46" width="145" height="84" rx="8" fill="#0a3d62"/>
+          <text x="262" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Notificación</text>
+          <text x="262" y="96" text-anchor="middle" font-size="14" fill="#ffffff">Las personas</text>
+          <text x="262" y="114" text-anchor="middle" font-size="14" fill="#ffffff">informan</text>
+          <path d="M339 88H359" stroke="#0a3d62" stroke-width="3" marker-end="url(#f22-a)"/>
+          <rect x="365" y="46" width="145" height="84" rx="8" fill="#0a3d62"/>
+          <text x="437" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Conocimiento</text>
+          <text x="437" y="96" text-anchor="middle" font-size="14" fill="#ffffff">La organización</text>
+          <text x="437" y="114" text-anchor="middle" font-size="14" fill="#ffffff">sabe qué ocurre</text>
+          <path d="M514 88H534" stroke="#0a3d62" stroke-width="3" marker-end="url(#f22-a)"/>
+          <rect x="540" y="46" width="145" height="84" rx="8" fill="#0a3d62"/>
+          <text x="612" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Gestión</text>
+          <text x="612" y="96" text-anchor="middle" font-size="14" fill="#ffffff">Se corrige</text>
+          <text x="612" y="114" text-anchor="middle" font-size="14" fill="#ffffff">y se aprende</text>
+          <text x="15" y="188" font-size="16" font-weight="bold" fill="#c0392b">Con temor al castigo</text>
+          <rect x="15" y="202" width="145" height="84" rx="8" fill="#c0392b"/>
+          <text x="87" y="228" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Temor</text>
+          <text x="87" y="252" text-anchor="middle" font-size="14" fill="#ffffff">El error honesto</text>
+          <text x="87" y="270" text-anchor="middle" font-size="14" fill="#ffffff">se castiga</text>
+          <path d="M164 244H184" stroke="#c0392b" stroke-width="3" marker-end="url(#f22-b)"/>
+          <rect x="190" y="202" width="145" height="84" rx="8" fill="#c0392b"/>
+          <text x="262" y="228" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Silencio</text>
+          <text x="262" y="252" text-anchor="middle" font-size="14" fill="#ffffff">Nadie</text>
+          <text x="262" y="270" text-anchor="middle" font-size="14" fill="#ffffff">notifica</text>
+          <path d="M339 244H359" stroke="#c0392b" stroke-width="3" marker-end="url(#f22-b)"/>
+          <rect x="365" y="202" width="145" height="84" rx="8" fill="#c0392b"/>
+          <text x="437" y="228" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Desconocimiento</text>
+          <text x="437" y="252" text-anchor="middle" font-size="14" fill="#ffffff">Los errores</text>
+          <text x="437" y="270" text-anchor="middle" font-size="14" fill="#ffffff">quedan ocultos</text>
+          <path d="M514 244H534" stroke="#c0392b" stroke-width="3" marker-end="url(#f22-b)"/>
+          <rect x="540" y="202" width="145" height="84" rx="8" fill="#c0392b"/>
+          <text x="612" y="228" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Sin gestión</text>
+          <text x="612" y="252" text-anchor="middle" font-size="14" fill="#ffffff">No se gestiona lo</text>
+          <text x="612" y="270" text-anchor="middle" font-size="14" fill="#ffffff">que no se conoce</text>
+        </svg>
+        <figcaption>Figura 2.2 · Una organización solo puede gestionar los errores que conoce, y solo los conoce si las personas notifican.</figcaption>
+      </figure>
+
+      <div class="interactivo" data-tipo="clasificar">
+        <script type="application/json">{"titulo": "¿Error honesto o conducta inaceptable?", "instruccion": "La cultura justa distingue entre ambos. Clasificar cada situación.", "categorias": ["No se sanciona", "No se tolera"], "items": [{"t": "Un controlador invierte dos cifras de un nivel al transmitir y lo notifica al terminar el turno", "c": 0, "porque": "Es un error honesto, acorde con su experiencia y formación. Notificarlo permite a la organización aprender."}, {"t": "Un controlador apaga a propósito una alerta del sistema porque le molesta el sonido", "c": 1, "porque": "Es una infracción deliberada. La cultura justa no es impunidad."}, {"t": "Una controladora olvida una coordinación pendiente después de una interrupción", "c": 0, "porque": "Es una omisión no intencional, propia del desempeño normal."}, {"t": "Alguien daña intencionalmente un equipo de la sala", "c": 1, "porque": "Es un acto destructivo, que la cultura justa no ampara."}, {"t": "Un controlador elige una secuencia de aproximación que resulta inadecuada, con la información que tenía", "c": 0, "porque": "Es una decisión acorde con su experiencia y formación, aunque el resultado no fuera el esperado."}, {"t": "Un supervisor ignora de forma reiterada y consciente un riesgo evidente que se le ha advertido", "c": 1, "porque": "Corresponde a negligencia grave, que queda fuera de la protección de la cultura justa."}]}</script>
       </div>
       <p>Las fuentes de información del sistema son varias y se complementan: notificación obligatoria y voluntaria de sucesos, investigaciones internas, auditorías, registro automático de datos de la operación y observación de operaciones normales.</p>
 
@@ -150,6 +235,50 @@
       </div>
       <p class="capas-pie">Las tres primeras capas contienen condiciones latentes; la última, fallas activas.</p>
 
+      <figure class="figura">
+        <svg viewBox="0 0 720 372" role="img" aria-label="Modelo de Reason: cuatro capas de defensa con agujeros entre el peligro y el daño. Una trayectoria queda detenida por una capa; otra atraviesa los agujeros alineados de las cuatro y llega al daño" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs>
+            <marker id="f23-r" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+          </defs>
+          <rect x="0" y="0" width="720" height="372" rx="8" fill="#f4f6f8"/>
+          <path d="M150 44V36H450V44" fill="none" stroke="#3c6382" stroke-width="2"/>
+          <text x="300" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#3c6382">Condiciones latentes</text>
+          <path d="M520 44V36H600V44" fill="none" stroke="#e58e26" stroke-width="2"/>
+          <text x="560" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#e58e26">Fallas activas</text>
+          <rect x="15" y="130" width="92" height="80" rx="8" fill="#0a3d62"/>
+          <text x="61" y="176" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Peligro</text>
+          <rect x="632" y="140" width="74" height="60" rx="8" fill="#c0392b"/>
+          <text x="669" y="176" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Daño</text>
+          <rect x="150" y="60" width="40" height="220" rx="8" fill="#3c6382"/>
+          <ellipse cx="170" cy="110" rx="12" ry="17" fill="#ffffff"/>
+          <ellipse cx="170" cy="170" rx="12" ry="17" fill="#ffffff"/>
+          <rect x="280" y="60" width="40" height="220" rx="8" fill="#3c6382"/>
+          <ellipse cx="300" cy="110" rx="12" ry="17" fill="#ffffff"/>
+          <ellipse cx="300" cy="170" rx="12" ry="17" fill="#ffffff"/>
+          <ellipse cx="300" cy="240" rx="12" ry="17" fill="#ffffff"/>
+          <rect x="410" y="60" width="40" height="220" rx="8" fill="#3c6382"/>
+          <ellipse cx="430" cy="170" rx="12" ry="17" fill="#ffffff"/>
+          <ellipse cx="430" cy="236" rx="12" ry="17" fill="#ffffff"/>
+          <rect x="540" y="60" width="40" height="220" rx="8" fill="#e58e26"/>
+          <ellipse cx="560" cy="96" rx="12" ry="17" fill="#ffffff"/>
+          <ellipse cx="560" cy="170" rx="12" ry="17" fill="#ffffff"/>
+          <path d="M107 150L150 110H404" fill="none" stroke="#27ae60" stroke-width="4"/>
+          <circle cx="404" cy="110" r="8" fill="#27ae60"/>
+          <path d="M107 170H624" fill="none" stroke="#c0392b" stroke-width="4" marker-end="url(#f23-r)"/>
+          <text x="170" y="304" text-anchor="middle" font-size="14" fill="#2c3e50">Organización</text>
+          <text x="300" y="304" text-anchor="middle" font-size="14" fill="#2c3e50">Supervisión</text>
+          <text x="430" y="304" text-anchor="middle" font-size="14" fill="#2c3e50">Condiciones</text>
+          <text x="430" y="322" text-anchor="middle" font-size="14" fill="#2c3e50">del puesto</text>
+          <text x="560" y="304" text-anchor="middle" font-size="14" fill="#2c3e50">Actos en la</text>
+          <text x="560" y="322" text-anchor="middle" font-size="14" fill="#2c3e50">primera línea</text>
+          <path d="M120 352H150" stroke="#27ae60" stroke-width="4"/>
+          <text x="158" y="357" font-size="14" fill="#2c3e50">Una capa la detiene</text>
+          <path d="M380 352H410" stroke="#c0392b" stroke-width="4"/>
+          <text x="418" y="357" font-size="14" fill="#2c3e50">Agujeros alineados: daño</text>
+        </svg>
+        <figcaption>Figura 2.3 · Modelo de Reason: el daño ocurre cuando los agujeros de todas las capas se alinean.</figcaption>
+      </figure>
+
       <table class="tabla-curso">
         <thead>
           <tr><th></th><th>Fallas activas</th><th>Condiciones latentes</th></tr>
@@ -160,6 +289,10 @@
           <tr><td><strong>Ejemplo</strong></td><td>Una autorización a un nivel ya ocupado.</td><td>Un procedimiento ambiguo, una dotación insuficiente, una alarma mal configurada.</td></tr>
         </tbody>
       </table>
+
+      <div class="interactivo" data-tipo="clasificar">
+        <script type="application/json">{"titulo": "¿Falla activa o condición latente?", "instruccion": "Ubicar cada elemento en el modelo de Reason.", "categorias": ["Falla activa", "Condición latente"], "items": [{"t": "El controlador autoriza un descenso a un nivel que ya está ocupado", "c": 0, "porque": "La comete quien opera en la primera línea y su efecto es inmediato y visible."}, {"t": "La dotación del turno de noche es insuficiente desde hace meses", "c": 1, "porque": "Es una decisión de planificación y recursos, con efecto diferido."}, {"t": "Un procedimiento de coordinación admite dos interpretaciones", "c": 1, "porque": "Un procedimiento ambiguo puede permanecer oculto por años hasta que alguien lo lee de la otra manera."}, {"t": "Un piloto colaciona mal una autorización y nadie lo corrige", "c": 0, "porque": "Son actos de la primera línea, con efecto inmediato."}, {"t": "Una alarma de conflicto quedó mal configurada cuando se instaló", "c": 1, "porque": "Se origina en el diseño o la puesta en servicio y permanece oculta hasta que hace falta."}, {"t": "Un técnico omite un paso al reponer un equipo en servicio", "c": 0, "porque": "Los técnicos también son personal de primera línea: es una falla activa."}, {"t": "Los turnos se programan sin seguimiento de la fatiga acumulada", "c": 1, "porque": "Pertenece a la capa de supervisión: dotación, turnos y seguimiento."}, {"t": "El controlador omite una coordinación con el sector adyacente", "c": 0, "porque": "Es un acto de quien opera, visible en el momento."}]}</script>
+      </div>
 
       <p>La consecuencia práctica es que la organización mantiene control directo sobre las condiciones latentes: políticas, planificación, comunicación, asignación de recursos y supervisión. Prevenir el accidente organizacional significa:</p>
       <ul>
@@ -202,12 +335,47 @@
       </table>
       <p>Los tres primeros son no intencionales. La violación es intencional, aunque rara vez busca causar daño: suele nacer de querer hacer el trabajo más rápido. El riesgo mayor es que se vuelva rutina y termine siendo la norma real de la dependencia.</p>
 
+      <div class="interactivo" data-tipo="clasificar">
+        <script type="application/json">{"titulo": "¿Desliz, lapsus, equivocación o violación?", "instruccion": "Preguntarse primero si hubo intención de desviarse; después, qué falló.", "categorias": ["Desliz", "Lapsus", "Equivocación", "Violación"], "items": [{"t": "Quiere escribir rumbo 090 en la etiqueta y teclea 060", "c": 0, "porque": "La intención era correcta, pero la acción salió distinta."}, {"t": "Lo interrumpe una llamada y después no transfiere la aeronave al sector siguiente", "c": 1, "porque": "Falla de memoria: se omite un paso."}, {"t": "Decide separar dos tránsitos por velocidad; aplica el plan tal como lo pensó, pero no bastaba", "c": 2, "porque": "La acción sigue el plan; el plan era inadecuado."}, {"t": "No usa la lista de relevo porque «con este colega nos entendemos»", "c": 3, "porque": "Es un desvío deliberado del procedimiento, aunque no busque causar daño."}, {"t": "Llama a ENA 412 cuando quería llamar a ENA 421", "c": 0, "porque": "Sabía a quién quería llamar; la ejecución falló."}, {"t": "Prometió avisar a un piloto cuando hubiera un nivel disponible y no lo recuerda", "c": 1, "porque": "Un pendiente que se pierde de la memoria es un lapsus."}, {"t": "Usa a diario una fraseología abreviada propia para ganar tiempo en la frecuencia", "c": 3, "porque": "Suele nacer de querer hacer el trabajo más rápido; el riesgo es que se vuelva la norma real."}, {"t": "Interpreta que una aeronave seguirá su ruta y planifica la secuencia sobre ese supuesto, que era incorrecto", "c": 2, "porque": "Actuó según su plan, pero el plan partía de una base inadecuada."}]}</script>
+      </div>
+
       <h3>Por qué ocurren los errores</h3>
       <p>El error aparece cuando el desempeño requerido no se alcanza, por una de dos razones:</p>
       <div class="spec-grid">
         <div class="spec-card"><strong>La capacidad está disminuida</strong><span class="valor">Fatiga, estrés, malestar físico, sobrecarga de trabajo, distracciones.</span></div>
         <div class="spec-card"><strong>La exigencia es excesiva</strong><span class="valor">Carga de trabajo demasiado alta, instrucción insuficiente, objetivos poco realistas.</span></div>
       </div>
+
+      <figure class="figura">
+        <svg viewBox="0 0 720 296" role="img" aria-label="Tres comparaciones entre la capacidad de la persona y la exigencia de la tarea: cuando la capacidad supera a la exigencia el desempeño se alcanza; el error aparece cuando la capacidad está disminuida o cuando la exigencia es excesiva" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <rect x="0" y="0" width="720" height="296" rx="8" fill="#f4f6f8"/>
+          <rect x="20" y="20" width="210" height="232" rx="8" fill="#ffffff" stroke="#d6dde3" stroke-width="2"/>
+          <text x="125" y="48" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Desempeño alcanzado</text>
+          <rect x="55" y="96" width="56" height="120" rx="4" fill="#0a3d62"/>
+          <rect x="139" y="141" width="56" height="75" rx="4" fill="#e58e26"/>
+          <path d="M40 216H210" stroke="#2c3e50" stroke-width="2"/>
+          <text x="83" y="238" text-anchor="middle" font-size="14" fill="#2c3e50">Capacidad</text>
+          <text x="167" y="238" text-anchor="middle" font-size="14" fill="#2c3e50">Exigencia</text>
+          <text x="125" y="278" text-anchor="middle" font-size="15" font-weight="bold" fill="#27ae60">La capacidad alcanza</text>
+          <rect x="255" y="20" width="210" height="232" rx="8" fill="#ffffff" stroke="#d6dde3" stroke-width="2"/>
+          <text x="360" y="48" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Capacidad disminuida</text>
+          <rect x="290" y="171" width="56" height="45" rx="4" fill="#0a3d62"/>
+          <rect x="374" y="141" width="56" height="75" rx="4" fill="#e58e26"/>
+          <path d="M275 216H445" stroke="#2c3e50" stroke-width="2"/>
+          <text x="318" y="238" text-anchor="middle" font-size="14" fill="#2c3e50">Capacidad</text>
+          <text x="402" y="238" text-anchor="middle" font-size="14" fill="#2c3e50">Exigencia</text>
+          <text x="360" y="278" text-anchor="middle" font-size="15" font-weight="bold" fill="#c0392b">Aparece el error</text>
+          <rect x="490" y="20" width="210" height="232" rx="8" fill="#ffffff" stroke="#d6dde3" stroke-width="2"/>
+          <text x="595" y="48" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Exigencia excesiva</text>
+          <rect x="525" y="96" width="56" height="120" rx="4" fill="#0a3d62"/>
+          <rect x="609" y="66" width="56" height="150" rx="4" fill="#e58e26"/>
+          <path d="M510 216H680" stroke="#2c3e50" stroke-width="2"/>
+          <text x="553" y="238" text-anchor="middle" font-size="14" fill="#2c3e50">Capacidad</text>
+          <text x="637" y="238" text-anchor="middle" font-size="14" fill="#2c3e50">Exigencia</text>
+          <text x="595" y="278" text-anchor="middle" font-size="15" font-weight="bold" fill="#c0392b">Aparece el error</text>
+        </svg>
+        <figcaption>Figura 2.4 · El error aparece cuando la capacidad no alcanza a la exigencia: porque la primera bajó o porque la segunda es excesiva.</figcaption>
+      </figure>
       <p>Las fuentes del error están en los mismos elementos del modelo SHELL. Procedimientos, equipos, entorno y personas son las mejores defensas cuando están bien ajustados, y las principales amenazas cuando no lo están.</p>
 
       <h3>Lo que tienen en común muchos accidentes</h3>
@@ -236,6 +404,39 @@
       </div>
       <p>El riesgo es una estimación; lo que puede causar daño es el peligro. Por eso se actúa sobre los peligros para reducir el riesgo.</p>
 
+      <figure class="figura">
+        <svg viewBox="0 0 720 284" role="img" aria-label="Un peligro puede llevar a una consecuencia. El riesgo es la probabilidad y la gravedad previstas de esa consecuencia. Tres formas de controlarlo: eliminar el peligro, reducir la probabilidad o reducir la gravedad" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs>
+            <marker id="f25-a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2c3e50"/></marker>
+            <marker id="f25-v" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#27ae60"/></marker>
+          </defs>
+          <rect x="0" y="0" width="720" height="284" rx="8" fill="#f4f6f8"/>
+          <rect x="215" y="16" width="490" height="38" rx="8" fill="#ffffff" stroke="#e58e26" stroke-width="2"/>
+          <text x="460" y="40" text-anchor="middle" font-size="14" fill="#2c3e50"><tspan font-weight="bold">Riesgo:</tspan> probabilidad y gravedad previstas de la consecuencia</text>
+          <path d="M360 54V112" stroke="#e58e26" stroke-width="2"/>
+          <path d="M600 54V92" stroke="#e58e26" stroke-width="2"/>
+          <text x="368" y="78" font-size="14" fill="#e58e26" font-weight="bold">Probabilidad</text>
+          <text x="608" y="78" font-size="14" fill="#e58e26" font-weight="bold">Gravedad</text>
+          <rect x="30" y="92" width="180" height="62" rx="8" fill="#0a3d62"/>
+          <text x="120" y="118" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Peligro</text>
+          <text x="120" y="140" text-anchor="middle" font-size="14" fill="#ffffff">Condición u objeto</text>
+          <path d="M214 123H500" stroke="#2c3e50" stroke-width="3" marker-end="url(#f25-a)"/>
+          <rect x="510" y="92" width="180" height="62" rx="8" fill="#c0392b"/>
+          <text x="600" y="118" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Consecuencia</text>
+          <text x="600" y="140" text-anchor="middle" font-size="14" fill="#ffffff">Accidente o incidente</text>
+          <path d="M120 214V162" stroke="#27ae60" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#f25-v)"/>
+          <path d="M360 214V134" stroke="#27ae60" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#f25-v)"/>
+          <path d="M600 214V162" stroke="#27ae60" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#f25-v)"/>
+          <rect x="30" y="216" width="180" height="44" rx="8" fill="#27ae60"/>
+          <text x="120" y="243" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Eliminar el peligro</text>
+          <rect x="258" y="216" width="204" height="44" rx="8" fill="#27ae60"/>
+          <text x="360" y="243" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Reducir la probabilidad</text>
+          <rect x="510" y="216" width="180" height="44" rx="8" fill="#27ae60"/>
+          <text x="600" y="243" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Reducir la gravedad</text>
+        </svg>
+        <figcaption>Figura 2.5 · Peligro, riesgo y las tres formas de controlarlo.</figcaption>
+      </figure>
+
       <h3>El proceso</h3>
       <div class="flujo">
         <div class="paso"><b>1. Identificar</b><span>¿Qué peligros hay en esta operación o en este cambio?</span></div>
@@ -243,6 +444,10 @@
         <div class="paso"><b>3. Evaluar</b><span>¿El riesgo resultante es tolerable?</span></div>
         <div class="paso"><b>4. Controlar</b><span>Eliminar el peligro, reducir la probabilidad o reducir la gravedad.</span></div>
         <div class="paso"><b>5. Verificar</b><span>¿La medida se aplicó? ¿Cuál es el riesgo que queda?</span></div>
+      </div>
+
+      <div class="interactivo" data-tipo="ordenar">
+        <script type="application/json">{"titulo": "El proceso aplicado a un cambio", "instruccion": "Una dependencia va a combinar dos sectores en el turno de noche. Ordenar lo que hace.", "pasos": ["Listar lo que puede causar daño con el cambio: más frecuencias, más coordinaciones, un solo controlador", "Estimar qué tan probable es cada consecuencia y qué tan grave sería", "Decidir si el riesgo resultante es tolerable", "Aplicar medidas: limitar el tránsito admitido y fijar cuándo se vuelven a separar los sectores", "Comprobar que las medidas se aplican y estimar el riesgo que queda"], "cierre": "Identificar, analizar, evaluar, controlar y verificar: el proceso termina preguntando por el riesgo que queda."}</script>
       </div>
 
       <h3>Matriz de riesgo</h3>
@@ -262,6 +467,10 @@
         <li><strong>Tolerable:</strong> se acepta solo con medidas de mitigación y seguimiento.</li>
         <li><strong>Aceptable:</strong> no requiere medidas adicionales, pero se mantiene bajo vigilancia.</li>
       </ul>
+
+      <div class="interactivo" data-tipo="matriz">
+        <script type="application/json">{"titulo": "Matriz de riesgo simplificada", "instruccion": "Estimar primero la región y después tocar la casilla que cruza probabilidad y gravedad.", "ejeFilas": "Probabilidad", "ejeColumnas": "Gravedad", "filas": ["Frecuente", "Ocasional", "Improbable"], "columnas": ["Menor", "Importante", "Catastrófica"], "zonas": [[1, 2, 2], [0, 1, 2], [0, 0, 1]], "niveles": [{"nombre": "Aceptable", "texto": "No requiere medidas adicionales, pero se mantiene bajo vigilancia."}, {"nombre": "Tolerable", "texto": "Se acepta solo con medidas de mitigación y seguimiento."}, {"nombre": "Intolerable", "texto": "La operación no continúa en esas condiciones."}]}</script>
+      </div>
 
       <h3>Cómo se debilitan las defensas</h3>
       <p>Las defensas que se construyen sobre los peligros se desgastan con la operación diaria. En una dependencia de control, los "agujeros" se abren con cualquier cosa que aumente la probabilidad de error o reduzca la capacidad de detectarlo:</p>
@@ -298,6 +507,44 @@
       </table>
       <p>Las amenazas y los errores forman parte de cualquier turno normal. Lo que distingue una operación segura es que se detectan y se gestionan antes de llegar al estado no deseado, o que este se recupera a tiempo.</p>
 
+      <figure class="figura">
+        <svg viewBox="0 0 720 300" role="img" aria-label="Marco TEM: una amenaza o un error que se detectan y gestionan a tiempo mantienen la operación segura; mal gestionados llevan a un estado no deseado, que todavía puede recuperarse a tiempo" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs>
+            <marker id="f26-v" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#27ae60"/></marker>
+            <marker id="f26-r" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+          </defs>
+          <rect x="0" y="0" width="720" height="300" rx="8" fill="#f4f6f8"/>
+          <rect x="20" y="40" width="180" height="62" rx="8" fill="#3c6382"/>
+          <text x="110" y="66" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Amenaza</text>
+          <text x="110" y="88" text-anchor="middle" font-size="14" fill="#ffffff">Viene de fuera</text>
+          <rect x="20" y="198" width="180" height="62" rx="8" fill="#e58e26"/>
+          <text x="110" y="224" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Error</text>
+          <text x="110" y="246" text-anchor="middle" font-size="14" fill="#ffffff">Del propio controlador</text>
+          <rect x="270" y="119" width="172" height="62" rx="8" fill="#c0392b"/>
+          <text x="356" y="145" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Estado no deseado</text>
+          <text x="356" y="167" text-anchor="middle" font-size="14" fill="#ffffff">Margen reducido</text>
+          <rect x="560" y="119" width="146" height="62" rx="8" fill="#27ae60"/>
+          <text x="633" y="145" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Operación</text>
+          <text x="633" y="167" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">segura</text>
+          <path d="M200 58H633V111" fill="none" stroke="#27ae60" stroke-width="3" marker-end="url(#f26-v)"/>
+          <text x="416" y="46" text-anchor="middle" font-size="14" fill="#2c3e50">Se detecta y se gestiona a tiempo</text>
+          <path d="M200 242H633V189" fill="none" stroke="#27ae60" stroke-width="3" marker-end="url(#f26-v)"/>
+          <text x="416" y="264" text-anchor="middle" font-size="14" fill="#2c3e50">Se detecta y se gestiona a tiempo</text>
+          <path d="M110 102V138H262" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#f26-r)"/>
+          <text x="122" y="128" font-size="14" fill="#c0392b">Mal gestionada</text>
+          <path d="M110 198V162H262" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#f26-r)"/>
+          <text x="122" y="184" font-size="14" fill="#c0392b">Mal gestionado</text>
+          <path d="M442 150H552" stroke="#27ae60" stroke-width="3" marker-end="url(#f26-v)"/>
+          <text x="497" y="138" text-anchor="middle" font-size="14" fill="#2c3e50">Se recupera</text>
+          <text x="497" y="172" text-anchor="middle" font-size="14" fill="#2c3e50">a tiempo</text>
+        </svg>
+        <figcaption>Figura 2.6 · Amenazas, errores y estado no deseado en el marco TEM.</figcaption>
+      </figure>
+
+      <div class="interactivo" data-tipo="clasificar">
+        <script type="application/json">{"titulo": "¿Amenaza, error o estado no deseado?", "instruccion": "La pregunta clave: ¿viene de fuera, lo hizo el propio controlador o es la situación que resultó?", "categorias": ["Amenaza", "Error", "Estado no deseado"], "items": [{"t": "Dos vuelos en la frecuencia con indicativos que difieren en un dígito", "c": 0, "porque": "Está fuera del control del controlador y aumenta la complejidad de la operación."}, {"t": "El controlador no advierte que la colación del piloto fue incorrecta", "c": 1, "porque": "Es una omisión del propio controlador."}, {"t": "Una aeronave asciende a un nivel que no le fue autorizado", "c": 2, "porque": "Es una situación operacional con el margen de seguridad reducido."}, {"t": "Un piloto colaciona un rumbo distinto del que se le dio", "c": 0, "porque": "Para el controlador, el error de otro es una amenaza: viene de fuera y hay que gestionarlo."}, {"t": "El controlador ingresa un nivel equivocado en el sistema", "c": 1, "porque": "Es una acción propia que produce un desvío de lo previsto."}, {"t": "Se activa un espacio aéreo restringido sin aviso previo", "c": 0, "porque": "Es un suceso externo que complica la operación."}, {"t": "Dos aeronaves convergen y la separación está a punto de perderse", "c": 2, "porque": "Es el resultado de una amenaza o un error mal gestionados; todavía se puede recuperar."}, {"t": "El controlador omite coordinar un cambio de nivel con el sector adyacente", "c": 1, "porque": "Es una omisión del propio controlador."}, {"t": "Falla una de las pantallas de la posición", "c": 0, "porque": "Una falla de equipo es una amenaza típica."}]}</script>
+      </div>
+
       <h3>Las cuatro fases de la gestión del error</h3>
       <div class="flujo">
         <div class="paso"><b>Prevenir</b><span>Gestión del riesgo: anticipar amenazas y preparar defensas.</span></div>
@@ -315,6 +562,10 @@
         <div class="paso"><span class="letra">I</span><b>Implemente</b><span>la solución elegida.</span></div>
         <div class="paso"><span class="letra">D</span><b>Determine</b><span>si dio el resultado esperado.</span></div>
         <div class="paso"><span class="letra">E</span><b>Evalúe</b><span>lo ocurrido y notifíquelo.</span></div>
+      </div>
+
+      <div class="interactivo" data-tipo="ordenar">
+        <script type="application/json">{"titulo": "DECIDE en la posición", "instruccion": "ENA 412 fue autorizado a nivel 230. Ordenar lo que hace el controlador según el modelo.", "pasos": ["Observa en la presentación que ENA 412 sigue ascendiendo por sobre el nivel 230", "Revisa qué tránsito hay arriba, a qué distancia y qué se le autorizó en realidad", "Compara detener el ascenso con desviar al otro tránsito y elige detener el ascenso", "Instruye a ENA 412 que mantenga el nivel y exige la colación", "Comprueba en la presentación que la aeronave se nivela y que la separación se mantiene", "Repasa lo ocurrido y lo notifica"], "cierre": "Detecte, Estime, Considere, Implemente, Determine y Evalúe. El modelo no termina al resolver: termina al notificar."}</script>
       </div>
 
       <h3>El TRM como defensa</h3>
@@ -340,6 +591,10 @@
         <li><strong>Mala planificación:</strong> el procedimiento no se puede cumplir en el tiempo o con los recursos disponibles.</li>
       </ol>
       <p>El cuarto factor es una condición latente: cuando un procedimiento se incumple de forma generalizada, conviene revisar el procedimiento antes que a las personas.</p>
+
+      <div class="interactivo" data-tipo="tarjetas">
+        <script type="application/json">{"titulo": "¿Qué factor favorece esta violación?", "instruccion": "Identificar el factor detrás de cada frase antes de girar la tarjeta.", "tarjetas": [{"frente": "«Cuando llegué ya nadie hacía el relevo completo; para qué voy a ser el único»", "dorso": "Resignación: «así se ha hecho siempre aquí»."}, {"frente": "«Llevo veinte años en esta posición; no necesito la lista para un relevo»", "dorso": "Exceso de confianza: «yo sé manejarlo»."}, {"frente": "«El supervisor no está en la sala y saltarse el paso toma un segundo»", "dorso": "Oportunidad: nadie está mirando o el atajo está a mano."}, {"frente": "«El relevo tiene tres minutos asignados y el procedimiento completo toma diez»", "dorso": "Mala planificación: el procedimiento no se puede cumplir en el tiempo disponible. Es una condición latente: conviene revisar el procedimiento antes que a las personas."}]}</script>
+      </div>
     </div>
   </section>
 
@@ -379,6 +634,10 @@
       </div>
       <p class="capas-pie">Se lee de izquierda a derecha: amenaza, barrera, evento, barrera, consecuencia.</p>
 
+      <div class="interactivo" data-tipo="explorar">
+        <script type="application/json">{"titulo": "Recorrer el corbatín de la pista", "instruccion": "Abrir cada elemento en el orden en que se lee el diagrama y ubicarlo en la figura de arriba.", "puntos": [{"clave": "peligro", "titulo": "Peligro", "texto": "Aeronaves y vehículos que usan una misma pista.\nEs una actividad normal de la operación, no una falla. Tiene potencial de daño y por eso se analiza."}, {"clave": "amenazas", "titulo": "Amenazas", "texto": "Un vehículo cruza sin autorización; una aeronave no abandona la pista por donde se le indicó; una autorización la toma otra aeronave, por indicativos similares.\nCada una es una línea independiente que puede llevar al evento central."}, {"clave": "preventivas", "titulo": "Barreras preventivas", "texto": "Fraseología y colación, vigilancia visual de la pista, radar de superficie, señales y barras de parada.\nImpiden que una amenaza llegue al evento central. Varias de ellas son personas haciendo algo."}, {"clave": "evento", "titulo": "Evento central", "texto": "Pista ocupada con una aeronave autorizada a usarla.\nSe perdió el control sobre el peligro, pero todavía no hay daño: es un punto del que se puede volver."}, {"clave": "recuperacion", "titulo": "Barreras de recuperación", "texto": "Detección por el controlador o por una alerta, orden de aproximación frustrada o de abortar el despegue, vigilancia de las tripulaciones.\nActúan después del evento: evitan la consecuencia o reducen su gravedad."}, {"clave": "consecuencias", "titulo": "Consecuencias", "texto": "Colisión en pista, frustrada a baja altura, despegue abortado a alta velocidad.\nSon resultados posibles, de gravedad muy distinta. Cuál ocurre depende de las barreras de recuperación."}, {"clave": "degradacion", "titulo": "Factores de degradación", "texto": "Niebla, fatiga, carga de trabajo alta, complacencia, relevo incompleto, equipo fuera de servicio.\nNo provocan el evento de forma directa: debilitan una barrera. Cada uno debería tener su propio control."}]}</script>
+      </div>
+
       <h3>Dónde están los factores humanos</h3>
       <p>En control de tránsito aéreo, buena parte de las barreras son personas haciendo algo: escuchar una colación, mirar la pista, hacer un relevo completo. Casi todo lo que este curso estudia actúa sobre ellas. La fatiga, el estrés, la complacencia o una comunicación deficiente rara vez causan un suceso de forma directa; lo que hacen es debilitar una barrera. En el diagrama se anotan como factores de degradación, y cada uno debería tener un control.</p>
       <table class="tabla-curso">
@@ -409,6 +668,10 @@
       </div>
       <p>Una barrera sirve si cumple tres condiciones: puede detener la secuencia por sí sola, alguien responde por ella y se puede comprobar que funciona. "Tener cuidado" no es una barrera.</p>
 
+      <div class="interactivo" data-tipo="quiz">
+        <script type="application/json">{"titulo": "¿Barrera, amenaza o factor de degradación?", "instruccion": "Tres decisiones al construir un corbatín.", "preguntas": [{"p": "En un análisis de pista alguien propone como barrera «que los controladores pongan más atención». ¿Por qué no sirve?", "opciones": ["Porque la atención solo importa del lado derecho del diagrama", "Porque nadie responde por ella ni se puede comprobar que funciona", "Porque las barreras solo pueden ser equipos, nunca personas"], "correcta": 1, "porque": "Una barrera debe poder detener la secuencia por sí sola, tener un responsable y ser comprobable. «Tener cuidado» no cumple esas condiciones."}, {"p": "La alerta de conflicto de un sector suena varias veces por turno sin motivo y los controladores ya casi no la miran. ¿Cómo se anota esto en el corbatín?", "opciones": ["Como factor de degradación de la barrera «respuesta a una alerta»", "Como una nueva amenaza, en una línea aparte del lado izquierdo", "Como una consecuencia más del evento central"], "correcta": 0, "porque": "Las alertas frecuentes sin motivo enseñan a ignorarlas: debilitan la barrera. El control es notificarlas para ajustar sus parámetros."}, {"p": "El equipo ya definió el peligro y el evento central. Según el orden de construcción, ¿qué sigue?", "opciones": ["Anotar los factores de degradación de cada barrera", "Listar las barreras que existen hoy a cada lado", "Identificar las amenazas y después las consecuencias"], "correcta": 2, "porque": "El orden es peligro, evento central, amenazas, consecuencias, barreras y degradación. Las barreras se ubican cuando ya se sabe entre qué extremos actúan."}]}</script>
+      </div>
+
       <h3>Relación con lo ya visto</h3>
       <ul>
         <li><strong>Con el modelo de Reason (2.3):</strong> las barreras son las capas de defensa, y los factores de degradación son sus agujeros.</li>
@@ -422,6 +685,39 @@
         <div class="spec-card"><strong>No sirve para</strong><span class="valor">Calcular probabilidades: es un método cualitativo. Representar bien la interacción entre factores, porque trata cada amenaza como una línea separada.</span></div>
       </div>
       <p>La última limitación importa en factores humanos. Fatiga, carga alta y un equipo degradado suelen presentarse juntos y debilitan varias barreras a la vez. Cuando el mismo factor de degradación aparece bajo varias barreras del diagrama, esas barreras no son independientes, y el riesgo es mayor de lo que el dibujo sugiere.</p>
+
+      <figure class="figura">
+        <svg viewBox="0 0 720 300" role="img" aria-label="Entre una amenaza y el evento central hay tres barreras: colación, vigilancia y alerta. Un mismo factor de degradación, la fatiga con carga de trabajo alta, debilita las tres a la vez, por lo que no son independientes" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs>
+            <marker id="f27-n" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#e58e26"/></marker>
+            <marker id="f27-g" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2c3e50"/></marker>
+          </defs>
+          <rect x="0" y="0" width="720" height="300" rx="8" fill="#f4f6f8"/>
+          <path d="M130 92H580" stroke="#2c3e50" stroke-width="3" stroke-dasharray="10 6" marker-end="url(#f27-g)"/>
+          <rect x="20" y="64" width="110" height="56" rx="8" fill="#0a3d62"/>
+          <text x="75" y="98" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Amenaza</text>
+          <rect x="590" y="60" width="112" height="64" rx="8" fill="#c0392b"/>
+          <text x="646" y="88" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Evento</text>
+          <text x="646" y="108" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">central</text>
+          <rect x="220" y="46" width="30" height="92" rx="6" fill="#3c6382"/>
+          <text x="235" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Colación</text>
+          <path d="M235 204V146" stroke="#e58e26" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#f27-n)"/>
+          <rect x="340" y="46" width="30" height="92" rx="6" fill="#3c6382"/>
+          <text x="355" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Vigilancia</text>
+          <path d="M355 204V146" stroke="#e58e26" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#f27-n)"/>
+          <rect x="460" y="46" width="30" height="92" rx="6" fill="#3c6382"/>
+          <text x="475" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Alerta</text>
+          <path d="M475 204V146" stroke="#e58e26" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#f27-n)"/>
+          <rect x="215" y="206" width="280" height="46" rx="8" fill="#e58e26"/>
+          <text x="355" y="234" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Fatiga y carga de trabajo alta</text>
+          <text x="200" y="224" text-anchor="end" font-size="14" fill="#2c3e50">Factor de</text>
+          <text x="200" y="242" text-anchor="end" font-size="14" fill="#2c3e50">degradación</text>
+          <text x="510" y="224" font-size="14" fill="#2c3e50">Debilita las tres</text>
+          <text x="510" y="242" font-size="14" fill="#2c3e50">barreras a la vez</text>
+          <text x="360" y="282" text-anchor="middle" font-size="15" font-weight="bold" fill="#c0392b">Las barreras no son independientes</text>
+        </svg>
+        <figcaption>Figura 2.7 · Un mismo factor de degradación bajo varias barreras: el riesgo es mayor de lo que el diagrama sugiere.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -455,6 +751,10 @@
           <p><strong>Notificación:</strong> sí. Que no haya habido daño no significa que no haya nada que aprender. La notificación permite a la organización actuar sobre las condiciones latentes, por ejemplo pidiendo a la compañía que cambie uno de los indicativos. En una cultura justa, este tipo de reporte no tiene consecuencias para quien lo hace.</p>
         </div>
       </details>
+
+      <div class="interactivo" data-tipo="escenario">
+        <script type="application/json">{"titulo": "Indicativos similares", "instruccion": "Recorrer el caso tomando las decisiones del controlador.", "inicio": "n1", "nodos": {"n1": {"texto": "Sector de aproximación, combinado con el adyacente por falta de dotación. En la frecuencia están ENA 412 y ENA 432, de la misma compañía. Los dos esperan autorización de descenso y la carga de trabajo es alta.\nAntes de autorizar a ENA 412, ¿qué hace?", "opciones": [{"t": "Avisar a ambos vuelos que hay indicativos similares en la frecuencia y pronunciar el indicativo con cuidado", "ir": "n2", "nota": "Anticipó la amenaza. Eso reduce la probabilidad de confusión, pero no la elimina."}, {"t": "Autorizar como a cualquier otro tránsito: no hay tiempo para más", "ir": "n2", "nota": "La amenaza sigue ahí, sin gestionar."}]}, "n2": {"texto": "Autoriza el descenso a ENA 412. Dos transmisiones se superponen y solo alcanza a oír una parte de la colación. Hay otros tránsitos esperando.\n¿Qué hace?", "opciones": [{"t": "Pedir que colacione de nuevo solo ENA 412 y aclarar que ENA 432 mantiene su nivel", "ir": "n3", "nota": "La colación solo sirve como barrera si se verifica completa."}, {"t": "Dar la colación por buena y atender al tránsito siguiente", "ir": "n4", "nota": "Se oye lo que se espera oír. La barrera quedó sin verificar."}]}, "n3": {"texto": "ENA 432 informa que había tomado la autorización como propia y que mantiene su nivel. ENA 412 colaciona y desciende. No hubo desvío alguno.\nAl terminar el turno, ¿notifica lo ocurrido?", "opciones": [{"t": "Sí: los indicativos similares y los sectores combinados siguen ahí mañana", "ir": "f1"}, {"t": "No: no pasó nada que notificar", "ir": "f2"}]}, "n4": {"texto": "Segundos después observa en la presentación que ENA 432, el vuelo equivocado, inicia el descenso hacia un nivel ocupado.\n¿Qué hace?", "opciones": [{"t": "Instruir de inmediato a ENA 432 que detenga el descenso y exigir la colación", "ir": "n5", "nota": "Detectó el estado no deseado y actuó mientras todavía se podía recuperar."}, {"t": "Esperar otra actualización de la presentación para confirmar que el descenso es real", "ir": "f5", "nota": "Cada segundo de espera reduce el margen."}]}, "n5": {"texto": "ENA 432 detiene el descenso. Se restablece la situación y los vuelos mantienen la separación.\nAl terminar el turno, ¿notifica el suceso?", "opciones": [{"t": "Sí, aunque no hubo pérdida de separación", "ir": "f3"}, {"t": "No: se resolvió a tiempo y nadie resultó afectado", "ir": "f4"}]}, "f1": {"texto": "La amenaza se gestionó antes de llegar al estado no deseado, y la notificación permite a la organización actuar sobre las condiciones latentes: pedir a la compañía que cambie uno de los indicativos y revisar la dotación que obliga a combinar sectores.", "final": "bueno"}, "f2": {"texto": "En la posición la amenaza se gestionó bien, pero la organización no se entera. Los errores corregidos a tiempo no dejan huella si nadie los notifica, y las condiciones latentes quedan esperando al turno siguiente.", "final": "regular"}, "f3": {"texto": "Falló la colación como barrera, porque no se verificó completa; funcionó la vigilancia sobre la presentación, que permitió recuperar el estado no deseado. Que no haya habido daño no significa que no haya nada que aprender: con la notificación la organización puede actuar sobre los indicativos y la dotación. En una cultura justa, ese reporte no tiene consecuencias para quien lo hace.", "final": "bueno"}, "f4": {"texto": "La recuperación fue correcta, pero la operación dependió de la última defensa y nadie más lo sabrá. Una organización solo puede gestionar los errores que conoce: los indicativos casi iguales y los sectores combinados siguen ahí.", "final": "regular"}, "f5": {"texto": "Mientras espera, ENA 432 sigue descendiendo hacia el nivel ocupado y el margen se agota: cuando interviene, la separación ya se perdió. El estado no deseado es un punto del que se puede volver solo si se actúa a tiempo.", "final": "malo"}}}</script>
+      </div>
     </div>
   </section>
 
@@ -492,6 +792,10 @@
         <details><summary>Ver respuesta</summary><p>Como factores de degradación: no son amenazas directas, sino condiciones que debilitan una barrera. Cada una debería tener su propio control.</p></details>
       </div>
     </div>
+
+    <div class="interactivo" data-tipo="quiz">
+      <script type="application/json">{"titulo": "Comprobación del módulo", "instruccion": "Cinco situaciones para aplicar lo visto. No lleva calificación.", "preguntas": [{"p": "Al evaluar un cambio se estima una consecuencia de gravedad importante y probabilidad ocasional. Según la matriz simplificada del módulo, ¿qué corresponde?", "opciones": ["Detener la operación mientras se mantengan esas condiciones", "Aceptarlo solo con medidas de mitigación y seguimiento", "Aceptarlo sin medidas y mantenerlo bajo vigilancia"], "correcta": 1, "porque": "Ocasional con gravedad importante cae en la región tolerable: se acepta solo con mitigación y seguimiento."}, {"p": "Dos controladores cometen el mismo error de colación en días distintos. Uno no tuvo efecto; el otro terminó en una pérdida de separación. Un supervisor propone tratar con más dureza al segundo. ¿Qué dice el módulo?", "opciones": ["Que la gravedad del resultado no sirve para juzgar a quien se equivocó", "Que es correcto: la sanción debe ser proporcional al daño causado", "Que ninguno de los dos casos debería notificarse ni analizarse"], "correcta": 0, "porque": "Un mismo error puede no tener efecto o terminar en accidente según las circunstancias. Las consecuencias no son proporcionales al error."}, {"p": "Un piloto colaciona un nivel distinto del autorizado y el controlador, ocupado con otro tránsito, no lo advierte. En términos del TEM, ¿qué hay ahí?", "opciones": ["Dos errores del controlador, uno detrás del otro", "Un estado no deseado seguido de una amenaza", "Una amenaza seguida de un error del controlador"], "correcta": 2, "porque": "La colación incorrecta del piloto está fuera del control del controlador: es una amenaza. No detectarla es un error propio."}, {"p": "Una alerta del sistema avisa de un conflicto que el controlador no había visto, y este lo resuelve. ¿Qué fase de la gestión del error cumplió la alerta?", "opciones": ["Prevenir", "Detectar", "Controlar", "Aprender"], "correcta": 1, "porque": "Detectar es atrapar el error cuando ocurre. La alerta es una defensa redundante que lo hizo visible; controlar fue la resolución posterior."}, {"p": "Tras un incidente en una dependencia, la investigación interna concluye «error del controlador» y se cierra. ¿Cuál es el problema de ese cierre?", "opciones": ["Que el controlador era solo el último eslabón y las condiciones que hicieron posible el error siguen intactas", "Que los errores de la primera línea no forman parte de las causas de los sucesos", "Que una investigación interna no puede atribuir un error a una persona determinada"], "correcta": 0, "porque": "Quedarse en el «error del controlador» asegura que el suceso se repita: no toca las condiciones latentes, que la organización sí controla."}]}</script>
+    </div>
   </section>
 
   <section class="bloque">
@@ -528,5 +832,6 @@
   <p>© 2026 ENAE — Factores Humanos para Controladores de Tránsito Aéreo · Módulo 2</p>
 </footer>
 
+<script src="../assets/curso.js"></script>
 </body>
 </html>
