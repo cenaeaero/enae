@@ -78,6 +78,25 @@
           <tr><td><strong>Externo</strong></td><td>Situación familiar y personal, condiciones sociales y económicas, presión de la industria, regulación.</td><td>A través del estado con que la persona llega al turno y de las exigencias que recibe la organización.</td></tr>
         </tbody>
       </table>
+
+      <div class="interactivo" data-tipo="clasificar">
+        <script type="application/json">{
+          "titulo": "¿A qué dimensión pertenece?",
+          "instruccion": "Asigne cada factor a la dimensión del entorno en la que se origina.",
+          "categorias": ["Inmediato", "Organizacional", "Externo"],
+          "items": [
+            {"t": "Las luminarias se reflejan en la pantalla", "c": 0, "porque": "Es una condición física de la posición: llega de forma directa a la interacción con la pantalla."},
+            {"t": "La dotación asignada a cada turno", "c": 1, "porque": "Dotación y turnos son decisiones del proveedor de servicios."},
+            {"t": "La enfermedad de un familiar cercano", "c": 2, "porque": "La situación familiar y personal está fuera de la organización y llega con la persona al turno."},
+            {"t": "Ruido de fondo de las posiciones vecinas", "c": 0, "porque": "El ruido es una de las condiciones físicas que rodean el puesto."},
+            {"t": "La percepción de que notificar no sirve", "c": 1, "porque": "Es parte del clima y la cultura de la organización."},
+            {"t": "La presión de la industria por atender más tráfico", "c": 2, "porque": "Es una exigencia que la organización recibe desde fuera."},
+            {"t": "Una silla que no se puede regular", "c": 0, "porque": "Afecta la ergonomía del puesto: es entorno inmediato."},
+            {"t": "Un procedimiento local que nadie ha actualizado", "c": 1, "porque": "Los procedimientos dependen de lo que la organización decide, permite y tolera."},
+            {"t": "Un cambio en la regulación", "c": 2, "porque": "La regulación se origina fuera de la organización y le impone exigencias."}
+          ]
+        }</script>
+      </div>
       <p>En las tres dimensiones actúan condiciones de tipo físico, social y psicológico. Los sistemas de gestión actuales lo reconocen: la norma ISO 9001 pide a la organización determinar y mantener el ambiente necesario para la operación de sus procesos, y aclara que ese ambiente combina factores físicos, sociales y psicológicos.</p>
     </div>
   </section>
@@ -95,6 +114,76 @@
         <div class="spec-card"><strong>Iluminación</strong><span class="valor">Sin deslumbramientos ni reflejos en las pantallas; regulable según la hora y la tarea.</span></div>
         <div class="spec-card"><strong>Ruido</strong><span class="valor">Bajo lo necesario para no perturbar la atención ni la inteligibilidad de las comunicaciones.</span></div>
         <div class="spec-card"><strong>Climatización</strong><span class="valor">Temperatura y humedad confortables y estables, considerando el calor que generan los equipos.</span></div>
+      </div>
+
+      <div class="interactivo" data-tipo="explorar">
+        <svg viewBox="0 0 720 380" role="img" aria-label="Esquema de una posición de control con sus cuatro condiciones físicas: espacio, iluminación, ruido y climatización">
+          <rect x="0" y="0" width="720" height="380" rx="8" fill="#f4f6f8"/>
+          <line x1="20" y1="330" x2="700" y2="330" stroke="#d6dde3" stroke-width="3"/>
+          <g data-clave="luz">
+            <rect x="300" y="14" width="330" height="130" fill="#f4f6f8"/>
+            <rect x="330" y="30" width="160" height="14" rx="4" fill="#f1c40f" stroke="#e58e26" stroke-width="2"/>
+            <line x1="370" y1="48" x2="385" y2="128" stroke="#e58e26" stroke-width="2" stroke-dasharray="6 5"/>
+            <line x1="410" y1="48" x2="410" y2="128" stroke="#e58e26" stroke-width="2" stroke-dasharray="6 5"/>
+            <line x1="450" y1="48" x2="435" y2="128" stroke="#e58e26" stroke-width="2" stroke-dasharray="6 5"/>
+            <rect x="505" y="23" width="120" height="28" rx="14" fill="#e58e26"/>
+            <text x="565" y="42" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Iluminación</text>
+          </g>
+          <g data-clave="espacio">
+            <rect x="195" y="145" width="300" height="228" fill="#f4f6f8"/>
+            <rect x="350" y="150" width="120" height="84" rx="8" fill="#0a3d62"/>
+            <rect x="358" y="158" width="104" height="68" rx="4" fill="#3c6382"/>
+            <circle cx="410" cy="192" r="28" fill="none" stroke="#82ccdd" stroke-width="2"/>
+            <circle cx="410" cy="192" r="14" fill="none" stroke="#82ccdd" stroke-width="2"/>
+            <circle cx="424" cy="180" r="3" fill="#ffffff"/>
+            <circle cx="398" cy="204" r="3" fill="#ffffff"/>
+            <rect x="358" y="158" width="104" height="12" fill="#f1c40f" opacity="0.6"/>
+            <rect x="404" y="234" width="12" height="8" fill="#0a3d62"/>
+            <rect x="310" y="242" width="180" height="10" rx="3" fill="#0a3d62"/>
+            <rect x="340" y="252" width="150" height="78" fill="#3c6382"/>
+            <rect x="210" y="200" width="10" height="70" rx="4" fill="#2c3e50"/>
+            <rect x="212" y="262" width="74" height="10" rx="4" fill="#2c3e50"/>
+            <rect x="246" y="272" width="8" height="40" fill="#2c3e50"/>
+            <rect x="220" y="310" width="60" height="7" rx="3" fill="#2c3e50"/>
+            <polygon points="234,196 274,196 282,260 228,260" fill="#e58e26"/>
+            <circle cx="254" cy="172" r="18" fill="#f6b26b"/>
+            <path d="M236 172 a18 18 0 0 1 36 0" fill="none" stroke="#2c3e50" stroke-width="4"/>
+            <rect x="268" y="166" width="8" height="14" rx="3" fill="#2c3e50"/>
+            <rect x="275" y="214" width="44" height="9" rx="4" fill="#e58e26"/>
+            <rect x="215" y="339" width="100" height="28" rx="14" fill="#0a3d62"/>
+            <text x="265" y="358" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Espacio</text>
+          </g>
+          <g data-clave="ruido">
+            <rect x="30" y="110" width="150" height="150" fill="#f4f6f8"/>
+            <polygon points="56,160 74,160 90,146 90,198 74,184 56,184" fill="#3c6382"/>
+            <path d="M102 152 q16 20 0 40" fill="none" stroke="#3c6382" stroke-width="4" stroke-linecap="round"/>
+            <path d="M118 140 q28 32 0 64" fill="none" stroke="#3c6382" stroke-width="4" stroke-linecap="round"/>
+            <path d="M134 128 q40 44 0 88" fill="none" stroke="#3c6382" stroke-width="4" stroke-linecap="round"/>
+            <rect x="60" y="225" width="90" height="28" rx="14" fill="#3c6382"/>
+            <text x="105" y="244" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Ruido</text>
+          </g>
+          <g data-clave="clima">
+            <rect x="530" y="150" width="170" height="170" fill="#f4f6f8"/>
+            <rect x="606" y="165" width="16" height="78" rx="8" fill="#ffffff" stroke="#3c6382" stroke-width="3"/>
+            <circle cx="614" cy="252" r="15" fill="#c0392b" stroke="#3c6382" stroke-width="3"/>
+            <rect x="610" y="200" width="8" height="44" fill="#c0392b"/>
+            <line x1="630" y1="180" x2="642" y2="180" stroke="#3c6382" stroke-width="3"/>
+            <line x1="630" y1="198" x2="642" y2="198" stroke="#3c6382" stroke-width="3"/>
+            <line x1="630" y1="216" x2="642" y2="216" stroke="#3c6382" stroke-width="3"/>
+            <rect x="545" y="280" width="140" height="28" rx="14" fill="#c0392b"/>
+            <text x="615" y="299" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Climatización</text>
+          </g>
+        </svg>
+        <script type="application/json">{
+          "titulo": "La posición de control, parte por parte",
+          "instruccion": "Seleccione cada condición para ver qué se le pide y qué señales avisan de que está fallando.",
+          "puntos": [
+            {"clave": "espacio", "titulo": "Espacio", "texto": "Suficiente para moverse y cambiar de postura, con los controles de uso frecuente al alcance y la silla regulable.\nSeñales de falla: sillas intercambiadas entre posiciones, notas pegadas en la consola, dolor de cuello o espalda al final del turno."},
+            {"clave": "luz", "titulo": "Iluminación", "texto": "Sin deslumbramientos ni reflejos en las pantallas; regulable según la hora y la tarea. En torre preocupan el sol de frente y los reflejos en los vidrios; en centro y aproximación, la luz tenue sostenida durante todo el turno.\nSeñales de falla: cartones para tapar reflejos, vista cansada."},
+            {"clave": "ruido", "titulo": "Ruido", "texto": "Bajo lo necesario para no perturbar la atención ni la inteligibilidad de las comunicaciones.\nSeñales de falla: pedidos frecuentes de «diga de nuevo» sin causa atribuible a la radio, alarmas sonoras silenciadas o ignoradas porque suenan demasiado."},
+            {"clave": "clima", "titulo": "Climatización", "texto": "Temperatura y humedad confortables y estables, considerando el calor que generan los equipos.\nNo es un asunto de comodidad: una posición mal resuelta aumenta la carga de trabajo, acelera la fatiga y abre la puerta al error."}
+          ]
+        }</script>
       </div>
 
       <h3>Lo que cambia según la dependencia</h3>
@@ -143,6 +232,48 @@
           <tr><td><strong>Cultura</strong></td><td>Los supuestos, creencias y normas compartidos que guían el comportamiento.</td><td>Difícil de ver desde dentro; cambia en años.</td></tr>
         </tbody>
       </table>
+
+      <figure class="figura">
+        <svg viewBox="0 0 720 296" role="img" aria-label="Cuatro capas del entorno organizacional, de la más visible a la más profunda: comportamiento, valores, clima y cultura">
+          <defs>
+            <marker id="m3-flecha-a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3c6382"/></marker>
+          </defs>
+          <text x="75" y="36" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Más visible</text>
+          <line x1="75" y1="50" x2="75" y2="250" stroke="#3c6382" stroke-width="3" marker-end="url(#m3-flecha-a)"/>
+          <text x="75" y="276" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Más profundo</text>
+          <rect x="150" y="20" width="550" height="54" rx="8" fill="#82ccdd"/>
+          <text x="168" y="53" font-size="16" font-weight="bold" fill="#2c3e50" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Comportamiento</text>
+          <text x="330" y="53" font-size="14" fill="#2c3e50" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Lo que las personas hacen; se observa</text>
+          <rect x="150" y="84" width="550" height="54" rx="8" fill="#f6b26b"/>
+          <text x="168" y="117" font-size="16" font-weight="bold" fill="#2c3e50" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Valores</text>
+          <text x="330" y="117" font-size="14" fill="#2c3e50" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Lo que se decide cuando hay conflicto</text>
+          <rect x="150" y="148" width="550" height="54" rx="8" fill="#3c6382"/>
+          <text x="168" y="181" font-size="16" font-weight="bold" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Clima</text>
+          <text x="330" y="181" font-size="14" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Percepción de hoy; cambia en semanas o meses</text>
+          <rect x="150" y="212" width="550" height="54" rx="8" fill="#0a3d62"/>
+          <text x="168" y="245" font-size="16" font-weight="bold" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Cultura</text>
+          <text x="330" y="245" font-size="14" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Supuestos y normas compartidos; cambia en años</text>
+        </svg>
+        <figcaption>Figura 3.1 · Del comportamiento, que se observa directamente, a la cultura, la más difícil de ver y la más lenta de cambiar.</figcaption>
+      </figure>
+
+      <div class="interactivo" data-tipo="clasificar">
+        <script type="application/json">{
+          "titulo": "¿Comportamiento, valor, clima o cultura?",
+          "instruccion": "Decida qué concepto describe mejor cada situación.",
+          "categorias": ["Comportamiento", "Valores", "Clima", "Cultura"],
+          "items": [
+            {"t": "Un controlador entrega la posición sin completar el relevo", "c": 0, "porque": "Es algo que una persona hace y que se puede observar directamente."},
+            {"t": "Cuando chocan la puntualidad y la seguridad, la jefatura opta por la seguridad", "c": 1, "porque": "Los valores se reconocen en lo que se decide cuando hay conflicto entre objetivos."},
+            {"t": "En una encuesta, la mayoría opina que este semestre empeoró la comunicación con la jefatura", "c": 2, "porque": "Es la percepción actual de las personas y se conoce preguntando."},
+            {"t": "«Aquí siempre se ha hecho así», sin que nadie recuerde por qué", "c": 3, "porque": "Es un supuesto compartido que guía la conducta sin estar escrito."},
+            {"t": "Todo el turno usa la lista de verificación al asumir la posición", "c": 0, "porque": "Describe lo que las personas hacen; basta observar para comprobarlo."},
+            {"t": "Con un presupuesto escaso, la dirección mantiene la formación y recorta otra partida", "c": 1, "porque": "Muestra qué considera importante la organización a la hora de elegir."},
+            {"t": "Desde hace unos meses el personal siente que no se reconoce su trabajo", "c": 2, "porque": "El reconocimiento percibido es parte del clima, que cambia en semanas o meses."},
+            {"t": "Quien llega aprende pronto, sin que nadie se lo diga, que no se contradice a los más antiguos", "c": 3, "porque": "Es una norma no escrita que se transmite a los nuevos: cultura."}
+          ]
+        }</script>
+      </div>
 
       <h3>El comportamiento no ocurre al azar</h3>
       <p>Cada persona actúa hacia un fin que cree, con razón o sin ella, que le conviene. Y actúa según su percepción de la realidad, no según la realidad misma. De ahí dos consecuencias prácticas:</p>
@@ -207,7 +338,45 @@
         <div class="paso"><b>Flexible</b><span>La organización se adapta ante situaciones inusuales y da voz a quien tiene el conocimiento.</span></div>
         <div class="paso"><b>De aprendizaje</b><span>Se sacan conclusiones de la información y se aplican los cambios.</span></div>
       </div>
+
+      <div class="interactivo" data-tipo="tarjetas">
+        <script type="application/json">{
+          "titulo": "Los cinco componentes en la sala",
+          "instruccion": "Antes de voltear cada tarjeta, piense cómo se vería ese componente en su dependencia.",
+          "tarjetas": [
+            {"frente": "Informada", "dorso": "Quienes dirigen conocen los factores que afectan la seguridad. Ejemplo: la jefatura sabe qué posiciones tienen reflejos porque esa información le llega."},
+            {"frente": "De notificación", "dorso": "Las personas reportan sus errores y las condiciones que observan. Ejemplo: un controlador notifica un error propio que nadie más advirtió."},
+            {"frente": "Justa", "dorso": "Se distingue el error honesto de la conducta inaceptable. Ejemplo: ante un suceso, primero se establece cuál de los dos fue y se actúa distinto en cada caso."},
+            {"frente": "Flexible", "dorso": "La organización se adapta ante situaciones inusuales y da voz a quien tiene el conocimiento. Ejemplo: se escucha a quien mejor conoce el sector, aunque no sea quien tiene más jerarquía."},
+            {"frente": "De aprendizaje", "dorso": "Se sacan conclusiones de la información y se aplican los cambios. Ejemplo: tras varios reportes sobre un mismo problema, se corrige su causa y se informa el cambio."}
+          ]
+        }</script>
+      </div>
       <p>El orden importa: sin justicia no hay notificación, sin notificación no hay información y sin información no hay aprendizaje.</p>
+
+      <figure class="figura">
+        <svg viewBox="0 0 720 240" role="img" aria-label="Cadena de la cultura de seguridad: la cultura justa permite la notificación, la notificación da información y la información permite el aprendizaje; la flexibilidad acompaña a todas">
+          <defs>
+            <marker id="m3-flecha-b" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e58e26"/></marker>
+          </defs>
+          <text x="360" y="28" text-anchor="middle" font-size="15" fill="#2c3e50" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Cada componente hace posible el siguiente</text>
+          <rect x="15" y="48" width="150" height="64" rx="8" fill="#0a3d62"/>
+          <text x="90" y="86" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Justa</text>
+          <line x1="168" y1="80" x2="191" y2="80" stroke="#e58e26" stroke-width="4" marker-end="url(#m3-flecha-b)"/>
+          <rect x="195" y="48" width="150" height="64" rx="8" fill="#0a3d62"/>
+          <text x="270" y="86" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">De notificación</text>
+          <line x1="348" y1="80" x2="371" y2="80" stroke="#e58e26" stroke-width="4" marker-end="url(#m3-flecha-b)"/>
+          <rect x="375" y="48" width="150" height="64" rx="8" fill="#0a3d62"/>
+          <text x="450" y="86" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Informada</text>
+          <line x1="528" y1="80" x2="551" y2="80" stroke="#e58e26" stroke-width="4" marker-end="url(#m3-flecha-b)"/>
+          <rect x="555" y="48" width="150" height="64" rx="8" fill="#0a3d62"/>
+          <text x="630" y="86" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">De aprendizaje</text>
+          <rect x="15" y="140" width="690" height="76" rx="8" fill="#f6b26b"/>
+          <text x="360" y="170" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Flexible</text>
+          <text x="360" y="196" text-anchor="middle" font-size="14" fill="#2c3e50" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Se adapta ante situaciones inusuales y da voz a quien tiene el conocimiento</text>
+        </svg>
+        <figcaption>Figura 3.2 · Sin justicia no hay notificación, sin notificación no hay información y sin información no hay aprendizaje.</figcaption>
+      </figure>
 
       <h3>Cómo se comunica y se gestiona</h3>
       <p>La cultura se transmite de forma explícita (comunicados, políticas, instrucción) e implícita (costumbres, historias, lo que hacen las jefaturas). Cuando ambas se contradicen, la gente cree en la implícita. Un mensaje sobre seguridad resulta creíble cuando:</p>
@@ -217,6 +386,21 @@
         <li>se apoya en casos reales y cercanos.</li>
       </ul>
       <p>Gestionar la cultura sigue el mismo ciclo que cualquier otro proceso: diagnosticar el estado actual (idealmente con observadores externos), definir la cultura deseada y un plan, ejecutarlo, medir y corregir.</p>
+
+      <div class="interactivo" data-tipo="ordenar">
+        <script type="application/json">{
+          "titulo": "El ciclo para gestionar la cultura",
+          "instruccion": "Ordene los pasos desde el primero hasta el último.",
+          "pasos": [
+            "Diagnosticar el estado actual, idealmente con observadores externos",
+            "Definir la cultura deseada y un plan para alcanzarla",
+            "Ejecutar el plan",
+            "Medir los resultados",
+            "Corregir lo que no dio resultado"
+          ],
+          "cierre": "Es el mismo ciclo de cualquier otro proceso. Y como la cultura cambia en años, hay que recorrerlo más de una vez."
+        }</script>
+      </div>
     </div>
   </section>
 
@@ -238,12 +422,59 @@
         </tbody>
       </table>
 
+      <div class="interactivo" data-tipo="clasificar">
+        <script type="application/json">{
+          "titulo": "¿A qué nivel le corresponde?",
+          "instruccion": "Asigne cada acción al nivel de la organización que debe hacerse cargo.",
+          "categorias": ["Operacional", "Táctico", "Estratégico"],
+          "items": [
+            {"t": "Regular la silla y el brillo de la pantalla al asumir la posición", "c": 0, "porque": "Ajustar el propio puesto le corresponde al controlador."},
+            {"t": "Redistribuir el tráfico entre posiciones cuando una se satura", "c": 1, "porque": "Distribuir la carga es tarea de supervisores y jefaturas directas."},
+            {"t": "Aprobar los recursos para cambiar la iluminación de una sala", "c": 2, "porque": "Asignar recursos le corresponde a la alta dirección."},
+            {"t": "Notificar que una luminaria se refleja en la pantalla", "c": 0, "porque": "Notificar las condiciones deficientes es responsabilidad de quien las observa en la posición."},
+            {"t": "Escalar un reporte que no se puede resolver en el turno", "c": 1, "porque": "Al nivel táctico le toca resolver o escalar lo notificado."},
+            {"t": "Exigir que un cambio de consolas se evalúe antes de implantarlo", "c": 2, "porque": "Evaluar los cambios antes de implantarlos es una decisión estratégica."},
+            {"t": "Presentarse al turno en condiciones de trabajar", "c": 0, "porque": "Es parte de lo que cada controlador aporta al entorno."},
+            {"t": "Definir la política que sostiene la cultura justa", "c": 2, "porque": "Las políticas y la cultura justa se sostienen desde la alta dirección."}
+          ]
+        }</script>
+      </div>
+
       <h3>El entorno externo</h3>
       <p>Sobre el entorno externo la organización tiene poco control, pero puede anticiparlo. Dos fuentes merecen atención:</p>
       <ul>
         <li><strong>La vida fuera del trabajo.</strong> Preocupaciones familiares, económicas o de salud llegan a la posición con la persona. Los programas de apoyo entre pares y la posibilidad de declararse no apto sin consecuencias son defensas frente a esto.</li>
         <li><strong>Los cambios de la industria.</strong> Crecimiento del tráfico, nuevos usuarios del espacio aéreo como las aeronaves no tripuladas, mayor automatización y servicios prestados a distancia modifican la tarea y el lugar donde se realiza. Cada uno cambia el entorno inmediato y el organizacional.</li>
       </ul>
+
+      <div class="interactivo" data-tipo="explorar">
+        <svg viewBox="0 0 720 420" role="img" aria-label="Tres entornos superpuestos alrededor del controlador: inmediato al centro, organizacional en medio y externo por fuera">
+          <g data-clave="externo">
+            <ellipse cx="360" cy="210" rx="345" ry="198" fill="#f4f6f8" stroke="#3c6382" stroke-width="3" stroke-dasharray="10 7"/>
+            <text x="360" y="52" text-anchor="middle" font-size="19" font-weight="bold" fill="#2c3e50" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Entorno externo</text>
+          </g>
+          <g data-clave="organizacional">
+            <ellipse cx="360" cy="222" rx="255" ry="148" fill="#82ccdd" stroke="#3c6382" stroke-width="3"/>
+            <text x="360" y="112" text-anchor="middle" font-size="19" font-weight="bold" fill="#0a3d62" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Entorno organizacional</text>
+          </g>
+          <g data-clave="inmediato">
+            <ellipse cx="360" cy="240" rx="150" ry="92" fill="#0a3d62" stroke="#e58e26" stroke-width="4"/>
+            <circle cx="360" cy="188" r="12" fill="#f6b26b"/>
+            <polygon points="346,204 374,204 381,232 339,232" fill="#e58e26"/>
+            <text x="360" y="262" text-anchor="middle" font-size="19" font-weight="bold" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">Entorno inmediato</text>
+            <text x="360" y="286" text-anchor="middle" font-size="15" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">La posición de control</text>
+          </g>
+        </svg>
+        <script type="application/json">{
+          "titulo": "Tres entornos sobre una misma posición",
+          "instruccion": "Seleccione cada anillo para repasar qué incluye y cómo llega hasta el controlador.",
+          "puntos": [
+            {"clave": "inmediato", "titulo": "Entorno inmediato", "texto": "Las condiciones físicas que rodean el puesto: espacio, iluminación, ruido, temperatura.\nLlega de forma directa: afecta la ergonomía y la interacción con equipos y pantallas."},
+            {"clave": "organizacional", "titulo": "Entorno organizacional", "texto": "Procedimientos, dotación, turnos, estructura, políticas, clima y cultura del proveedor de servicios.\nLlega a través de lo que la organización decide, permite y tolera."},
+            {"clave": "externo", "titulo": "Entorno externo", "texto": "Situación familiar y personal, condiciones sociales y económicas, presión de la industria, regulación.\nLlega a través del estado con que la persona se presenta al turno y de las exigencias que recibe la organización, que tiene poco control sobre él pero puede anticiparlo."}
+          ]
+        }</script>
+      </div>
 
       <div class="callout">
         <strong>Idea central del módulo</strong>
@@ -272,6 +503,68 @@
         <li>¿Qué debió ocurrir antes de poner en servicio las consolas?</li>
         <li>¿Qué le corresponde hacer a cada nivel: controlador, supervisor y dirección?</li>
       </ul>
+
+      <div class="interactivo" data-tipo="escenario">
+        <script type="application/json">{
+          "titulo": "Usted decide: las consolas nuevas",
+          "instruccion": "Recorra el caso desde la primera semana y observe adónde lleva cada decisión.",
+          "inicio": "n1",
+          "nodos": {
+            "n1": {
+              "texto": "Primera semana con las consolas nuevas. Trabaja en el turno de día y las luminarias se reflejan en la parte superior de su pantalla. Un colega le ofrece una visera de cartón como la que él ya puso en su propia posición. ¿Qué hace?",
+              "opciones": [
+                {"t": "Pegar la visera y seguir trabajando", "ir": "n2a", "nota": "El reflejo disminuye en su posición. La organización sigue sin saber que existe."},
+                {"t": "Comentárselo al supervisor de pasada", "ir": "n2b", "nota": "El supervisor ya lo sabe, pero no queda ningún registro."},
+                {"t": "Presentar una notificación formal, aunque en la sala digan que nadie las lee", "ir": "n3", "nota": "Queda registrada una condición que hasta ahora solo conocía la sala."}
+              ]
+            },
+            "n2a": {
+              "texto": "Pasan las semanas. Ya hay viseras en dos posiciones y el turno de noche trabaja con la luz al mínimo. En la sala se repite que «los reportes de infraestructura no los lee nadie». ¿Qué hace?",
+              "opciones": [
+                {"t": "Dejarlo así: el arreglo funciona", "ir": "f_malo"},
+                {"t": "Notificar formalmente la condición y la improvisación", "ir": "n3", "nota": "Tarde, pero la condición entra por fin al canal formal."}
+              ]
+            },
+            "n2b": {
+              "texto": "El supervisor lo comenta informalmente con mantenimiento. Un mes después nada ha cambiado y no existe registro alguno del problema. ¿Qué hace?",
+              "opciones": [
+                {"t": "Esperar: el supervisor ya está al tanto", "ir": "f_malo"},
+                {"t": "Presentar la notificación formal y pedir que se escale", "ir": "n3", "nota": "El problema deja de depender de una conversación de pasillo."}
+              ]
+            },
+            "n3": {
+              "texto": "La notificación llega al supervisor. Póngase ahora en su lugar: mantenimiento responde que revisará la iluminación cuando pueda. ¿Qué le corresponde hacer?",
+              "opciones": [
+                {"t": "Insistir de palabra con mantenimiento y dar el tema por encaminado", "ir": "f_informal"},
+                {"t": "Registrar la notificación y escalarla a la dirección", "ir": "n4", "nota": "El nivel táctico resuelve o escala lo notificado; este problema requiere recursos que no maneja."}
+              ]
+            },
+            "n4": {
+              "texto": "El reporte llega a la dirección. Póngase en su lugar: ¿qué respuesta atiende el problema de fondo?",
+              "opciones": [
+                {"t": "Ordenar que se corrija la iluminación, sin más comunicación", "ir": "f_parcial"},
+                {"t": "Responder a quien notificó, corregir la iluminación y revisar cómo se evaluó el cambio", "ir": "f_bueno"}
+              ]
+            },
+            "f_malo": {
+              "texto": "Tres meses después, un controlador tarda en advertir una etiqueta de alerta que apareció justo en la zona del reflejo. Toda la sala conocía la condición, pero la organización no: una improvisación es un reporte que no se hizo, y la siguiente persona la hereda.",
+              "final": "malo"
+            },
+            "f_informal": {
+              "texto": "El problema queda en una gestión informal, sin registro ni plazo. Puede que se arregle, pero la dirección sigue sin saber lo que la sala sabe y el riesgo se mantiene mientras tanto. Al supervisor le corresponde registrar y escalar en lugar de resolver de palabra.",
+              "final": "regular"
+            },
+            "f_parcial": {
+              "texto": "El reflejo desaparece, pero quien notificó nunca supo que su reporte sirvió y la sala sigue creyendo que nadie los lee. Tampoco se revisó por qué el cambio se implantó sin evaluar su efecto en la posición. La respuesta visible a un reporte es lo que reconstruye la confianza en el canal.",
+              "final": "regular"
+            },
+            "f_bueno": {
+              "texto": "La iluminación se corrige, quien notificó recibe respuesta y la dirección revisa su gestión de cambios para que la próxima evaluación incluya la ergonomía de la posición, con participación de controladores y una prueba en condiciones reales de día y de noche. Cada nivel hizo lo que le corresponde.",
+              "final": "bueno"
+            }
+          }
+        }</script>
+      </div>
 
       <details class="respuestas-modelo">
         <summary>Respuesta modelo (haga clic para expandir tras resolver)</summary>
@@ -315,6 +608,67 @@
         <details><summary>Ver respuesta</summary><p>Si cambió la confianza en el sistema de notificación. Una caída de reportes suele reflejar un problema de clima antes que una mejora real de la seguridad.</p></details>
       </div>
     </div>
+
+    <div class="interactivo" data-tipo="quiz">
+      <script type="application/json">{
+        "titulo": "Compruébelo en situaciones",
+        "instruccion": "Cinco preguntas de aplicación, con respuesta inmediata. No llevan calificación.",
+        "preguntas": [
+          {
+            "p": "Un supervisor quiere entender por qué un controlador con experiencia omitió un paso del relevo. Según el módulo, ¿por dónde conviene empezar?",
+            "opciones": [
+              "Por revisar cuántas veces se le ha llamado la atención antes",
+              "Por entender cómo veía él la situación en ese momento",
+              "Por comparar su conducta con la que indica el procedimiento"
+            ],
+            "correcta": 1,
+            "porque": "Las personas actúan según su percepción de la realidad. Para entender una conducta hay que entender cómo veía la situación quien la tuvo."
+          },
+          {
+            "p": "Un comunicado declara que la seguridad es la primera prioridad. Esa misma semana, una jefatura presiona para no demorar el tráfico con la dotación reducida. ¿Qué mensaje creerá el personal?",
+            "opciones": [
+              "El del comunicado, porque está escrito y lo firma la dirección",
+              "Ninguno de los dos, porque ambos mensajes se anulan entre sí",
+              "El de la jefatura, porque es lo que se hace en la práctica"
+            ],
+            "correcta": 2,
+            "porque": "Cuando la comunicación explícita y la implícita se contradicen, la gente cree en la implícita: lo que hacen las jefaturas."
+          },
+          {
+            "p": "Una dependencia redacta un plan para mejorar su cultura de seguridad sin haber averiguado antes cómo es hoy. ¿Qué paso del ciclo se saltó?",
+            "opciones": [
+              "Diagnosticar el estado actual, idealmente con observadores externos",
+              "Medir los resultados del plan y corregir lo que no funcionó",
+              "Comunicar la cultura deseada mediante políticas e instrucción",
+              "Ejecutar las acciones del plan en cada una de las posiciones"
+            ],
+            "correcta": 0,
+            "porque": "El ciclo empieza por el diagnóstico. Como la cultura es difícil de ver desde dentro, conviene hacerlo con observadores externos."
+          },
+          {
+            "p": "Un controlador notifica una condición deficiente que el supervisor no puede corregir con los medios del turno. ¿Qué le corresponde al supervisor?",
+            "opciones": [
+              "Pedir al controlador que la solucione por su cuenta en la posición",
+              "Esperar a que otros turnos confirmen que la condición se repite",
+              "Comentarla de palabra con otra área y dar el asunto por cerrado",
+              "Dejarla registrada y escalarla al nivel que puede resolverla"
+            ],
+            "correcta": 3,
+            "porque": "Al nivel táctico le corresponde resolver o escalar lo notificado. Asignar los recursos es tarea de la alta dirección."
+          },
+          {
+            "p": "Un controlador llega al turno muy afectado por un problema familiar grave. ¿Qué defensas señala el módulo frente a esta situación?",
+            "opciones": [
+              "Reforzar la supervisión directa sobre su posición durante el turno",
+              "El apoyo entre pares y poder declararse no apto sin consecuencias",
+              "Recordarle que la vida personal debe quedar fuera de la sala"
+            ],
+            "correcta": 1,
+            "porque": "La vida fuera del trabajo llega a la posición con la persona. Las defensas son los programas de apoyo entre pares y la posibilidad de declararse no apto sin consecuencias."
+          }
+        ]
+      }</script>
+    </div>
   </section>
 
   <section class="bloque">
@@ -349,5 +703,6 @@
   <p>© 2026 ENAE — Factores Humanos para Controladores de Tránsito Aéreo · Módulo 3</p>
 </footer>
 
+<script src="../assets/curso.js"></script>
 </body>
 </html>

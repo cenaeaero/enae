@@ -76,6 +76,53 @@
         <div class="paso"><b>Receptor</b><span>Oye, interpreta y da sentido.</span></div>
         <div class="paso"><b>Retroalimentación</b><span>Devuelve lo entendido y cierra el ciclo.</span></div>
       </div>
+      <div class="interactivo" data-tipo="explorar">
+        <svg viewBox="0 0 720 340" role="img" aria-label="Proceso de comunicación: el emisor envía un mensaje por un canal al receptor, ambos lo filtran, las barreras lo interrumpen y la retroalimentación cierra el ciclo" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs>
+            <marker id="m5a-fl-nar" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" markerWidth="16" markerHeight="16" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e58e26"/></marker>
+            <marker id="m5a-fl-roj" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" markerWidth="16" markerHeight="16" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+          </defs>
+          <rect x="0" y="0" width="720" height="340" rx="8" fill="#f4f6f8"/>
+          <g data-clave="canal">
+            <rect x="180" y="138" width="342" height="44" fill="#d6dde3"/>
+            <polygon points="522,126 542,160 522,194" fill="#d6dde3"/>
+            <text x="225" y="166" text-anchor="middle" font-size="16" fill="#2c3e50">Canal</text>
+            <text x="487" y="166" text-anchor="middle" font-size="16" fill="#2c3e50">Canal</text>
+          </g>
+          <g data-clave="emisor">
+            <rect x="24" y="110" width="156" height="100" rx="8" fill="#0a3d62"/>
+            <text x="102" y="167" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff">Emisor</text>
+          </g>
+          <g data-clave="mensaje">
+            <rect x="270" y="118" width="180" height="84" rx="8" fill="#82ccdd" stroke="#3c6382" stroke-width="2"/>
+            <text x="360" y="167" text-anchor="middle" font-size="22" font-weight="bold" fill="#0a3d62">Mensaje</text>
+          </g>
+          <g data-clave="receptor">
+            <rect x="542" y="110" width="156" height="100" rx="8" fill="#0a3d62"/>
+            <text x="620" y="167" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff">Receptor</text>
+          </g>
+          <g data-clave="filtros">
+            <rect x="42" y="52" width="120" height="40" rx="8" fill="#f6b26b"/>
+            <text x="102" y="78" text-anchor="middle" font-size="18" fill="#2c3e50">Filtros</text>
+            <line x1="102" y1="92" x2="102" y2="110" stroke="#e58e26" stroke-width="3" stroke-dasharray="4 3"/>
+            <rect x="560" y="52" width="120" height="40" rx="8" fill="#f6b26b"/>
+            <text x="620" y="78" text-anchor="middle" font-size="18" fill="#2c3e50">Filtros</text>
+            <line x1="620" y1="92" x2="620" y2="110" stroke="#e58e26" stroke-width="3" stroke-dasharray="4 3"/>
+          </g>
+          <g data-clave="barreras">
+            <rect x="290" y="22" width="140" height="40" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+            <text x="360" y="48" text-anchor="middle" font-size="18" fill="#c0392b">Barreras</text>
+            <polyline points="360,62 350,76 370,90 360,112" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#m5a-fl-roj)"/>
+          </g>
+          <g data-clave="retro">
+            <path d="M620,210 L620,282 L490,282" fill="none" stroke="#e58e26" stroke-width="4"/>
+            <path d="M230,282 L102,282 L102,216" fill="none" stroke="#e58e26" stroke-width="4" marker-end="url(#m5a-fl-nar)"/>
+            <rect x="230" y="260" width="260" height="44" rx="8" fill="#e58e26"/>
+            <text x="360" y="289" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff">Retroalimentación</text>
+          </g>
+        </svg>
+        <script type="application/json">{"titulo": "El proceso de comunicación, parte por parte", "instruccion": "Seleccione cada parte del esquema para ver qué ocurre en ella.", "puntos": [{"clave": "emisor", "titulo": "Emisor", "texto": "Convierte lo que quiere decir en palabras. Lo que quiso decir y lo que dijo no siempre coinciden: la medida del éxito es lo que el otro entendió."}, {"clave": "mensaje", "titulo": "Mensaje", "texto": "Una instrucción, una información, una pregunta o una opinión. En la frecuencia y en el teléfono se reduce a palabras y voz, por eso las palabras tienen que ser exactas."}, {"clave": "canal", "titulo": "Canal", "texto": "El medio por el que viaja el mensaje: cara a cara en la sala, radio, teléfono o enlace de datos. Cada canal deja pasar una parte distinta: en la radio no hay gestos ni mirada; en el enlace de datos tampoco hay voz."}, {"clave": "receptor", "titulo": "Receptor", "texto": "Oye, interpreta y da sentido. Tiende a oír lo que espera oír, de modo que puede dar por recibido algo distinto de lo que se transmitió."}, {"clave": "filtros", "titulo": "Filtros de cada persona", "texto": "Emisor y receptor filtran el mensaje según sus expectativas, conocimientos, experiencia, dominio del idioma, estado de ánimo y relación con el otro."}, {"clave": "barreras", "titulo": "Barreras", "texto": "Lo que interrumpe o deforma el mensaje en el camino: ruido en la sala, interferencias, transmisiones simultáneas, fraseología no normalizada, habla rápida, nivel de idioma insuficiente, conflictos sin resolver."}, {"clave": "retro", "titulo": "Retroalimentación", "texto": "El receptor devuelve lo entendido y el emisor lo compara con lo que quiso decir. Sin este paso el ciclo no está completo. En la frecuencia tiene forma reglamentada: colación, escucha de la colación y corrección."}]}</script>
+      </div>
       <p>Tanto el emisor como el receptor filtran el mensaje según sus expectativas, conocimientos, experiencia, dominio del idioma, estado de ánimo y relación con el otro. Por eso el ciclo no está completo hasta que hay retroalimentación. En la frecuencia, ese cierre tiene forma reglamentada:</p>
       <div class="flujo">
         <div class="paso"><span class="letra">1</span><b>Instrucción</b><span>El controlador transmite.</span></div>
@@ -84,6 +131,9 @@
         <div class="paso"><span class="letra">4</span><b>Corrección</b><span>Si no coincide, se corrige de inmediato.</span></div>
       </div>
       <p>El eslabón que más falla es el tercero. Como se vio en el Módulo 4, se tiende a oír lo que se espera oír.</p>
+      <div class="interactivo" data-tipo="escenario">
+        <script type="application/json">{"titulo": "Usted decide: una colación dudosa", "instruccion": "Situación inventada. Elija en cada paso y observe la consecuencia.", "inicio": "n1", "nodos": {"n1": {"texto": "Sector con tráfico moderado. Usted instruye al ENA 412 descender a nivel 180. La colación llega justo cuando otra aeronave llama por primera vez, y le parece haber oído «nivel 160». No está seguro.", "opciones": [{"t": "Darla por buena: seguramente dijo 180 y atender la nueva llamada", "ir": "n2", "nota": "Se oyó lo que se esperaba oír. El tercer eslabón quedó sin cumplir."}, {"t": "Pedir al ENA 412 que confirme el nivel autorizado antes de seguir", "ir": "n3", "nota": "Ante la duda, se pregunta. La otra aeronave puede esperar unos segundos."}]}, "n2": {"texto": "Un par de minutos después, la etiqueta del ENA 412 muestra que cruza nivel 180 y sigue descendiendo. Más abajo, en nivel 170, hay otro tránsito en su trayectoria.", "opciones": [{"t": "Instruirle de inmediato que detenga el descenso y verificar su respuesta", "ir": "f_regular"}, {"t": "Esperar unos segundos por si es un error de la etiqueta", "ir": "f_malo"}]}, "n3": {"texto": "El piloto responde que entendió nivel 160. La instrucción y la colación no coinciden.", "opciones": [{"t": "Corregir el nivel de inmediato y escuchar completa la nueva colación", "ir": "f_bueno"}, {"t": "Corregir el nivel y pasar a la otra aeronave sin esperar la colación", "ir": "f_regular2"}]}, "f_bueno": {"texto": "El piloto colaciona nivel 180 y usted lo verifica. El ciclo quedó cerrado: instrucción, colación, escucha y corrección. Costó una transmisión más.", "final": "bueno"}, "f_regular": {"texto": "La aeronave nivela y la separación se recupera, pero el error se detectó tarde y por la pantalla, no por la colación. La barrera que debía atraparlo era la escucha de la colación.", "final": "regular"}, "f_regular2": {"texto": "Probablemente el piloto entendió la corrección, pero usted no lo sabe. Una corrección también es una instrucción y su ciclo se cierra igual: escuchando la colación.", "final": "regular"}, "f_malo": {"texto": "La aeronave sigue descendiendo hacia el otro tránsito mientras se espera. Una colación dada por buena sin escucharla y una duda sin resolver se sumaron hasta comprometer la separación.", "final": "malo"}}}</script>
+      </div>
 
       <h3>La voz y las palabras</h3>
       <p>Cara a cara, una parte del mensaje viaja por gestos, postura y mirada. En la sala de control eso ayuda entre colegas. En la radio y el teléfono no existe: quedan las palabras y la voz. De ahí dos consecuencias prácticas.</p>
@@ -91,6 +141,34 @@
         <li><strong>Las palabras tienen que ser exactas.</strong> La fraseología normalizada existe para que una misma frase signifique lo mismo para cualquier piloto o controlador, en cualquier idioma materno.</li>
         <li><strong>La voz informa.</strong> El ritmo, el énfasis y el tono revelan carga de trabajo, duda o estrés, tanto en el piloto como en uno mismo. Un piloto que habla más rápido o titubea puede necesitar más atención de la que pide.</li>
       </ul>
+      <figure class="figura">
+        <svg viewBox="0 0 720 300" role="img" aria-label="Comparación: cara a cara el mensaje viaja por palabras, voz y gestos; por radio y teléfono solo quedan las palabras y la voz" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <rect x="20" y="16" width="330" height="268" rx="8" fill="#f4f6f8" stroke="#d6dde3" stroke-width="2"/>
+          <text x="185" y="46" text-anchor="middle" font-size="18" font-weight="bold" fill="#0a3d62">Cara a cara, en la sala</text>
+          <circle cx="120" cy="70" r="12" fill="#3c6382"/><polygon points="111,85 129,85 136,112 104,112" fill="#3c6382"/>
+          <circle cx="250" cy="70" r="12" fill="#3c6382"/><polygon points="241,85 259,85 266,112 234,112" fill="#3c6382"/>
+          <line x1="146" y1="92" x2="224" y2="92" stroke="#3c6382" stroke-width="3" stroke-dasharray="6 5"/>
+          <rect x="50" y="134" width="270" height="36" rx="8" fill="#0a3d62"/>
+          <text x="185" y="158" text-anchor="middle" font-size="16" fill="#ffffff">Palabras</text>
+          <rect x="50" y="180" width="270" height="36" rx="8" fill="#0a3d62"/>
+          <text x="185" y="204" text-anchor="middle" font-size="16" fill="#ffffff">Voz: ritmo, énfasis, tono</text>
+          <rect x="50" y="226" width="270" height="36" rx="8" fill="#0a3d62"/>
+          <text x="185" y="250" text-anchor="middle" font-size="16" fill="#ffffff">Gestos, postura, mirada</text>
+          <rect x="370" y="16" width="330" height="268" rx="8" fill="#f4f6f8" stroke="#d6dde3" stroke-width="2"/>
+          <text x="535" y="46" text-anchor="middle" font-size="18" font-weight="bold" fill="#0a3d62">Radio y teléfono</text>
+          <circle cx="470" cy="70" r="12" fill="#3c6382"/><polygon points="461,85 479,85 486,112 454,112" fill="#3c6382"/>
+          <circle cx="600" cy="70" r="12" fill="#3c6382"/><polygon points="591,85 609,85 616,112 584,112" fill="#3c6382"/>
+          <path d="M500,92 q9,-14 18,0 t18,0 t18,0 t18,0" fill="none" stroke="#e58e26" stroke-width="3"/>
+          <rect x="400" y="134" width="270" height="36" rx="8" fill="#0a3d62"/>
+          <text x="535" y="158" text-anchor="middle" font-size="16" fill="#ffffff">Palabras</text>
+          <rect x="400" y="180" width="270" height="36" rx="8" fill="#0a3d62"/>
+          <text x="535" y="204" text-anchor="middle" font-size="16" fill="#ffffff">Voz: ritmo, énfasis, tono</text>
+          <rect x="400" y="226" width="270" height="36" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="535" y="250" text-anchor="middle" font-size="16" fill="#3c6382">Gestos, postura, mirada</text>
+          <line x1="430" y1="244" x2="640" y2="244" stroke="#c0392b" stroke-width="2"/>
+        </svg>
+        <figcaption>Figura 5.1 · En la radio y el teléfono desaparece lo que se ve: quedan las palabras y la voz.</figcaption>
+      </figure>
       <div class="callout aviso">
         <strong>Sobre el "7 % – 38 % – 55 %"</strong>
         Es frecuente leer que las palabras transmiten solo el 7 % de un mensaje. Esas cifras provienen de experimentos de los años sesenta sobre la expresión de agrado o desagrado con palabras sueltas, y su propio autor advirtió que no se aplican a la comunicación en general. En una frecuencia, las palabras lo son casi todo.
@@ -109,6 +187,9 @@
           <tr><td>Si no se entendió, falló el receptor.</td><td>La forma de transmitir también puede ser la causa.</td></tr>
         </tbody>
       </table>
+      <div class="interactivo" data-tipo="tarjetas">
+        <script type="application/json">{"titulo": "Las cinco suposiciones, en la posición", "instruccion": "Lea cada situación, piense qué suposición equivocada contiene y gire la tarjeta.", "tarjetas": [{"frente": "«Se lo dije claramente, así que lo entendió.»", "dorso": "Supone que el mensaje recibido es igual al enviado. Cada persona lo filtra; solo la confirmación lo demuestra."}, {"frente": "El sector vecino demora en contestar la coordinación y lo hace con tono seco.", "dorso": "No solo se comunica cuando se decide hacerlo: el silencio, el tono y la demora también comunican."}, {"frente": "«Usé las palabras correctas; no hay otra forma de entenderlas.»", "dorso": "El significado no está en las palabras: está en quien las interpreta, y el contexto lo cambia."}, {"frente": "El colega recibió el relevo y asintió. Asunto terminado.", "dorso": "La comunicación no termina cuando el otro recibe. Termina cuando se sabe qué entendió y qué va a hacer."}, {"frente": "«Si no entendió, es problema suyo: que ponga más atención.»", "dorso": "No siempre falla el receptor. La forma de transmitir, por ejemplo rápida o larga, también puede ser la causa."}]}</script>
+      </div>
 
       <h3>Barreras</h3>
       <div class="spec-grid">
@@ -118,6 +199,9 @@
         <div class="spec-card"><strong>De idioma</strong><span class="valor">Nivel de inglés insuficiente para salir de la fraseología, acentos, mezcla de idiomas en una misma frecuencia.</span></div>
       </div>
       <p>Ante un mensaje dudoso conviene hacerse tres preguntas: qué dice literalmente, qué significa en este contexto y qué acción corresponde. Si alguna queda sin respuesta, se pregunta.</p>
+      <div class="interactivo" data-tipo="clasificar">
+        <script type="application/json">{"titulo": "¿Qué tipo de barrera es?", "instruccion": "Asigne cada situación al tipo de barrera que mejor la describe.", "categorias": ["Física", "Personal y de relación", "De técnica", "De idioma"], "items": [{"t": "Dos aeronaves transmiten a la vez y solo se oye un pitido", "c": 0, "porque": "Las transmisiones simultáneas son una barrera física: el mensaje no llega completo al oído."}, {"t": "Un controlador no pregunta por temor a quedar en ridículo ante el turno", "c": 1, "porque": "El temor a quedar en ridículo al preguntar es una barrera personal."}, {"t": "Una sola transmisión con rumbo, nivel, velocidad y cambio de frecuencia, dicha de corrido", "c": 2, "porque": "Las instrucciones largas y el habla rápida son barreras de técnica."}, {"t": "El piloto sigue bien la fraseología, pero no logra explicar en inglés un problema a bordo", "c": 3, "porque": "Un nivel de inglés insuficiente para salir de la fraseología es una barrera de idioma."}, {"t": "El auricular corta la señal de forma intermitente", "c": 0, "porque": "Un auricular defectuoso es una barrera física."}, {"t": "Dos colegas arrastran una discusión antigua y coordinan lo mínimo", "c": 1, "porque": "Los conflictos sin resolver son una barrera de relación."}, {"t": "El relevo de posición omite una restricción vigente", "c": 2, "porque": "El relevo incompleto es una barrera de técnica: falla la forma de traspasar la información."}, {"t": "En la misma frecuencia unas tripulaciones hablan en español y otras en inglés", "c": 3, "porque": "La mezcla de idiomas en una misma frecuencia es una barrera de idioma."}]}</script>
+      </div>
 
       <h3>Habilidades de comunicación en el equipo</h3>
       <p>La gestión de recursos de equipo (TRM) trabaja cuatro habilidades verbales.</p>
@@ -183,8 +267,49 @@
           <tr><td><strong>Agresiva</strong></td><td>Impone, eleva el tono, descalifica o ridiculiza.</td><td>Ignora las necesidades ajenas. El otro deja de informar.</td></tr>
         </tbody>
       </table>
+      <figure class="figura">
+        <svg viewBox="0 0 720 300" role="img" aria-label="Tres conductas comparadas: la pasiva deja de lado las necesidades propias, la asertiva atiende las de ambas partes y la agresiva ignora las del otro" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <rect x="20" y="16" width="210" height="268" rx="8" fill="#f4f6f8" stroke="#d6dde3" stroke-width="2"/>
+          <rect x="20" y="16" width="210" height="48" rx="8" fill="#3c6382"/>
+          <text x="125" y="47" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff">Pasiva</text>
+          <text x="125" y="94" text-anchor="middle" font-size="15" fill="#2c3e50">Necesidades atendidas</text>
+          <circle cx="60" cy="126" r="13" fill="#c0392b"/><path d="M55,121 l10,10 M65,121 l-10,10" fill="none" stroke="#ffffff" stroke-width="3"/>
+          <text x="84" y="131" font-size="16" fill="#2c3e50">Las propias</text>
+          <circle cx="60" cy="166" r="13" fill="#27ae60"/><path d="M54,166 l4,5 l8,-10" fill="none" stroke="#ffffff" stroke-width="3"/>
+          <text x="84" y="171" font-size="16" fill="#2c3e50">Las del otro</text>
+          <line x1="40" y1="198" x2="210" y2="198" stroke="#d6dde3" stroke-width="2"/>
+          <text x="125" y="226" text-anchor="middle" font-size="15" fill="#2c3e50">La información no</text>
+          <text x="125" y="248" text-anchor="middle" font-size="15" fill="#2c3e50">llega al equipo</text>
+          <rect x="255" y="16" width="210" height="268" rx="8" fill="#f4f6f8" stroke="#d6dde3" stroke-width="2"/>
+          <rect x="255" y="16" width="210" height="48" rx="8" fill="#27ae60"/>
+          <text x="360" y="47" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff">Asertiva</text>
+          <text x="360" y="94" text-anchor="middle" font-size="15" fill="#2c3e50">Necesidades atendidas</text>
+          <circle cx="295" cy="126" r="13" fill="#27ae60"/><path d="M289,126 l4,5 l8,-10" fill="none" stroke="#ffffff" stroke-width="3"/>
+          <text x="319" y="131" font-size="16" fill="#2c3e50">Las propias</text>
+          <circle cx="295" cy="166" r="13" fill="#27ae60"/><path d="M289,166 l4,5 l8,-10" fill="none" stroke="#ffffff" stroke-width="3"/>
+          <text x="319" y="171" font-size="16" fill="#2c3e50">Las del otro</text>
+          <line x1="275" y1="198" x2="445" y2="198" stroke="#d6dde3" stroke-width="2"/>
+          <text x="360" y="226" text-anchor="middle" font-size="15" fill="#2c3e50">Se atiende a</text>
+          <text x="360" y="248" text-anchor="middle" font-size="15" fill="#2c3e50">ambas partes</text>
+          <rect x="490" y="16" width="210" height="268" rx="8" fill="#f4f6f8" stroke="#d6dde3" stroke-width="2"/>
+          <rect x="490" y="16" width="210" height="48" rx="8" fill="#c0392b"/>
+          <text x="595" y="47" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff">Agresiva</text>
+          <text x="595" y="94" text-anchor="middle" font-size="15" fill="#2c3e50">Necesidades atendidas</text>
+          <circle cx="530" cy="126" r="13" fill="#27ae60"/><path d="M524,126 l4,5 l8,-10" fill="none" stroke="#ffffff" stroke-width="3"/>
+          <text x="554" y="131" font-size="16" fill="#2c3e50">Las propias</text>
+          <circle cx="530" cy="166" r="13" fill="#c0392b"/><path d="M525,161 l10,10 M535,161 l-10,10" fill="none" stroke="#ffffff" stroke-width="3"/>
+          <text x="554" y="171" font-size="16" fill="#2c3e50">Las del otro</text>
+          <line x1="510" y1="198" x2="680" y2="198" stroke="#d6dde3" stroke-width="2"/>
+          <text x="595" y="226" text-anchor="middle" font-size="15" fill="#2c3e50">El otro deja</text>
+          <text x="595" y="248" text-anchor="middle" font-size="15" fill="#2c3e50">de informar</text>
+        </svg>
+        <figcaption>Figura 5.2 · Qué necesidades atiende cada conducta y qué efecto tiene en el equipo.</figcaption>
+      </figure>
       <p>La conducta asertiva y la agresiva pueden ser igual de enérgicas. Las separa el respeto: la persona asertiva puede mostrarse molesta sin atacar a nadie, admite sus errores y defiende lo que es correcto con independencia de quién lo haya dicho.</p>
       <p>La falta de asertividad suele venir del temor al rechazo. En una sala de control tiene un costo concreto: quien vio el problema y no lo dijo, o lo dijo de forma que nadie lo registró, aparece una y otra vez en los informes de incidentes.</p>
+      <div class="interactivo" data-tipo="clasificar">
+        <script type="application/json">{"titulo": "¿Pasiva, asertiva o agresiva?", "instruccion": "Clasifique cada respuesta dada en una sala de control.", "categorias": ["Pasiva", "Asertiva", "Agresiva"], "items": [{"t": "Ve que el colega omitió una coordinación y piensa: «él sabrá, lleva más años que yo»", "c": 0, "porque": "Calla por temor a la crítica. La información que tenía no llega al equipo."}, {"t": "«Veo dos tránsitos convergentes en tu sector y me preocupa la separación. ¿Lo estás viendo?»", "c": 1, "porque": "Directa, en primera persona, apoyada en un hecho y pidiendo respuesta."}, {"t": "«¿Otra vez lo mismo? Contigo no se puede trabajar.»", "c": 2, "porque": "Descalifica a la persona en lugar de referirse a una conducta."}, {"t": "«Tienes razón en que el sector está cargado. Aun así necesito la coordinación antes de transferir.»", "c": 1, "porque": "Reconoce la posición del otro y luego expone la propia necesidad."}, {"t": "Acepta un relevo incompleto para no incomodar a quien tiene apuro por irse", "c": 0, "porque": "Evita el desacuerdo y deja de lado su propia necesidad de información."}, {"t": "Levanta la voz delante del turno para ridiculizar a quien hizo una pregunta", "c": 2, "porque": "Eleva el tono y ridiculiza. El efecto es que el otro deja de preguntar y de informar."}, {"t": "«Me equivoqué al darte ese dato. El correcto es este otro.»", "c": 1, "porque": "La persona asertiva admite sus errores de forma directa y honesta."}, {"t": "Comenta el error del colega con otros en el pasillo, pero a él no le dice nada", "c": 0, "porque": "Evita el desacuerdo directo. El comentario a espaldas no hace llegar la información a quien la necesita."}]}</script>
+      </div>
 
       <h3>Cómo decirlo</h3>
       <ul>
@@ -205,6 +330,9 @@
         <div class="paso"><span class="letra">4</span><b>Pedir respuesta</b><span>"¿Lo haces tú o lo coordino yo?"</span></div>
       </div>
       <p>Quien recibe el aviso tiene la obligación recíproca: agradecerlo y verificar, aunque resulte innecesario. Un equipo en que se castiga el aviso equivocado deja de recibir también los acertados.</p>
+      <div class="interactivo" data-tipo="ordenar">
+        <script type="application/json">{"titulo": "Arme el aviso de seguridad", "instruccion": "Ordene las frases para subir de nivel sin cambiar de tono.", "pasos": ["Describir: «El ENA 412 mantiene rumbo hacia el área restringida activa.»", "Expresar la preocupación: «Me preocupa que entre al área en pocos minutos.»", "Proponer: «Sugiero virarlo ahora por la derecha.»", "Pedir respuesta: «¿Lo viras tú o lo coordino yo?»"], "cierre": "Primero el hecho, luego la preocupación, después la propuesta y al final una pregunta que obliga a responder. Si no hay respuesta, se repite con calma."}</script>
+      </div>
 
       <h3>Buenas prácticas</h3>
       <ol>
@@ -270,7 +398,45 @@
         <div class="paso"><span class="letra">4</span><b>Desempeño</b><span>El equipo diagnostica y resuelve como una unidad.</span></div>
         <div class="paso"><span class="letra">5</span><b>Cierre</b><span>La tarea termina y el equipo se disuelve.</span></div>
       </div>
+      <div class="interactivo" data-tipo="ordenar">
+        <script type="application/json">{"titulo": "Las etapas de un equipo", "instruccion": "Ordene lo que se observa en un equipo desde que se reúne hasta que se disuelve.", "pasos": ["Formación: los integrantes se tantean con cautela, quién es quién y qué se espera", "Conflicto: aparecen desacuerdos e impaciencia, y queda poca energía para la tarea", "Normalización: se aceptan reglas, roles y diferencias", "Desempeño: el equipo diagnostica y resuelve como una unidad", "Cierre: la tarea termina y el equipo se disuelve"], "cierre": "Es la secuencia de Tuckman. Un turno de control la recorre completa en pocas horas."}</script>
+      </div>
       <p>Un turno de control recorre estas etapas en horas. El <strong>briefing</strong> de inicio cumple la función de las tres primeras: con quién trabajo hoy, qué aporto, qué necesito de los demás. El <strong>debriefing</strong> cumple la del cierre: qué salió bien, qué se aprendió. Un turno que omite el primero empieza a trabajar sin haberse formado como equipo.</p>
+      <figure class="figura">
+        <svg viewBox="0 0 720 290" role="img" aria-label="Un turno de control recorre las cinco etapas: el briefing de inicio cubre formación, conflicto y normalización, la operación corresponde al desempeño y el debriefing al cierre" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs>
+            <marker id="m5a-fl-gris" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" markerWidth="16" markerHeight="16" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3c6382"/></marker>
+          </defs>
+          <rect x="0" y="0" width="720" height="290" rx="8" fill="#f4f6f8"/>
+          <text x="30" y="36" font-size="17" font-weight="bold" fill="#0a3d62">Un turno de control recorre las etapas en horas</text>
+          <rect x="30" y="56" width="390" height="56" rx="8" fill="#e58e26"/>
+          <text x="225" y="91" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">Briefing de inicio</text>
+          <rect x="425" y="56" width="140" height="56" rx="8" fill="#0a3d62"/>
+          <text x="495" y="91" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">Operación</text>
+          <rect x="570" y="56" width="120" height="56" rx="8" fill="#e58e26"/>
+          <text x="630" y="91" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">Debriefing</text>
+          <line x1="90" y1="112" x2="90" y2="150" stroke="#3c6382" stroke-width="2"/>
+          <line x1="215" y1="112" x2="215" y2="150" stroke="#3c6382" stroke-width="2"/>
+          <line x1="350" y1="112" x2="350" y2="150" stroke="#3c6382" stroke-width="2"/>
+          <line x1="495" y1="112" x2="495" y2="150" stroke="#3c6382" stroke-width="2"/>
+          <line x1="630" y1="112" x2="630" y2="150" stroke="#3c6382" stroke-width="2"/>
+          <rect x="30" y="150" width="120" height="44" rx="8" fill="#ffffff" stroke="#3c6382" stroke-width="2"/>
+          <text x="90" y="178" text-anchor="middle" font-size="15" fill="#2c3e50">1 Formación</text>
+          <rect x="155" y="150" width="120" height="44" rx="8" fill="#ffffff" stroke="#3c6382" stroke-width="2"/>
+          <text x="215" y="178" text-anchor="middle" font-size="15" fill="#2c3e50">2 Conflicto</text>
+          <rect x="280" y="150" width="140" height="44" rx="8" fill="#ffffff" stroke="#3c6382" stroke-width="2"/>
+          <text x="350" y="178" text-anchor="middle" font-size="15" fill="#2c3e50">3 Normalización</text>
+          <rect x="425" y="150" width="140" height="44" rx="8" fill="#ffffff" stroke="#3c6382" stroke-width="2"/>
+          <text x="495" y="178" text-anchor="middle" font-size="15" fill="#2c3e50">4 Desempeño</text>
+          <rect x="570" y="150" width="120" height="44" rx="8" fill="#ffffff" stroke="#3c6382" stroke-width="2"/>
+          <text x="630" y="178" text-anchor="middle" font-size="15" fill="#2c3e50">5 Cierre</text>
+          <text x="30" y="222" font-size="14" fill="#2c3e50">Con quién trabajo, qué aporto, qué necesito</text>
+          <text x="690" y="222" text-anchor="end" font-size="14" fill="#2c3e50">Qué salió bien, qué se aprendió</text>
+          <line x1="30" y1="254" x2="686" y2="254" stroke="#3c6382" stroke-width="2" marker-end="url(#m5a-fl-gris)"/>
+          <text x="360" y="276" text-anchor="middle" font-size="14" fill="#3c6382">Tiempo del turno</text>
+        </svg>
+        <figcaption>Figura 5.3 · El briefing cumple la función de las tres primeras etapas y el debriefing la del cierre.</figcaption>
+      </figure>
 
       <h3>Fundamentos</h3>
       <div class="spec-grid">
@@ -296,6 +462,9 @@
         <li>Reconocer lo que tiene de válido.</li>
         <li>Tomarse un tiempo antes de responder si hace falta.</li>
       </ul>
+      <div class="interactivo" data-tipo="clasificar">
+        <script type="application/json">{"titulo": "¿Crítica bien dada o mal dada?", "instruccion": "Decida si cada crítica sigue las reglas de la lección.", "categorias": ["Constructiva", "No constructiva"], "items": [{"t": "«Hoy en el relevo no mencionaste la pista cerrada. Me enteré por la ficha y perdí un par de minutos.»", "c": 0, "porque": "Describe una conducta concreta y reciente y explica su efecto en la operación."}, {"t": "«Eres un irresponsable con los relevos.»", "c": 1, "porque": "Pone una etiqueta a la persona en lugar de describir lo que hizo."}, {"t": "«Nunca coordinas a tiempo.»", "c": 1, "porque": "Exagera con «nunca» y no da ningún ejemplo que el otro pueda revisar."}, {"t": "Al terminar el turno, en privado: «La coordinación de las 10 fue muy clara, me ahorró una llamada.»", "c": 0, "porque": "La crítica también se da cuando es favorable, con un ejemplo concreto."}, {"t": "Corregir en voz alta al colega, frente a todo el turno, por un detalle que no era urgente", "c": 1, "porque": "Si no es urgente, corresponde fuera de la posición y en privado."}, {"t": "«Me complica recibir el tráfico sin aviso previo. ¿Puedes llamarme antes de transferir?»", "c": 0, "porque": "Habla por uno mismo y pide un cambio concreto, dejando espacio para la respuesta."}]}</script>
+      </div>
       <div class="callout">
         <strong>Crítica y cultura justa</strong>
         La crítica entre colegas y el debriefing buscan aprender. Funcionan en una organización que distingue el error honesto de la conducta inaceptable, como se vio en el Módulo 2. Donde todo error se sanciona, nadie los comenta.
@@ -315,6 +484,9 @@
           <tr><td><strong>Rivalidad entre miembros</strong></td><td>Pedir que lo aclaren fuera de la sala; mediar si no lo logran.</td></tr>
         </tbody>
       </table>
+      <div class="interactivo" data-tipo="tarjetas">
+        <script type="application/json">{"titulo": "Reconozca la barrera y responda", "instruccion": "Identifique la barrera en cada situación y piense qué haría quien lidera antes de girar la tarjeta.", "tarjetas": [{"frente": "En el briefing: «Ese sector siempre nos entrega el tráfico tarde.»", "dorso": "Opinión tomada como hecho. Preguntar si es un dato o una impresión, y buscar el dato."}, {"frente": "«No hay tiempo para revisarlo, hagámoslo como salga.»", "dorso": "Decisión apresurada. Recordar los procedimientos acordados y no ser quien presiona."}, {"frente": "«Lo hizo a propósito, para dejarme mal.»", "dorso": "Atribuir intenciones. Señalarlo en el momento y volver a los hechos."}, {"frente": "Alguien menciona un equipo con fallas intermitentes y la conversación sigue como si nada.", "dorso": "Aviso que nadie recoge. Dar respuesta explícita a quien habló; practicar la escucha en el briefing."}, {"frente": "El análisis de un evento deriva en una discusión sobre los turnos de fin de año.", "dorso": "Desvío del tema. Delimitar la tarea y hacer notar el desvío."}, {"frente": "Dos controladores compiten por quién mueve más tráfico y evitan ayudarse.", "dorso": "Rivalidad entre miembros. Pedir que lo aclaren fuera de la sala; mediar si no lo logran."}]}</script>
+      </div>
       <p>También deterioran el trabajo en equipo varios factores ya estudiados: la autosuficiencia, la complacencia, la pérdida de conciencia situacional, la fatiga, el estrés, la presión de tiempo y la sobrecarga.</p>
 
       <h3>Buenas prácticas</h3>
@@ -352,6 +524,9 @@
         <li>¿Qué debería ocurrir después del turno?</li>
       </ul>
 
+      <div class="interactivo" data-tipo="escenario">
+        <script type="application/json">{"titulo": "Usted decide: «Ya lo tengo»", "instruccion": "Recorra el caso en el lugar de la controladora de superficie.", "inicio": "n1", "nodos": {"n1": {"texto": "Usted trabaja control de superficie, habilitada hace cuatro meses. Autorizó a un vehículo de mantenimiento a cruzar la pista. Segundos después oye a su colega de aeródromo, con veinte años de experiencia, autorizar un despegue. No está segura de que el vehículo haya notificado pista libre.", "opciones": [{"t": "Decir, sin dejar de mirar su pantalla: «Oye, el vehículo…»", "ir": "n2", "nota": "El mensaje no dice qué pasa ni qué se pide."}, {"t": "Mirarlo y decir: «El vehículo no ha notificado pista libre. Lo veo todavía en la pista. Retén el despegue hasta confirmar.»", "ir": "n3", "nota": "Describe, expresa la preocupación y propone."}, {"t": "No decir nada: con su experiencia, seguro lo tiene controlado", "ir": "n4", "nota": "La información que usted tenía no llegó al equipo."}]}, "n2": {"texto": "Él responde «ya lo tengo» y sigue con otra aeronave. No sabe qué fue lo que él entendió. La aeronave está alineada en la pista.", "opciones": [{"t": "Insistir con calma y con el mensaje completo: qué ve, qué le preocupa y qué propone", "ir": "n3", "nota": "Repetir sin subir el tono, ahora con un mensaje que no admite dos lecturas."}, {"t": "No insistir: ya respondió, y no quiere parecer insegura", "ir": "n4", "nota": "Una duda de seguridad abandonada ante la primera respuesta."}]}, "n3": {"texto": "Su colega mira la pista, ve el vehículo y detiene el despegue antes de que la aeronave inicie la carrera. El vehículo notifica pista libre y la operación continúa. Termina el turno.", "opciones": [{"t": "Conversar lo ocurrido con él, en las dos direcciones, y notificarlo por el sistema de la organización", "ir": "f_bueno"}, {"t": "Dejarlo así: se resolvió a tiempo y no hay nada que comentar", "ir": "f_regular"}]}, "n4": {"texto": "El vehículo libera la pista cuando la aeronave ya inició la carrera de despegue. No hay consecuencias. Termina el turno.", "opciones": [{"t": "Buscar a su colega, conversar lo ocurrido y notificarlo por el sistema de la organización", "ir": "f_regular2"}, {"t": "No comentarlo: no pasó nada", "ir": "f_malo"}]}, "f_bueno": {"texto": "El aviso cerró el ciclo en la posición y la conversación posterior lo cerró en el equipo. Él sabe ahora que «ya lo tengo» no confirma nada; usted, que un aviso completo se escucha. La notificación deja el aprendizaje disponible para otros turnos.", "final": "bueno"}, "f_regular": {"texto": "La barrera funcionó esta vez, pero el equipo no aprendió nada. Sin crítica constructiva ni notificación, la próxima vez el aviso puede volver a ser «oye, el vehículo…» y la respuesta, «ya lo tengo».", "final": "regular"}, "f_regular2": {"texto": "En la posición la barrera falló: la pista quedó libre por los tiempos, no por el equipo. Conversarlo y notificarlo recupera el aprendizaje. Que no haya habido consecuencias no lo convierte en un no-evento.", "final": "regular"}, "f_malo": {"texto": "Es lo que ocurrió en el caso. Ninguno cerró el ciclo: él supuso que sabía lo que usted iba a decir y usted supuso que él había entendido. Nadie lo comentó, así que nada cambió. La próxima vez los tiempos pueden ser otros.", "final": "malo"}}}</script>
+      </div>
       <details class="respuestas-modelo">
         <summary>Respuesta modelo (haga clic para expandir tras resolver)</summary>
         <div style="padding:14px 6px;">
@@ -394,6 +569,9 @@
         <details><summary>Ver respuesta</summary><p>Entre otras: elegir momento y lugar; describir una conducta concreta y reciente sin etiquetas; hablar en primera persona; explicar el efecto; pedir un cambio concreto; reconocer también lo bueno.</p></details>
       </div>
     </div>
+    <div class="interactivo" data-tipo="quiz">
+      <script type="application/json">{"titulo": "Compruebe lo aprendido", "instruccion": "Cinco situaciones. La respuesta se muestra de inmediato y no lleva calificación.", "preguntas": [{"p": "Un piloto que hasta ahora hablaba con calma empieza a responder más rápido y titubea al colacionar. No ha pedido nada. ¿Qué lectura corresponde?", "opciones": ["Es un rasgo de su forma de hablar y no aporta información útil", "Puede necesitar más atención de la que pide: la voz revela carga, duda o estrés", "Conviene hablarle más rápido para acomodarse a su ritmo", "Hay que esperar a que declare un problema antes de prestarle atención"], "correcta": 1, "porque": "El ritmo, el énfasis y el tono informan sobre carga de trabajo, duda o estrés. Un piloto que acelera o titubea puede necesitar más atención de la que pide."}, {"p": "Por enlace de datos se envió una autorización y la respuesta no llega. El tránsito en conflicto se acerca y queda poco margen. ¿Qué corresponde?", "opciones": ["Pasar a voz, porque el tiempo apremia", "Reenviar el mismo mensaje y seguir esperando", "Suponer que el mensaje fue leído y aceptado", "Redactar un mensaje más largo y detallado"], "correcta": 0, "porque": "El enlace de datos trae respuestas demoradas y mensajes leídos a medias. Valen las mismas reglas: verificar la respuesta y pasar a voz cuando el tiempo apremia."}, {"p": "Un colega avisa a otro de un posible conflicto entre dos tránsitos. Este revisa y comprueba que ya estaba resuelto. ¿Qué respuesta cuida mejor al equipo?", "opciones": ["«Ya lo sabía, no me interrumpas por cosas así.»", "No responder y seguir trabajando en silencio", "«Gracias. Lo revisé y ya está separado.»", "Comentarlo después con el resto del turno, entre risas"], "correcta": 2, "porque": "Quien recibe el aviso debe agradecerlo y verificar, aunque resulte innecesario. Si se castiga el aviso equivocado, dejan de llegar también los acertados."}, {"p": "Con tráfico alto, dos controladores discrepan sobre cómo secuenciar tres llegadas. No hay tiempo para discutirlo. ¿Cómo se resuelve en ese momento?", "opciones": ["Se busca el consenso antes de dar cualquier instrucción", "Se vota entre quienes están en la sala de control", "Se aplica lo que proponga el de mayor antigüedad", "Decide quien tiene la responsabilidad de la posición"], "correcta": 3, "porque": "El consenso exige tiempo y es para los procedimientos y los análisis. En la operación en tiempo real decide quien tiene la responsabilidad."}, {"p": "Un turno muy unido se entiende con pocas palabras. Llega una controladora nueva: nadie le explica las costumbres del turno y se pasan por alto entre sí los errores para no incomodarse. ¿Qué muestra la situación?", "opciones": ["La cohesión llevada al extremo: clanes que excluyen y lealtades que callan", "Un equipo en la etapa de desempeño, que ya no necesita integrar a nadie", "Sinergia: el resultado supera la suma de los aportes individuales", "Estandarización: todos aplican los mismos procedimientos y fraseología"], "correcta": 0, "porque": "La cohesión tiene dos caras. Llevada al extremo produce clanes que excluyen al recién llegado y lealtades que callan lo que debería decirse."}]}</script>
+    </div>
   </section>
 
   <section class="bloque" id="resumen">
@@ -429,5 +607,6 @@
   <p>© 2026 ENAE — Factores Humanos para Controladores de Tránsito Aéreo · Módulo 5, parte 1</p>
 </footer>
 
+<script src="../assets/curso.js"></script>
 </body>
 </html>

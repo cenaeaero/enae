@@ -64,6 +64,58 @@
       </div>
       <p>Cada nivel depende del anterior, y todos dependen de la atención. La atención tiene dos modos, concentrarse en una fuente entre varias y repartirse entre varias tareas, y en ambos es limitada.</p>
 
+      <div class="interactivo" data-tipo="explorar">
+        <svg viewBox="0 0 720 330" role="img" aria-label="Tres pantallas radar esquemáticas: en la primera solo se ven tres blancos; en la segunda, dos de ellos aparecen destacados con sus rumbos; en la tercera, sus trayectorias se prolongan hasta un punto de cruce marcado" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <g data-clave="percibir" transform="translate(10,10)">
+            <rect x="0" y="0" width="220" height="310" rx="8" fill="#f4f6f8" stroke="#d6dde3" stroke-width="2"/>
+            <circle cx="110" cy="125" r="95" fill="#0a3d62"/>
+            <circle cx="110" cy="125" r="64" fill="none" stroke="#3c6382" stroke-width="2"/>
+            <circle cx="110" cy="125" r="32" fill="none" stroke="#3c6382" stroke-width="2"/>
+            <line x1="15" y1="125" x2="205" y2="125" stroke="#3c6382" stroke-width="1.5"/>
+            <line x1="110" y1="30" x2="110" y2="220" stroke="#3c6382" stroke-width="1.5"/>
+            <rect x="49" y="139" width="12" height="12" fill="#82ccdd"/>
+            <rect x="154" y="164" width="12" height="12" fill="#82ccdd"/>
+            <rect x="59" y="64" width="12" height="12" fill="#82ccdd"/>
+            <text x="110" y="274" text-anchor="middle" font-size="26" font-weight="700" fill="#0a3d62">1. Percibir</text>
+          </g>
+          <g data-clave="comprender" transform="translate(250,10)">
+            <rect x="0" y="0" width="220" height="310" rx="8" fill="#f4f6f8" stroke="#d6dde3" stroke-width="2"/>
+            <circle cx="110" cy="125" r="95" fill="#0a3d62"/>
+            <circle cx="110" cy="125" r="64" fill="none" stroke="#3c6382" stroke-width="2"/>
+            <circle cx="110" cy="125" r="32" fill="none" stroke="#3c6382" stroke-width="2"/>
+            <line x1="15" y1="125" x2="205" y2="125" stroke="#3c6382" stroke-width="1.5"/>
+            <line x1="110" y1="30" x2="110" y2="220" stroke="#3c6382" stroke-width="1.5"/>
+            <rect x="49" y="139" width="12" height="12" fill="#f6b26b"/>
+            <rect x="154" y="164" width="12" height="12" fill="#f6b26b"/>
+            <rect x="59" y="64" width="12" height="12" fill="#82ccdd"/>
+            <line x1="55" y1="145" x2="73" y2="125" stroke="#f6b26b" stroke-width="3"/>
+            <line x1="160" y1="170" x2="146" y2="143" stroke="#f6b26b" stroke-width="3"/>
+            <line x1="65" y1="70" x2="48" y2="56" stroke="#82ccdd" stroke-width="3"/>
+            <text x="110" y="274" text-anchor="middle" font-size="26" font-weight="700" fill="#0a3d62">2. Comprender</text>
+          </g>
+          <g data-clave="proyectar" transform="translate(490,10)">
+            <rect x="0" y="0" width="220" height="310" rx="8" fill="#f4f6f8" stroke="#d6dde3" stroke-width="2"/>
+            <circle cx="110" cy="125" r="95" fill="#0a3d62"/>
+            <circle cx="110" cy="125" r="64" fill="none" stroke="#3c6382" stroke-width="2"/>
+            <circle cx="110" cy="125" r="32" fill="none" stroke="#3c6382" stroke-width="2"/>
+            <line x1="15" y1="125" x2="205" y2="125" stroke="#3c6382" stroke-width="1.5"/>
+            <line x1="110" y1="30" x2="110" y2="220" stroke="#3c6382" stroke-width="1.5"/>
+            <rect x="49" y="139" width="12" height="12" fill="#f6b26b"/>
+            <rect x="154" y="164" width="12" height="12" fill="#f6b26b"/>
+            <rect x="59" y="64" width="12" height="12" fill="#82ccdd"/>
+            <line x1="55" y1="145" x2="73" y2="125" stroke="#f6b26b" stroke-width="3"/>
+            <line x1="160" y1="170" x2="146" y2="143" stroke="#f6b26b" stroke-width="3"/>
+            <line x1="65" y1="70" x2="48" y2="56" stroke="#82ccdd" stroke-width="3"/>
+            <line x1="73" y1="125" x2="115" y2="80" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 5"/>
+            <line x1="146" y1="143" x2="115" y2="80" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 5"/>
+            <circle cx="115" cy="80" r="13" fill="#c0392b" stroke="#ffffff" stroke-width="3"/>
+            <text x="115" y="87" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">!</text>
+            <text x="110" y="274" text-anchor="middle" font-size="26" font-weight="700" fill="#0a3d62">3. Proyectar</text>
+          </g>
+        </svg>
+        <script type="application/json">{"titulo": "Los tres niveles en una misma pantalla", "instruccion": "Elija cada pantalla para ver qué agrega ese nivel a la imagen del tráfico.", "puntos": [{"clave": "percibir", "titulo": "1. Percibir", "texto": "Se captan los datos relevantes: hay tres aeronaves en el sector, cada una con su posición, su nivel y su velocidad. También entran aquí los mensajes y el estado de los equipos.\nSi un dato no se percibe, los niveles siguientes trabajan con una imagen incompleta."}, {"clave": "comprender", "titulo": "2. Comprender", "texto": "Se integran los datos y se entiende qué significan para la operación: dos de las tres aeronaves mantienen rumbos que se acercan. La tercera se aleja y no interviene.\nEste paso requiere conocimientos y experiencia: los mismos blancos no le dicen lo mismo a todos."}, {"clave": "proyectar", "titulo": "3. Proyectar", "texto": "Se anticipa cómo evolucionará la situación: si nada cambia, las dos trayectorias se cruzan más adelante. Con eso se decide qué habrá que hacer y cuándo.\nProyectar solo es posible si antes se percibió y se comprendió; por eso cada nivel depende del anterior."}]}</script>
+      </div>
+
       <h3>Sobre qué hay que tener conciencia</h3>
       <table class="tabla-curso">
         <thead>
@@ -86,6 +138,38 @@
         <li><strong>El plan de acción:</strong> lo que uno decide hacer según ese modelo.</li>
       </ul>
       <p>La conciencia situacional es buena cuando el modelo mental coincide con la situación real. Cuando se separan, el plan se construye sobre una base equivocada y comienza una cadena de errores.</p>
+
+      <figure class="figura">
+        <svg viewBox="0 0 720 330" role="img" aria-label="Esquema: la situación real se interpreta en un modelo mental y de él sale el plan de acción; abajo, dos círculos superpuestos cuando modelo y situación coinciden y dos círculos apartados cuando se separan" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs>
+            <marker id="f44-flecha" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3c6382"/></marker>
+          </defs>
+          <rect x="20" y="20" width="200" height="80" rx="8" fill="#0a3d62"/>
+          <text x="120" y="54" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Situación real</text>
+          <text x="120" y="78" text-anchor="middle" font-size="14" fill="#ffffff">lo que ocurre</text>
+          <rect x="260" y="20" width="200" height="80" rx="8" fill="#e58e26"/>
+          <text x="360" y="54" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Modelo mental</text>
+          <text x="360" y="78" text-anchor="middle" font-size="14" fill="#ffffff">lo que uno interpreta</text>
+          <rect x="500" y="20" width="200" height="80" rx="8" fill="#3c6382"/>
+          <text x="600" y="54" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Plan de acción</text>
+          <text x="600" y="78" text-anchor="middle" font-size="14" fill="#ffffff">lo que uno decide hacer</text>
+          <line x1="224" y1="60" x2="254" y2="60" stroke="#3c6382" stroke-width="3" marker-end="url(#f44-flecha)"/>
+          <line x1="464" y1="60" x2="494" y2="60" stroke="#3c6382" stroke-width="3" marker-end="url(#f44-flecha)"/>
+          <rect x="20" y="130" width="330" height="180" rx="8" fill="#f4f6f8" stroke="#27ae60" stroke-width="2"/>
+          <circle cx="180" cy="195" r="40" fill="#0a3d62" fill-opacity="0.85"/>
+          <circle cx="190" cy="195" r="40" fill="#e58e26" fill-opacity="0.7"/>
+          <text x="185" y="264" text-anchor="middle" font-size="15" font-weight="700" fill="#2c3e50">Modelo y situación coinciden:</text>
+          <text x="185" y="286" text-anchor="middle" font-size="15" fill="#2c3e50">buena conciencia situacional</text>
+          <rect x="370" y="130" width="330" height="180" rx="8" fill="#f4f6f8" stroke="#c0392b" stroke-width="2"/>
+          <circle cx="480" cy="195" r="40" fill="#0a3d62" fill-opacity="0.85"/>
+          <text x="480" y="200" text-anchor="middle" font-size="14" fill="#ffffff">real</text>
+          <circle cx="590" cy="195" r="40" fill="#e58e26" fill-opacity="0.85"/>
+          <text x="590" y="200" text-anchor="middle" font-size="14" fill="#ffffff">modelo</text>
+          <text x="535" y="264" text-anchor="middle" font-size="15" font-weight="700" fill="#2c3e50">Modelo y situación se separan:</text>
+          <text x="535" y="286" text-anchor="middle" font-size="15" fill="#2c3e50">el plan nace de una base equivocada</text>
+        </svg>
+        <figcaption>Figura 4.4 · El plan se apoya en el modelo mental, no en la situación real. Mientras ambos coinciden, la conciencia situacional es buena.</figcaption>
+      </figure>
       <div class="callout alerta">
         <strong>Sesgo de confirmación</strong>
         Una vez formado, el modelo mental se defiende solo: se tiende a aceptar la información que lo confirma y a descartar la que lo contradice. Muchos accidentes ocurrieron con la información correcta disponible y desestimada. Un dato que "no calza" debe investigarse antes de explicarlo.
@@ -103,6 +187,10 @@
         </tbody>
       </table>
       <p>Pasar de proactivo a reactivo es una de las primeras señales de que la imagen se está perdiendo.</p>
+
+      <div class="interactivo" data-tipo="clasificar">
+        <script type="application/json">{"titulo": "¿Proactivo, contingente o reactivo?", "instruccion": "Decide en qué modo está trabajando el controlador en cada situación.", "categorias": ["Proactivo", "Contingente", "Reactivo"], "items": [{"t": "Antes del pico de llegadas, acuerda con el sector vecino cómo le entregará el tráfico.", "c": 0, "porque": "La atención está en lo que va a ocurrir y se actúa para que la situación anómala no se produzca."}, {"t": "Una aeronave llama y lo sorprende: no la tenía en la imagen y busca dónde está.", "c": 2, "porque": "La atención está en lo que ya ocurrió. Una llamada que sorprende es además una señal de alerta."}, {"t": "Varias aeronaves piden desvíos por mal tiempo a la vez; usted prioriza y posterga lo que no afecta la seguridad.", "c": 1, "porque": "El problema está ocurriendo y se maneja para que no se salga de control."}, {"t": "Ve que dos aeronaves convergerán en unos minutos y cambia un nivel antes de que exista conflicto.", "c": 0, "porque": "Es proyección puesta en práctica: se actúa sobre lo que va a ocurrir."}, {"t": "Advierte que una aeronave ya pasó su nivel autorizado y da instrucciones para recuperar la separación.", "c": 2, "porque": "La desviación ya se produjo; lo que se intenta es volver a la normalidad."}, {"t": "Una aeronave declara emergencia y usted reordena la secuencia para darle prioridad.", "c": 1, "porque": "La atención está en lo que está ocurriendo y el trabajo consiste en mantenerlo bajo control."}, {"t": "En el briefing, con mal tiempo previsto, repasa qué hará si empiezan los pedidos de desvío.", "c": 0, "porque": "Se piensa de antemano en lo que puede venir, antes de que ocurra."}, {"t": "Siente que va detrás del tráfico: responde cada llamada con soluciones cada vez más ajustadas.", "c": 2, "porque": "Ir detrás del tráfico es atender a lo que ya pasó, y es una de las señales de que la imagen se pierde."}]}</script>
+      </div>
 
       <h3>Qué la deteriora</h3>
       <div class="spec-grid">
@@ -164,6 +252,36 @@
       </div>
       <p>Este proceso se conoce como <strong>normalización de la desviación</strong>. Su rasgo central es que la ausencia de consecuencias se interpreta como prueba de que la práctica es segura. Tiene dos efectos sobre quien lo vive: la percepción se vuelve más permisiva, con pérdida de conciencia situacional, y los riesgos se subvaloran.</p>
 
+      <figure class="figura">
+        <svg viewBox="0 0 720 320" role="img" aria-label="Gráfico esquemático: la práctica habitual baja en escalones desde lo que dice el procedimiento hacia el límite del margen de seguridad; tras cada escalón no pasa nada y el margen que queda es cada vez menor" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs>
+            <marker id="f45-flecha" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#e58e26"/></marker>
+            <marker id="f45-a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#3c6382"/></marker>
+            <marker id="f45-b" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="2" refY="7" orient="auto"><path d="M14,0 L0,7 L14,14 z" fill="#3c6382"/></marker>
+          </defs>
+          <rect x="40" y="70" width="640" height="200" fill="#f4f6f8"/>
+          <text x="40" y="54" font-size="15" font-weight="700" fill="#27ae60">Lo que dice el procedimiento</text>
+          <line x1="40" y1="70" x2="680" y2="70" stroke="#27ae60" stroke-width="3"/>
+          <line x1="40" y1="270" x2="680" y2="270" stroke="#c0392b" stroke-width="3" stroke-dasharray="10 6"/>
+          <text x="40" y="296" font-size="15" font-weight="700" fill="#c0392b">Límite del margen de seguridad</text>
+          <line x1="90" y1="76" x2="90" y2="266" stroke="#3c6382" stroke-width="2" marker-start="url(#f45-b)" marker-end="url(#f45-a)"/>
+          <text x="100" y="200" font-size="14" fill="#3c6382">margen de</text>
+          <text x="100" y="218" font-size="14" fill="#3c6382">seguridad</text>
+          <polyline points="40,74 190,74 190,120 340,120 340,170 490,170 490,220 668,220" fill="none" stroke="#e58e26" stroke-width="4" marker-end="url(#f45-flecha)"/>
+          <text x="265" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#2c3e50">Excepción razonable</text>
+          <text x="265" y="142" text-anchor="middle" font-size="14" font-style="italic" fill="#3c6382">no pasa nada</text>
+          <text x="415" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#2c3e50">Se repite</text>
+          <text x="415" y="192" text-anchor="middle" font-size="14" font-style="italic" fill="#3c6382">no pasa nada</text>
+          <text x="572" y="210" text-anchor="middle" font-size="15" font-weight="700" fill="#2c3e50">Se vuelve norma</text>
+          <line x1="610" y1="226" x2="610" y2="266" stroke="#3c6382" stroke-width="2" marker-start="url(#f45-b)" marker-end="url(#f45-a)"/>
+          <text x="598" y="251" text-anchor="end" font-size="14" fill="#3c6382">margen que queda</text>
+        </svg>
+        <figcaption>Figura 4.5 · Normalización de la desviación: cada paso sin consecuencias aleja la práctica del procedimiento y gasta margen sin que se note.</figcaption>
+      </figure>
+      <div class="interactivo" data-tipo="ordenar">
+        <script type="application/json">{"titulo": "De la excepción a la costumbre", "instruccion": "Ordene los pasos por los que una desviación termina siendo el procedimiento informal del lugar.", "pasos": ["Una tripulación pide algo entendible, en el límite de lo permitido, y se concede.", "No pasa nada: los márgenes, previstos para el peor caso, absorben la desviación.", "La excepción sienta precedente y se repite, para el controlador y para las tripulaciones.", "La práctica pasa a ser el procedimiento informal del lugar."], "cierre": "Ese es el recorrido. En ningún paso hubo una señal de peligro: la ausencia de consecuencias se tomó como prueba de que la práctica era segura."}</script>
+      </div>
+
       <h3>Cuatro fuentes</h3>
       <table class="tabla-curso">
         <thead>
@@ -176,6 +294,9 @@
           <tr><td><strong>Uno mismo</strong></td><td>La rutina y el dominio de la tarea llevan a sentir que el esfuerzo completo no es necesario. Quien la sufre no lo advierte; los demás ven menos rigor y menos concentración.</td></tr>
         </tbody>
       </table>
+      <div class="interactivo" data-tipo="tarjetas">
+        <script type="application/json">{"titulo": "Las cuatro fuentes, vistas en la sala", "instruccion": "Piense cómo se vería cada fuente en una sala de control y luego dé vuelta la tarjeta.", "tarjetas": [{"frente": "La tecnología", "dorso": "Se confía en que el sistema avisará y se deja de verificar. Ejemplo: reconocer una alerta frecuente sin mirar la presentación, o no saber ya trabajar sin la herramienta de apoyo."}, {"frente": "El liderazgo", "dorso": "Un jefe que descarta ideas sin explicar enseña a no proponer. Ejemplo: nadie verifica al colega más experimentado porque se asume que no se equivoca."}, {"frente": "La organización", "dorso": "Sin respuesta a lo que se informa, la gente deja de aportar. Ejemplo: se dejó de notificar un problema repetido porque las notificaciones anteriores no tuvieron respuesta."}, {"frente": "Uno mismo", "dorso": "La rutina y el dominio de la tarea hacen sentir que el esfuerzo completo no es necesario. Ejemplo: con poco tráfico se omite el barrido. Quien lo vive no lo advierte; los demás sí ven menos rigor."}]}</script>
+      </div>
       <div class="callout aviso">
         <strong>Una prueba para la complacencia tecnológica</strong>
         Si la presentación de vigilancia o una herramienta de apoyo fallara ahora, ¿sabría continuar con los procedimientos de contingencia? Si la respuesta es dudosa, esa habilidad necesita práctica.
@@ -210,6 +331,40 @@
       </div>
       <p>El punto óptimo no es fijo: baja con la complejidad de la tarea y con la fatiga acumulada. El espacio entre el nivel habitual de una persona y su máximo tolerable es su margen; se reduce cuando se suman déficit de dotación, meteorología adversa o mal clima laboral.</p>
 
+      <div class="interactivo" data-tipo="deslizador">
+        <script type="application/json">{"titulo": "Estrés y desempeño: mueva el nivel", "instruccion": "Desplace el control y observe cómo cambia el desempeño a medida que sube el estrés.", "etiqueta": "Nivel de estrés", "min": 0, "max": 100, "inicial": 50, "izquierda": "Muy poco", "derecha": "Demasiado", "curva": "campana", "ejeY": "Desempeño", "pico": 0.5, "rangos": [{"hasta": 30, "titulo": "Muy poco estrés", "texto": "Baja la motivación, la atención y el alerta. Aparece el aburrimiento, y con él un desempeño pobre aunque la tarea sea fácil.", "tono": "aviso"}, {"hasta": 70, "titulo": "Nivel óptimo: eustrés", "texto": "La activación mejora el rendimiento. Este punto no es fijo: baja con la complejidad de la tarea y con la fatiga acumulada.", "tono": "ok"}, {"hasta": 100, "titulo": "Demasiado estrés: distrés", "texto": "El rendimiento cae, a veces de forma brusca. Aparecen la fijación y los errores.", "tono": "alerta"}]}</script>
+      </div>
+
+      <figure class="figura">
+        <svg viewBox="0 0 720 340" role="img" aria-label="Dos columnas comparadas con la línea del máximo tolerable: en la jornada habitual queda un margen amplio sobre el nivel habitual; cuando se suman déficit de dotación, meteorología adversa y mal clima laboral, el margen casi desaparece" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs>
+            <marker id="f46-a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#27ae60"/></marker>
+            <marker id="f46-b" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="2" refY="7" orient="auto"><path d="M14,0 L0,7 L14,14 z" fill="#27ae60"/></marker>
+          </defs>
+          <text x="40" y="44" font-size="15" font-weight="700" fill="#c0392b">Máximo tolerable</text>
+          <line x1="40" y1="56" x2="690" y2="56" stroke="#c0392b" stroke-width="3" stroke-dasharray="10 6"/>
+          <line x1="40" y1="280" x2="690" y2="280" stroke="#d6dde3" stroke-width="3"/>
+          <rect x="110" y="170" width="160" height="110" rx="8" fill="#3c6382"/>
+          <text x="190" y="230" text-anchor="middle" font-size="15" fill="#ffffff">Nivel habitual</text>
+          <line x1="190" y1="62" x2="190" y2="166" stroke="#27ae60" stroke-width="3" marker-start="url(#f46-b)" marker-end="url(#f46-a)"/>
+          <text x="204" y="118" font-size="16" font-weight="700" fill="#27ae60">Margen</text>
+          <text x="190" y="310" text-anchor="middle" font-size="15" font-weight="700" fill="#2c3e50">Jornada habitual</text>
+          <rect x="410" y="170" width="190" height="110" rx="8" fill="#3c6382"/>
+          <text x="505" y="230" text-anchor="middle" font-size="15" fill="#ffffff">Nivel habitual</text>
+          <rect x="410" y="136" width="190" height="32" rx="6" fill="#f6b26b"/>
+          <text x="505" y="157" text-anchor="middle" font-size="14" fill="#2c3e50">Déficit de dotación</text>
+          <rect x="410" y="102" width="190" height="32" rx="6" fill="#f6b26b"/>
+          <text x="505" y="123" text-anchor="middle" font-size="14" fill="#2c3e50">Meteorología adversa</text>
+          <rect x="410" y="68" width="190" height="32" rx="6" fill="#f6b26b"/>
+          <text x="505" y="89" text-anchor="middle" font-size="14" fill="#2c3e50">Mal clima laboral</text>
+          <line x1="606" y1="62" x2="632" y2="62" stroke="#27ae60" stroke-width="2"/>
+          <text x="638" y="76" font-size="14" font-weight="700" fill="#27ae60">Margen</text>
+          <text x="638" y="94" font-size="14" fill="#27ae60">mínimo</text>
+          <text x="505" y="310" text-anchor="middle" font-size="15" font-weight="700" fill="#2c3e50">Con demandas sumadas</text>
+        </svg>
+        <figcaption>Figura 4.6 · El margen es el espacio entre el nivel habitual y el máximo tolerable. Cada demanda que se suma lo reduce.</figcaption>
+      </figure>
+
       <h3>Tipos</h3>
       <table class="tabla-curso">
         <thead>
@@ -236,6 +391,10 @@
         <div class="paso"><b>1. Alarma</b><span>Descarga de adrenalina: más pulso, presión y glucosa disponible; se detiene la digestión.</span></div>
         <div class="paso"><b>2. Resistencia</b><span>Si la demanda continúa, el organismo se mantiene activado con cortisol y consume reservas.</span></div>
         <div class="paso"><b>3. Agotamiento</b><span>Las reservas se acaban. Cae el desempeño y aparecen problemas de salud.</span></div>
+      </div>
+
+      <div class="interactivo" data-tipo="ordenar">
+        <script type="application/json">{"titulo": "El recorrido de la respuesta de estrés", "instruccion": "Ordene lo que ocurre en el organismo desde que aparece la demanda.", "pasos": ["La persona interpreta una demanda como amenaza o desafío.", "Alarma: descarga de adrenalina, con más pulso, presión y glucosa disponible.", "Resistencia: la demanda continúa y el organismo se mantiene activado con cortisol, consumiendo reservas.", "Agotamiento: las reservas se acaban, cae el desempeño y aparecen problemas de salud."], "cierre": "Correcto. La alarma es útil y breve; el daño aparece cuando la demanda se sostiene y la resistencia consume las reservas."}</script>
       </div>
 
       <h3>Efectos en la posición</h3>
@@ -281,6 +440,10 @@
       </ul>
       <p><strong>Lo que no funciona:</strong> el alcohol y los fármacos sin indicación alivian un rato y aumentan la tensión después.</p>
 
+      <div class="interactivo" data-tipo="clasificar">
+        <script type="application/json">{"titulo": "¿Cuándo sirve cada medida?", "instruccion": "Clasifique cada conducta según si previene el estrés, lo maneja en el momento o no funciona.", "categorias": ["Prevención", "En el momento", "No funciona"], "items": [{"t": "Practicar en simulador una falla de comunicaciones que nunca le ha tocado.", "c": 0, "porque": "A mayor dominio de la tarea, menor ansiedad: entrenar situaciones anormales reduce la carga cuando ocurren."}, {"t": "En pleno pico, respirar lento y profundo unos segundos antes de la siguiente transmisión.", "c": 1, "porque": "Es una medida inmediata, que se aplica en la posición."}, {"t": "Tomar un fármaco sin indicación para relajarse después de un turno difícil.", "c": 2, "porque": "Los fármacos sin indicación alivian un rato y aumentan la tensión después."}, {"t": "Repasar en el briefing qué hará si el mal tiempo obliga a cambiar de pista.", "c": 0, "porque": "Lo que se pensó de antemano estresa menos."}, {"t": "Decirle al supervisor que la carga lo está superando y pedir apoyo.", "c": 1, "porque": "Decirlo y pedir apoyo es una de las medidas para el momento."}, {"t": "Beber alcohol por la noche para desconectarse del trabajo.", "c": 2, "porque": "El alcohol alivia un rato y aumenta la tensión después."}, {"t": "Mantener ejercicio regular, sueño suficiente y aficiones fuera del trabajo.", "c": 0, "porque": "Los hábitos y una vida real fuera del trabajo son prevención."}, {"t": "Cuando la situación se enreda, volver al barrido, a las prioridades y a la fraseología normalizada.", "c": 1, "porque": "Volver a lo básico es una medida para el momento."}, {"t": "Tras resolver una pérdida de separación, tomar un relevo de diez o quince minutos.", "c": 1, "porque": "Tras un episodio intenso corresponde un relevo breve antes de continuar."}]}</script>
+      </div>
+
       <h3>Después de un incidente</h3>
       <p>Una pérdida de separación, una emergencia o un accidente producen una reacción de estrés intensa, que es normal. Muchos proveedores de servicios cuentan con programas de <strong>manejo del estrés por incidentes críticos</strong> (CISM), basados en el apoyo de colegas entrenados, y es buena práctica relevar de la posición a quien estuvo involucrado. Si los síntomas persisten por semanas, corresponde consultar a un profesional de salud mental. Pedir ayuda es parte de mantenerse apto.</p>
     </div>
@@ -307,6 +470,9 @@
         <li>¿Qué indican el temblor y la velocidad al hablar, y qué convendría hacer?</li>
       </ul>
 
+      <div class="interactivo" data-tipo="escenario">
+        <script type="application/json">{"titulo": "Usted decide: la alerta de siempre", "instruccion": "Recorra el caso desde la posición y elija en cada punto.", "inicio": "n1", "nodos": {"n1": {"texto": "Trabaja en un sector de aproximación. La alerta de conflicto se activa varias veces por turno con tráfico visual cerca de un aeródromo vecino, y casi nunca corresponde a un conflicto real. En la sala es costumbre reconocerla sin mirar.\nEs una tarde tranquila y la alerta suena otra vez.", "opciones": [{"t": "La reconoce sin mirar, como hace toda la sala.", "ir": "n2", "nota": "No pasó nada. Esa ausencia de consecuencias es justamente lo que refuerza la costumbre."}, {"t": "Mira la presentación antes de reconocerla y deja anotada la alerta falsa para notificarla.", "ir": "n2", "nota": "Era falsa. Verificarla tomó unos segundos, y notificarla es la forma de que el sistema se corrija."}]}, "n2": {"texto": "Otra tarde, con mucho tráfico. Un cambio de pista le complicó la secuencia y lleva un buen rato con toda la atención puesta en ordenarla.\nLa alerta de conflicto suena.", "opciones": [{"t": "La reconoce por reflejo y sigue con la secuencia.", "ir": "n3", "nota": "La atención sigue canalizada en una parte del tráfico. El resto del sector quedó sin barrer."}, {"t": "Levanta la vista y barre todo el sector antes de reconocerla.", "ir": "n4", "nota": "Al sur, una aeronave en salida no se detuvo en el nivel autorizado y converge con una llegada. Usted la ve con margen e interviene."}]}, "n3": {"texto": "Su compañero de la posición vecina le dice: «mira al sur».", "opciones": [{"t": "Le responde que es la alerta de siempre y termina primero la secuencia.", "ir": "f_malo"}, {"t": "Mira al sur de inmediato.", "ir": "n4", "nota": "Una aeronave en salida no se detuvo en el nivel autorizado y converge con una llegada. Usted interviene a tiempo, con poco margen."}]}, "n4": {"texto": "El conflicto quedó resuelto. Ahora nota que le tiemblan las manos y que lleva varios minutos hablando más rápido de lo normal. El tráfico sigue alto.", "opciones": [{"t": "Sigue en la posición sin decir nada: ya pasó y no quiere recargar al equipo.", "ir": "f_sigue"}, {"t": "Pide un relevo breve, pero no notifica: al final no pasó nada.", "ir": "f_calla"}, {"t": "Lo dice, pide un relevo breve y después notifica el suceso y las alertas falsas.", "ir": "f_bueno"}]}, "f_malo": {"texto": "Descartó la observación porque no calzaba con su modelo: «es la alerta de siempre». La salida y la llegada siguieron convergiendo mientras usted terminaba la secuencia, y cuando miró ya no quedaba margen para evitar la pérdida de separación.\nLa defensa que quedaba era la conciencia situacional de equipo, y solo funciona si se acepta la observación del colega.", "final": "malo"}, "f_sigue": {"texto": "El temblor y la voz acelerada son la reacción aguda normal tras el suceso, pero quien está bajo estrés agudo rara vez lo reconoce en el momento. Sigue trabajando con apuro y con la atención más estrecha, justo cuando el tráfico es alto.\nLo adecuado era decirlo y tomar un relevo breve antes de continuar.", "final": "regular"}, "f_calla": {"texto": "El relevo fue lo correcto para usted. Pero sin notificación, la alerta seguirá sonando en falso y la sala seguirá reconociéndola sin mirar: la condición latente queda intacta para el próximo turno.\nFaltó notificar el suceso y el problema de las alertas falsas.", "final": "regular"}, "f_bueno": {"texto": "Reconoció la reacción de estrés, que es normal, y se dio diez o quince minutos antes de continuar. Al notificar el suceso y las alertas falsas, le da a la organización la posibilidad de ajustar el sistema.\nAsí se corta la normalización de la desviación: la alerta vuelve a significar algo.", "final": "bueno"}}}</script>
+      </div>
       <details class="respuestas-modelo">
         <summary>Respuesta modelo (haga clic para expandir tras resolver)</summary>
         <div style="padding:14px 6px;">
@@ -349,6 +515,10 @@
         <details><summary>Ver respuesta</summary><p>El retorno a conductas aprendidas primero, olvidando lo más reciente: por ejemplo, abandonar la fraseología normalizada.</p></details>
       </div>
     </div>
+
+    <div class="interactivo" data-tipo="quiz">
+      <script type="application/json">{"titulo": "Aplique lo aprendido", "instruccion": "Cinco situaciones. Elija la mejor respuesta; verá la explicación de inmediato.", "preguntas": [{"p": "Tiene clara la secuencia de llegadas. Un piloto colaciona un nivel distinto del que usted ve en su presentación. ¿Qué corresponde hacer?", "opciones": ["Asumir que el piloto se expresó mal, porque el resto de la imagen calza", "Investigar la diferencia antes de darle una explicación", "Esperar a ver si el dato se corrige solo en la presentación", "Seguir con la secuencia y revisarlo cuando baje la carga"], "correcta": 1, "porque": "Información de dos fuentes que no coincide es una señal de alerta. El modelo mental tiende a descartar lo que lo contradice; un dato que no calza se investiga antes de explicarlo."}, {"p": "En una sala, nadie revisa las coordinaciones del controlador más antiguo porque «él no se equivoca». ¿Qué fuente de complacencia es?", "opciones": ["La tecnología", "La organización", "Uno mismo", "El liderazgo"], "correcta": 3, "porque": "Un equipo que asume que el más experimentado no se equivoca deja de verificarlo. La defensa es aceptar y pedir la verificación cruzada, cualquiera sea la antigüedad."}, {"p": "Un controlador lleva meses con inestabilidad laboral. Últimamente olvida cosas y le resta importancia a riesgos que antes cuidaba. ¿Qué describe mejor su situación?", "opciones": ["Estrés crónico, que agota las reservas de a poco", "Estrés agudo en su fase útil, que mejora el rendimiento", "Eustrés, la activación óptima para la tarea", "Etapa de alarma, por descarga de adrenalina"], "correcta": 0, "porque": "Una demanda sostenida por semanas o meses es estrés crónico. Sus efectos son fallas de memoria, peores decisiones complejas y subvaloración del riesgo."}, {"p": "Con el sector cargado, nota que lleva demasiado tiempo en un solo conflicto y que el resto del tráfico se le adelanta. ¿Qué hace primero?", "opciones": ["Hablar más rápido para despachar las llamadas pendientes", "Terminar ese conflicto con calma antes de mirar lo demás", "Resolver o aplazar, volver al barrido y pedir ayuda pronto", "Confiar en que la alerta de conflicto avisará si algo falla"], "correcta": 2, "porque": "No hay que quedarse en un solo problema: se resuelve o se aplaza y se vuelve al barrido. Pedir ayuda pronto y hablar más lento son parte de recuperar la imagen."}, {"p": "Al final de una serie de turnos, cansado, le toca una configuración de tráfico compleja. ¿Qué ocurre con su punto óptimo de estrés?", "opciones": ["Sube: la complejidad exige más activación para rendir", "Baja: tolera menos estrés antes de que caiga el desempeño", "No cambia: es un rasgo fijo de cada persona", "Desaparece: con fatiga todo nivel de estrés es útil"], "correcta": 1, "porque": "El punto óptimo no es fijo: baja con la complejidad de la tarea y con la fatiga acumulada, de modo que el desempeño empieza a caer antes."}]}</script>
+    </div>
   </section>
 
   <section class="bloque">
@@ -383,5 +553,6 @@
   <p>© 2026 ENAE — Factores Humanos para Controladores de Tránsito Aéreo · Módulo 4, parte 2</p>
 </footer>
 
+<script src="../assets/curso.js"></script>
 </body>
 </html>

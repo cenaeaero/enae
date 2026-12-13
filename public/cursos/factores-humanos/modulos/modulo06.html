@@ -72,7 +72,65 @@
           <tr><td>Recibir y atender las notificaciones de fallas.</td><td>Notificar cada falla o comportamiento extraño, aunque se haya resuelto solo.</td></tr>
         </tbody>
       </table>
+
+      <div class="interactivo" data-tipo="explorar">
+        <svg viewBox="0 0 720 400" role="img" aria-label="Esquema de una posición de control con cinco recursos: equipos e información, documentación, cambios, entorno de la sala y fallas" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <rect x="4" y="4" width="712" height="392" rx="8" fill="#f4f6f8" stroke="#d6dde3" stroke-width="2"/>
+          <g data-clave="entorno">
+            <rect x="215" y="18" width="290" height="60" rx="8" fill="#ffffff" stroke="#3c6382" stroke-width="2"/>
+            <circle cx="250" cy="48" r="11" fill="#f1c40f"/>
+            <path d="M250 28v-5M250 73v-5M230 48h-5M275 48h-5M236 34l-4-4M264 34l4-4M236 62l-4 4M264 62l4 4" stroke="#e58e26" stroke-width="3" stroke-linecap="round"/>
+            <text x="286" y="55" font-size="20" font-weight="600" fill="#2c3e50">Entorno de la sala</text>
+          </g>
+          <g data-clave="doc">
+            <rect x="44" y="112" width="110" height="136" rx="8" fill="#ffffff" stroke="#3c6382" stroke-width="2"/>
+            <rect x="58" y="128" width="82" height="12" rx="3" fill="#0a3d62"/>
+            <path d="M58 158h82M58 176h82M58 194h82M58 212h56" stroke="#82ccdd" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="132" cy="226" r="11" fill="#27ae60"/>
+            <path d="M126 226l4 5 8-9" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="99" y="278" font-size="19" font-weight="600" fill="#2c3e50" text-anchor="middle">Documentación</text>
+          </g>
+          <g data-clave="equipos">
+            <rect x="200" y="104" width="320" height="190" rx="8" fill="#0a3d62"/>
+            <text x="360" y="134" font-size="20" font-weight="600" fill="#ffffff" text-anchor="middle">Equipos e información</text>
+            <circle cx="290" cy="216" r="58" fill="#12304a" stroke="#82ccdd" stroke-width="2"/>
+            <circle cx="290" cy="216" r="38" fill="none" stroke="#3c6382" stroke-width="2"/>
+            <circle cx="290" cy="216" r="18" fill="none" stroke="#3c6382" stroke-width="2"/>
+            <path d="M290 216L331 175" stroke="#82ccdd" stroke-width="2"/>
+            <circle cx="312" cy="200" r="5" fill="#f6b26b"/>
+            <circle cx="264" cy="238" r="5" fill="#f6b26b"/>
+            <circle cx="276" cy="186" r="5" fill="#f6b26b"/>
+            <rect x="386" y="160" width="112" height="112" rx="8" fill="#3c6382"/>
+            <circle cx="414" cy="188" r="10" fill="#82ccdd"/>
+            <circle cx="442" cy="188" r="10" fill="#82ccdd"/>
+            <circle cx="470" cy="188" r="10" fill="#f6b26b"/>
+            <circle cx="414" cy="218" r="10" fill="#82ccdd"/>
+            <circle cx="442" cy="218" r="10" fill="#82ccdd"/>
+            <circle cx="470" cy="218" r="10" fill="#82ccdd"/>
+            <rect x="404" y="240" width="76" height="18" rx="4" fill="#f4f6f8"/>
+          </g>
+          <g data-clave="cambios">
+            <rect x="566" y="112" width="110" height="136" rx="8" fill="#f6b26b" stroke="#e58e26" stroke-width="2"/>
+            <text x="621" y="170" font-size="34" font-weight="700" fill="#0a3d62" text-anchor="middle">v2</text>
+            <path d="M597 210a26 18 0 1 1 26 18" fill="none" stroke="#0a3d62" stroke-width="4" stroke-linecap="round"/>
+            <path d="M632 220l-10 8 10 8" fill="none" stroke="#0a3d62" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="621" y="278" font-size="19" font-weight="600" fill="#2c3e50" text-anchor="middle">Cambios</text>
+          </g>
+          <g data-clave="fallas">
+            <rect x="215" y="318" width="290" height="60" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+            <path d="M250 332l18 32h-36z" fill="#c0392b"/>
+            <path d="M250 343v10" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="250" cy="358" r="2" fill="#ffffff"/>
+            <text x="284" y="355" font-size="20" font-weight="600" fill="#2c3e50">Fallas y anomalías</text>
+          </g>
+        </svg>
+        <script type="application/json">{"titulo": "La posición y sus recursos", "instruccion": "Toque cada recurso para ver qué le corresponde a la organización y qué al controlador.", "puntos": [{"clave": "equipos", "titulo": "Equipos e información", "texto": "Organización: proveer equipos e información adecuados y mantenerlos.\nControlador: conocerlos a fondo, incluidos sus límites."}, {"clave": "doc", "titulo": "Documentación", "texto": "Organización: asegurar que esté vigente y disponible en la posición.\nControlador: usar la versión vigente y avisar cuando encuentra una que no lo es."}, {"clave": "cambios", "titulo": "Cambios", "texto": "Organización: evaluar los cambios antes de introducirlos y capacitar para ellos.\nControlador: participar en esa evaluación y capacitarse."}, {"clave": "entorno", "titulo": "Entorno de la sala", "texto": "Organización: proveer las condiciones de entorno que los equipos requieren.\nControlador: cuidar esas condiciones en la sala."}, {"clave": "fallas", "titulo": "Fallas y anomalías", "texto": "Organización: recibir y atender las notificaciones de fallas.\nControlador: notificar cada falla o comportamiento extraño, aunque se haya resuelto solo. Quien usa el equipo todos los días es quien primero advierte que algo cambió."}]}</script>
+      </div>
       <p>La última fila importa más de lo que parece. Quien usa el equipo ocho horas diarias es quien primero advierte que algo cambió. Una anomalía que se tolera sin notificar deja de verse, por el mismo mecanismo de normalización de la desviación descrito en el Módulo 4.</p>
+
+      <div class="interactivo" data-tipo="clasificar">
+        <script type="application/json">{"titulo": "¿A quién le corresponde?", "instruccion": "Asigne cada acción a quien debe realizarla.", "categorias": ["A la organización", "Al controlador"], "items": [{"t": "Mantener en buen estado el equipo de comunicaciones de la sala.", "c": 0, "porque": "Proveer los equipos y mantenerlos es tarea de la organización."}, {"t": "Saber hasta dónde es fiable una herramienta de la consola.", "c": 1, "porque": "Al controlador le corresponde conocer los equipos a fondo, incluidos sus límites."}, {"t": "Avisar que el procedimiento que está en la posición no es la versión vigente.", "c": 1, "porque": "El controlador usa la versión vigente y avisa cuando encuentra una que no lo es."}, {"t": "Capacitar al personal antes de poner en servicio una función nueva.", "c": 0, "porque": "La organización evalúa los cambios antes de introducirlos y capacita para ellos."}, {"t": "Notificar que la pantalla parpadeó unos segundos y volvió sola a la normalidad.", "c": 1, "porque": "Cada falla o comportamiento extraño se notifica, aunque se haya resuelto solo."}, {"t": "Atender la notificación de una anomalía y darle curso.", "c": 0, "porque": "A la organización le corresponde recibir y atender las notificaciones de fallas."}, {"t": "No alterar en la sala las condiciones que los equipos necesitan.", "c": 1, "porque": "La organización provee las condiciones de entorno; el controlador las cuida en la sala."}, {"t": "Asegurar que la documentación vigente esté disponible en cada posición.", "c": 0, "porque": "Que la documentación esté vigente y disponible en la posición es responsabilidad de la organización."}]}</script>
+      </div>
     </div>
   </section>
 
@@ -103,6 +161,10 @@
       </div>
       <p>A esto se suma identificar los documentos de origen externo y controlar cómo se distribuyen.</p>
 
+      <div class="interactivo" data-tipo="clasificar">
+        <script type="application/json">{"titulo": "¿Qué exigencia no se cumple?", "instruccion": "Cada situación incumple una de las cuatro exigencias. Indique cuál.", "categorias": ["Aprobado", "Actualizado", "Disponible", "Único"], "items": [{"t": "Un borrador de instrucción se usa en la posición antes de que lo revise quien tiene autoridad para emitirlo.", "c": 0, "porque": "Aprobado significa que alguien con autoridad lo revisó antes de emitirlo."}, {"t": "El manual de la dependencia se modificó, pero no indica qué cambió respecto de la edición anterior.", "c": 1, "porque": "Actualizado implica revisar el documento e identificar qué cambió y cuál es la versión vigente."}, {"t": "La carta de acuerdo vigente se guarda en una oficina que de noche está cerrada.", "c": 2, "porque": "Disponible es que esté en la posición donde se usa, no en otro lugar."}, {"t": "En la consola quedan dos ediciones del mismo procedimiento y ninguna está marcada como obsoleta.", "c": 3, "porque": "Único exige retirar las versiones obsoletas o marcarlas como tales."}, {"t": "La copia impresa de la posición está tan gastada que cuesta leerla.", "c": 2, "porque": "Disponible incluye que el documento sea legible y fácil de ubicar."}, {"t": "Un procedimiento local circula entre los turnos sin que nadie con autoridad lo haya revisado.", "c": 0, "porque": "Sin revisión de alguien con autoridad, el documento no está aprobado."}, {"t": "La edición reemplazada sigue en la carpeta de la posición junto a la nueva.", "c": 3, "porque": "La versión obsoleta debió retirarse o marcarse para que solo quede una en uso."}, {"t": "El documento no lleva ninguna identificación de versión.", "c": 1, "porque": "Sin identificar la versión no se puede saber cuál es la vigente."}]}</script>
+      </div>
+
       <h3>Los riesgos de hoy</h3>
       <p>Con la documentación electrónica, el problema dejó de ser la hoja vieja archivada en la carpeta. Los riesgos actuales son otros:</p>
       <ul>
@@ -112,6 +174,43 @@
         <li><strong>Desfase:</strong> la base de datos del sistema y la publicación vigente no coinciden tras un cambio de ciclo AIRAC.</li>
         <li><strong>Dependencia de la pantalla:</strong> si el sistema documental no está disponible, no hay respaldo a mano.</li>
       </ul>
+
+      <figure class="figura">
+        <svg viewBox="0 0 720 300" role="img" aria-label="La fuente oficial llega a la posición por el canal oficial; las copias no controladas y los canales informales también llegan, pero nadie las actualiza" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs>
+            <marker id="f61v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#27ae60"/></marker>
+            <marker id="f61r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+          </defs>
+          <rect x="30" y="34" width="250" height="76" rx="8" fill="#0a3d62"/>
+          <text x="155" y="66" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="600">Fuente oficial</text>
+          <text x="155" y="90" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="600">y vigente</text>
+          <rect x="440" y="34" width="250" height="76" rx="8" fill="#3c6382"/>
+          <text x="565" y="78" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="600">Posición de control</text>
+          <path d="M286 72H432" stroke="#27ae60" stroke-width="4" marker-end="url(#f61v)"/>
+          <text x="360" y="60" font-size="14" fill="#2c3e50" text-anchor="middle">canal oficial</text>
+          <path d="M105 164H615" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 5"/>
+          <path d="M615 164V118" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#f61r)"/>
+          <text x="600" y="146" font-size="14" fill="#c0392b" text-anchor="end">también llegan a la posición</text>
+          <path d="M105 178V164" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 5"/>
+          <rect x="30" y="178" width="150" height="62" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="105" y="204" font-size="15" fill="#2c3e50" text-anchor="middle">Captura en</text>
+          <text x="105" y="224" font-size="15" fill="#2c3e50" text-anchor="middle">el teléfono</text>
+          <path d="M275 178V164" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 5"/>
+          <rect x="200" y="178" width="150" height="62" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="275" y="204" font-size="15" fill="#2c3e50" text-anchor="middle">Archivo en</text>
+          <text x="275" y="224" font-size="15" fill="#2c3e50" text-anchor="middle">el escritorio</text>
+          <path d="M445 178V164" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 5"/>
+          <rect x="370" y="178" width="150" height="62" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="445" y="204" font-size="15" fill="#2c3e50" text-anchor="middle">Apunte</text>
+          <text x="445" y="224" font-size="15" fill="#2c3e50" text-anchor="middle">personal</text>
+          <path d="M615 178V164" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 5"/>
+          <rect x="540" y="178" width="150" height="62" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="615" y="204" font-size="15" fill="#2c3e50" text-anchor="middle">Cambio por</text>
+          <text x="615" y="224" font-size="15" fill="#2c3e50" text-anchor="middle">mensajería</text>
+          <text x="360" y="274" font-size="15" fill="#2c3e50" text-anchor="middle" font-weight="600">Copias no controladas y canales informales: nadie las actualiza</text>
+        </svg>
+        <figcaption>Figura 6.1 · La información oficial tiene un solo camino controlado; las copias y los canales informales la esquivan.</figcaption>
+      </figure>
 
       <h3>Buenas prácticas</h3>
       <ol>
@@ -161,6 +260,44 @@
 
       <h3>Lo que la automatización hace con el trabajo</h3>
       <p>La automatización no elimina el trabajo humano: lo transforma. El controlador calcula menos y vigila más, y aparecen tareas nuevas, como configurar la presentación, manejar ventanas, ingresar datos e interpretar alertas. De ahí salen sus efectos sobre el desempeño.</p>
+
+      <figure class="figura">
+        <svg viewBox="0 0 720 330" role="img" aria-label="Comparación del trabajo del controlador sin automatización, operar, y con automatización, supervisar" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs>
+            <marker id="f62a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e58e26"/></marker>
+          </defs>
+          <rect x="16" y="16" width="320" height="298" rx="8" fill="#f4f6f8" stroke="#d6dde3" stroke-width="2"/>
+          <rect x="16" y="16" width="320" height="48" rx="8" fill="#3c6382"/>
+          <text x="176" y="46" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="600">Sin automatización: operar</text>
+          <circle cx="40" cy="99" r="5" fill="#e58e26"/>
+          <text x="56" y="104" font-size="15" fill="#2c3e50" text-anchor="start">Arma la imagen con informes</text>
+          <circle cx="40" cy="133" r="5" fill="#e58e26"/>
+          <text x="56" y="138" font-size="15" fill="#2c3e50" text-anchor="start">Calcula las estimadas</text>
+          <circle cx="40" cy="167" r="5" fill="#e58e26"/>
+          <text x="56" y="172" font-size="15" fill="#2c3e50" text-anchor="start">Proyecta los conflictos</text>
+          <circle cx="40" cy="201" r="5" fill="#e58e26"/>
+          <text x="56" y="206" font-size="15" fill="#2c3e50" text-anchor="start">Escribe las fichas a mano</text>
+          <circle cx="40" cy="235" r="5" fill="#e58e26"/>
+          <text x="56" y="240" font-size="15" fill="#2c3e50" text-anchor="start">Coordina por voz</text>
+          <rect x="384" y="16" width="320" height="298" rx="8" fill="#f4f6f8" stroke="#d6dde3" stroke-width="2"/>
+          <rect x="384" y="16" width="320" height="48" rx="8" fill="#0a3d62"/>
+          <text x="544" y="46" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="600">Con automatización: supervisar</text>
+          <circle cx="408" cy="99" r="5" fill="#e58e26"/>
+          <text x="424" y="104" font-size="15" fill="#2c3e50" text-anchor="start">Vigila lo que el sistema muestra</text>
+          <circle cx="408" cy="133" r="5" fill="#e58e26"/>
+          <text x="424" y="138" font-size="15" fill="#2c3e50" text-anchor="start">Configura la presentación</text>
+          <circle cx="408" cy="167" r="5" fill="#e58e26"/>
+          <text x="424" y="172" font-size="15" fill="#2c3e50" text-anchor="start">Maneja ventanas</text>
+          <circle cx="408" cy="201" r="5" fill="#e58e26"/>
+          <text x="424" y="206" font-size="15" fill="#2c3e50" text-anchor="start">Ingresa datos</text>
+          <circle cx="408" cy="235" r="5" fill="#e58e26"/>
+          <text x="424" y="240" font-size="15" fill="#2c3e50" text-anchor="start">Interpreta alertas</text>
+          <path d="M342 165H376" stroke="#e58e26" stroke-width="4" marker-end="url(#f62a)"/>
+          <text x="176" y="292" font-size="15" fill="#3c6382" text-anchor="middle" font-weight="600">Calcula más</text>
+          <text x="544" y="292" font-size="15" fill="#0a3d62" text-anchor="middle" font-weight="600">Calcula menos, vigila más</text>
+        </svg>
+        <figcaption>Figura 6.2 · La automatización no elimina el trabajo del controlador: lo transforma.</figcaption>
+      </figure>
       <div class="callout">
         <strong>Las ironías de la automatización</strong>
         Lisanne Bainbridge las describió en 1983 y siguen vigentes. Se automatiza lo que se sabe automatizar y se deja a la persona lo que no. A esa persona se le pide vigilar un sistema que casi nunca falla, tarea para la que el ser humano está mal dotado, y tomar el control justo cuando falla, que es el momento más difícil y para el que tiene menos práctica.
@@ -181,6 +318,14 @@
           <tr><td><strong>Errores nuevos</strong></td><td>Etiqueta mal correlacionada, dato mal ingresado que el sistema propaga, selección sobre la aeronave equivocada.</td></tr>
         </tbody>
       </table>
+
+      <div class="interactivo" data-tipo="tarjetas">
+        <script type="application/json">{"titulo": "Reconozca el riesgo", "instruccion": "Lea la situación, piense qué riesgo de la automatización muestra y gire la tarjeta.", "tarjetas": [{"frente": "Cae el sistema y el controlador tarda en rearmar la imagen del tráfico, que hasta entonces recibía hecha.", "dorso": "Fuera del circuito. Entendía bien el presente, pero peor lo que venía, porque la imagen la armaba el sistema."}, {"frente": "Hace semanas que nadie comprueba si las coordinaciones automáticas llegaron: «siempre llegan».", "dorso": "Exceso de confianza. Se dejó de verificar lo que el sistema muestra: la complacencia del Módulo 4 aplicada al equipo."}, {"frente": "Tras varias alertas molestas, un controlador deja de mirar una herramienta que funciona bien.", "dorso": "Falta de confianza. Se ignora o se desactiva una herramienta que funciona."}, {"frente": "En el simulador, sin vigilancia, al controlador le cuesta separar por procedimientos y calcular estimadas.", "dorso": "Pérdida de destreza. Las habilidades manuales que no se usan se deterioran."}, {"frente": "Al asumir la posición, el controlador no sabe qué filtros están activos ni qué fuente alimenta la pantalla.", "dorso": "Confusión de modo. No se sabe en qué estado está el sistema."}, {"frente": "El sistema hace algo que el controlador no esperaba y que no logra explicarse.", "dorso": "Sorpresa. Conviene tratarla como una señal y notificarla."}, {"frente": "En el momento de más tráfico hay que ingresar datos y atender alertas, además de controlar.", "dorso": "Carga desplazada. La carga baja en los períodos tranquilos y sube en los críticos."}, {"frente": "Un nivel mal ingresado aparece poco después en todas las presentaciones que usan ese dato.", "dorso": "Errores nuevos. El sistema propaga un dato erróneo con la misma eficiencia que uno correcto."}]}</script>
+      </div>
+
+      <div class="interactivo" data-tipo="deslizador">
+        <script type="application/json">{"titulo": "¿Cuánta confianza en el sistema?", "instruccion": "Mueva el control y observe qué ocurre en cada extremo.", "etiqueta": "Confianza en el sistema", "min": 0, "max": 100, "inicial": 50, "izquierda": "Nula", "derecha": "Ciega", "rangos": [{"hasta": 30, "titulo": "Falta de confianza", "texto": "Se ignora o se desactiva una herramienta que funciona, a menudo tras varias alertas molestas. Se pierde una ayuda y, con ella, una barrera.", "tono": "alerta"}, {"hasta": 70, "titulo": "Confianza proporcional a lo que se sabe del sistema", "texto": "Se conoce qué hace cada herramienta, con qué datos y dónde deja de ser fiable. Se usa, se mantiene la propia proyección del tráfico y se contrasta con la del sistema.", "tono": "ok"}, {"hasta": 100, "titulo": "Exceso de confianza", "texto": "Se deja de verificar lo que el sistema muestra y lo que se ingresa en él. Si falla en silencio, nadie lo advierte a tiempo.", "tono": "alerta"}]}</script>
+      </div>
 
       <h3>Alertas</h3>
       <p>Las redes de seguridad basadas en tierra, como STCA, MSAW y APW, son la última barrera antes de las de a bordo. Tres ideas para trabajar con ellas:</p>
@@ -211,12 +356,44 @@
 
       <h3>Cuando el sistema falla</h3>
       <p>Los sistemas de control rara vez fallan por completo. Lo habitual es que se degraden por partes: se pierde una fuente de vigilancia, cae el procesamiento de planes de vuelo y quedan las trazas sin etiqueta, falla un enlace con el centro vecino. Cada pérdida devuelve al controlador una tarea que el sistema hacía por él.</p>
+
+      <figure class="figura">
+        <svg viewBox="0 0 720 300" role="img" aria-label="Tres pérdidas parciales del sistema y la tarea que cada una devuelve al controlador" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs>
+            <marker id="f63a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e58e26"/></marker>
+          </defs>
+          <text x="170" y="40" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="600">Lo que se pierde</text>
+          <text x="550" y="40" font-size="17" fill="#0a3d62" text-anchor="middle" font-weight="600">Lo que vuelve al controlador</text>
+          <rect x="30" y="62" width="280" height="62" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+          <text x="170" y="99" font-size="15" fill="#2c3e50" text-anchor="middle">Una fuente de vigilancia</text>
+          <path d="M318 93H400" stroke="#e58e26" stroke-width="4" marker-end="url(#f63a)"/>
+          <rect x="410" y="62" width="280" height="62" rx="8" fill="#0a3d62"/>
+          <text x="550" y="89" font-size="15" fill="#ffffff" text-anchor="middle">Comprobar qué sigue</text>
+          <text x="550" y="109" font-size="15" fill="#ffffff" text-anchor="middle">siendo fiable</text>
+          <rect x="30" y="140" width="280" height="62" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+          <text x="170" y="177" font-size="15" fill="#2c3e50" text-anchor="middle">Procesamiento de planes de vuelo</text>
+          <path d="M318 171H400" stroke="#e58e26" stroke-width="4" marker-end="url(#f63a)"/>
+          <rect x="410" y="140" width="280" height="62" rx="8" fill="#0a3d62"/>
+          <text x="550" y="167" font-size="15" fill="#ffffff" text-anchor="middle">Trabajar con trazas</text>
+          <text x="550" y="187" font-size="15" fill="#ffffff" text-anchor="middle">sin etiqueta</text>
+          <rect x="30" y="218" width="280" height="62" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+          <text x="170" y="255" font-size="15" fill="#2c3e50" text-anchor="middle">Enlace con el centro vecino</text>
+          <path d="M318 249H400" stroke="#e58e26" stroke-width="4" marker-end="url(#f63a)"/>
+          <rect x="410" y="218" width="280" height="62" rx="8" fill="#0a3d62"/>
+          <text x="550" y="255" font-size="15" fill="#ffffff" text-anchor="middle">Coordinar por voz</text>
+        </svg>
+        <figcaption>Figura 6.3 · El sistema se degrada por partes, y cada pérdida devuelve una tarea al controlador.</figcaption>
+      </figure>
       <div class="flujo">
         <div class="paso"><span class="letra">1</span><b>Reconocer</b><span>Advertir qué se perdió y qué sigue siendo fiable.</span></div>
         <div class="paso"><span class="letra">2</span><b>Asegurar</b><span>Mantener la separación con lo que queda; reducir la complejidad.</span></div>
         <div class="paso"><span class="letra">3</span><b>Avisar</b><span>Supervisor, soporte técnico, sectores y dependencias afectados.</span></div>
         <div class="paso"><span class="letra">4</span><b>Aplicar</b><span>El procedimiento de contingencia previsto para esa falla.</span></div>
         <div class="paso"><span class="letra">5</span><b>Regular</b><span>Limitar el tráfico a lo que el modo degradado permite.</span></div>
+      </div>
+
+      <div class="interactivo" data-tipo="ordenar">
+        <script type="application/json">{"titulo": "Cae el procesamiento de planes de vuelo", "instruccion": "Las trazas quedaron sin etiqueta. Ordene lo que hay que hacer, del primer paso al último.", "pasos": ["Reconocer: advertir qué se perdió y qué sigue siendo fiable.", "Asegurar: mantener la separación con lo que queda y reducir la complejidad.", "Avisar: al supervisor, a soporte técnico y a los sectores y dependencias afectados.", "Aplicar: el procedimiento de contingencia previsto para esa falla.", "Regular: limitar el tráfico a lo que el modo degradado permite."], "cierre": "Reconocer, asegurar, avisar, aplicar y regular. Al volver al modo normal, verifique que el sistema recuperó todos los datos y que coinciden con la situación real."}</script>
       </div>
       <div class="callout alerta">
         <strong>La falla silenciosa</strong>
@@ -251,6 +428,10 @@
         <li>recibe un sistema predecible, que no lo sorprende;</li>
         <li>es consultado cuando se diseña o se cambia, y capacitado antes de usarlo.</li>
       </ul>
+
+      <div class="interactivo" data-tipo="tarjetas">
+        <script type="application/json">{"titulo": "Cuatro principios, cuatro preguntas", "instruccion": "Ante un sistema nuevo, hágase cada pregunta y gire la tarjeta para ver el principio que hay detrás.", "tarjetas": [{"frente": "¿Sé qué está haciendo el sistema y por qué?", "dorso": "Informado. El controlador permanece informado de lo que el sistema hace y de por qué."}, {"frente": "¿Puedo comprobar lo que hace e intervenir si es necesario?", "dorso": "Con control. El controlador puede vigilar el sistema y, llegado el caso, anularlo."}, {"frente": "¿Hace lo que espero que haga?", "dorso": "Predecible. El controlador recibe un sistema que no lo sorprende."}, {"frente": "¿Me preguntaron antes de cambiarlo y me prepararon para usarlo?", "dorso": "Partícipe. El controlador es consultado cuando el sistema se diseña o se cambia, y capacitado antes de usarlo."}]}</script>
+      </div>
       <p>Todo cambio de equipo o de versión es además un cambio en el sistema de trabajo, y debe pasar por la gestión del cambio del SMS vista en el Módulo 2. La participación de los controladores en ese proceso es la mejor fuente de información sobre cómo se usará de verdad.</p>
     </div>
   </section>
@@ -275,6 +456,10 @@
         <li>¿Qué debió ocurrir con lo observado el lunes?</li>
         <li>¿Qué responsabilidades corresponden a la organización y cuáles al controlador?</li>
       </ul>
+
+      <div class="interactivo" data-tipo="escenario">
+        <script type="application/json">{"titulo": "La versión nueva", "instruccion": "Recorra el caso en el lugar del controlador que vuelve de sus días libres.", "inicio": "n1", "nodos": {"n1": {"texto": "Es martes y vuelve de sus días libres. El fin de semana se puso en servicio una nueva versión del sistema. En su correo está, desde el viernes, la nota de doce páginas que describe los cambios. Falta poco para el relevo.", "opciones": [{"t": "Leerla por encima: ya verá las novedades en la posición.", "ir": "n2b", "nota": "Asume sin saber qué cambió en los avisos del sistema."}, {"t": "Buscar en la nota qué cambió en avisos y alertas, y leer eso con atención.", "ir": "n2a", "nota": "Encuentra lo esencial: el aviso de coordinación no completada ya no es una ventana emergente, sino un cambio de color en un campo de la etiqueta."}]}, "n2a": {"texto": "En el relevo, su colega comenta que «el sistema anda un poco raro desde la actualización» y que el lunes hubo que coordinar por voz un par de vuelos.", "opciones": [{"t": "Preguntar qué vuelos fueron, qué mostraba la etiqueta y si se notificó.", "ir": "n3a", "nota": "Convierte una impresión en un dato: fallaron coordinaciones automáticas con el centro vecino y nadie lo notificó."}, {"t": "No preguntar más: ya leyó lo que cambió.", "ir": "n3a", "nota": "Sabe cómo es el aviso nuevo, pero se queda sin saber que la coordinación automática ya falló el lunes."}]}, "n2b": {"texto": "En el relevo, su colega comenta que «el sistema anda un poco raro desde la actualización» y que el lunes hubo que coordinar por voz un par de vuelos.", "opciones": [{"t": "Preguntar qué quiere decir «raro» y qué pasó exactamente con esos vuelos.", "ir": "n3a", "nota": "Su colega le explica que el aviso de coordinación no completada ahora es un cambio de color en un campo de la etiqueta. Usted recupera lo que la lectura rápida no le dio."}, {"t": "Asentir y asumir la posición: el tráfico es moderado.", "ir": "n3b", "nota": "El relevo le transmitió una impresión, no un dato, y usted la dejó pasar."}]}, "n3a": {"texto": "Media hora después, un vuelo llega al límite del sector con el campo de la etiqueta en otro color. Usted sabe lo que significa: la coordinación automática con el centro vecino no se completó.", "opciones": [{"t": "Coordinar por voz antes de transferir y, después, notificar la anomalía.", "ir": "f1"}, {"t": "Coordinar por voz antes de transferir y seguir con el turno.", "ir": "f2"}]}, "n3b": {"texto": "Media hora después, un vuelo llega al límite del sector. Algo en su etiqueta se ve distinto, pero usted no sabe qué significa.", "opciones": [{"t": "Transferir las comunicaciones: la coordinación automática se completa siempre.", "ir": "f4"}, {"t": "Tratarlo como una señal y confirmar por voz con el centro vecino antes de transferir.", "ir": "f3"}]}, "f1": {"texto": "El centro vecino recibe los datos del vuelo antes que la aeronave. Su notificación permite advertir a los demás turnos y revisar el cambio: el aviso nuevo es mucho menos visible que el anterior. Usted atendió el aviso y cerró el circuito que el lunes quedó abierto.", "final": "bueno"}, "f2": {"texto": "Este vuelo queda resuelto, pero la anomalía sigue sin notificarse, igual que el lunes. El próximo controlador que no conozca el aviso nuevo se encontrará con el mismo problema. Una anomalía que se tolera sin notificar deja de verse.", "final": "regular"}, "f3": {"texto": "El centro vecino no tenía datos del vuelo y la coordinación se hace por voz a tiempo. Se evitó la transferencia sin coordinar, pero con poco margen y sin entender el aviso. Falta informarse de lo que cambió y notificar la anomalía.", "final": "regular"}, "f4": {"texto": "El centro vecino llama: no tenía datos de ese vuelo. Se juntaron el exceso de confianza en la coordinación automática, la confusión de modo, porque usted no sabía cómo se presenta ahora el aviso, y una falla casi silenciosa. Informarse antes de asumir y preguntar en el relevo lo habrían evitado.", "final": "malo"}}}</script>
+      </div>
 
       <details class="respuestas-modelo">
         <summary>Respuesta modelo (haga clic para expandir tras resolver)</summary>
@@ -318,6 +503,10 @@
         <details><summary>Ver respuesta</summary><p>El operador sigue siendo responsable; está informado de lo que hace el sistema; puede vigilarlo y anularlo; el sistema es predecible; y el operador participa en su diseño y es capacitado.</p></details>
       </div>
     </div>
+
+    <div class="interactivo" data-tipo="quiz">
+      <script type="application/json">{"titulo": "Compruebe lo aprendido", "instruccion": "Cinco situaciones. Elija la mejor respuesta; la explicación aparece al contestar.", "preguntas": [{"p": "Tras un cambio de ciclo AIRAC nota que un punto de una ruta aparece en el sistema en una posición distinta de la que indica la publicación vigente. ¿Qué corresponde hacer?", "opciones": ["Usar el dato del sistema, que es el que ven todos los sectores.", "Indagar cuál es el correcto antes de actuar y notificar la diferencia.", "Usar la publicación y esperar a que el sistema se corrija solo."], "correcta": 1, "porque": "Ante dos fuentes que se contradicen se indaga antes de actuar, y el dato del sistema que no coincide con la publicación se notifica."}, {"p": "Asume una posición y la pantalla muestra menos tráfico del que esperaba según el relevo. ¿Qué revisa primero?", "opciones": ["La configuración de la presentación: escala, filtros, fuentes y funciones inhibidas.", "El listado completo de NOTAM del día, por si hay una restricción nueva.", "Nada todavía: conviene esperar a que el tráfico aumente para comparar."], "correcta": 0, "porque": "Al asumir la posición se verifica cómo está configurada. No saber qué filtros o fuentes hay activos es confusión de modo."}, {"p": "Un controlador deja converger dos aeronaves al mismo nivel mientras atiende otra tarea, pensando que «si hay problema, sonará el STCA». ¿Qué error comete?", "opciones": ["Ninguno: las redes de seguridad existen para repartir la atención.", "Desconfía de una herramienta que funciona correctamente.", "Planifica contando con una alerta diseñada para avisar con poco margen.", "Reconoce la alerta por reflejo, sin verificarla."], "correcta": 2, "porque": "Las alertas no reemplazan la vigilancia: son la última barrera en tierra y avisan con poco margen. Planificar contando con ellas es usarlas para lo que no son."}, {"p": "Tras veinte minutos en modo degradado, soporte técnico informa que el sistema volvió a la normalidad. ¿Qué hace usted antes de volver a confiar en él?", "opciones": ["Retomar de inmediato el volumen de tráfico habitual.", "Verificar que recuperó todos los datos y que coinciden con la situación real.", "Esperar al próximo relevo para comprobar si quedó algún problema."], "correcta": 1, "porque": "La vuelta al modo normal también es un momento de riesgo: primero se comprueba que el sistema recuperó los datos y que coinciden con la realidad."}, {"p": "Las etiquetas de su sector desaparecen unos segundos y vuelven solas. No hubo consecuencias y el resto del turno es normal. ¿Qué corresponde?", "opciones": ["Comentarlo en el relevo como curiosidad, sin más trámite.", "Dejarlo pasar: si se resolvió solo, no era una falla.", "Esperar a que se repita para tener algo concreto que informar.", "Notificarlo como comportamiento extraño, aunque se haya resuelto solo."], "correcta": 3, "porque": "Cada falla o comportamiento extraño se notifica aunque se resuelva solo. La anomalía que se tolera sin notificar termina por no verse."}]}</script>
+    </div>
   </section>
 
   <section class="bloque" id="resumen">
@@ -356,5 +545,6 @@
   <p>© 2026 ENAE — Factores Humanos para Controladores de Tránsito Aéreo · Módulo 6</p>
 </footer>
 
+<script src="../assets/curso.js"></script>
 </body>
 </html>

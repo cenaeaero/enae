@@ -98,6 +98,36 @@
         <li>Con sueño insuficiente aparecen <strong>microsueños</strong>: lapsos de segundos en que no se recibe ni se responde a la información exterior.</li>
         <li>Al despertar de un sueño profundo hay un período de <strong>inercia del sueño</strong>, con desorientación y lentitud durante varios minutos.</li>
       </ul>
+      <figure class="figura">
+        <svg viewBox="0 0 720 300" role="img" aria-label="Línea de tiempo de una noche, de las 22:00 a las 08:00, con una curva esquemática de alerta que baja de madrugada y la franja de menor alerta marcada entre las 02:00 y las 06:00" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <rect x="0" y="0" width="720" height="300" rx="8" fill="#f4f6f8"/>
+          <rect x="300" y="50" width="240" height="200" fill="#f6b26b" opacity="0.45"/>
+          <text x="420" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Franja de menor alerta</text>
+          <text x="420" y="97" text-anchor="middle" font-size="14" fill="#2c3e50">aunque se haya dormido bien</text>
+          <line x1="60" y1="50" x2="60" y2="250" stroke="#3c6382" stroke-width="2"/>
+          <line x1="60" y1="250" x2="670" y2="250" stroke="#3c6382" stroke-width="2"/>
+          <text x="26" y="150" text-anchor="middle" font-size="14" fill="#2c3e50" transform="rotate(-90 26 150)">Alerta</text>
+          <path d="M60,112 C170,112 240,135 300,172 C350,203 380,222 420,222 C460,222 495,203 540,172 C590,140 630,128 660,124" fill="none" stroke="#0a3d62" stroke-width="4" stroke-linecap="round"/>
+          <line x1="270" y1="152" x2="270" y2="250" stroke="#e58e26" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="270" cy="152" r="6" fill="#e58e26"/>
+          <text x="258" y="200" text-anchor="end" font-size="14" fill="#2c3e50">Cafeína: poco antes</text>
+          <text x="258" y="218" text-anchor="end" font-size="14" fill="#2c3e50">de la franja</text>
+          <circle cx="640" cy="62" r="18" fill="#f1c40f"/>
+          <circle cx="649" cy="56" r="16" fill="#f4f6f8"/>
+          <g font-size="14" fill="#2c3e50" text-anchor="middle">
+            <line x1="60" y1="250" x2="60" y2="258" stroke="#3c6382" stroke-width="2"/><text x="60" y="278">22:00</text>
+            <line x1="180" y1="250" x2="180" y2="258" stroke="#3c6382" stroke-width="2"/><text x="180" y="278">00:00</text>
+            <line x1="300" y1="250" x2="300" y2="258" stroke="#3c6382" stroke-width="2"/><text x="300" y="278" font-weight="bold">02:00</text>
+            <line x1="420" y1="250" x2="420" y2="258" stroke="#3c6382" stroke-width="2"/><text x="420" y="278">04:00</text>
+            <line x1="540" y1="250" x2="540" y2="258" stroke="#3c6382" stroke-width="2"/><text x="540" y="278" font-weight="bold">06:00</text>
+            <line x1="660" y1="250" x2="660" y2="258" stroke="#3c6382" stroke-width="2"/><text x="660" y="278">08:00</text>
+          </g>
+        </svg>
+        <figcaption>Figura 4.7 · El punto más bajo del ritmo circadiano cae de madrugada, aproximadamente entre las 02:00 y las 06:00. La curva es esquemática y no tiene escala.</figcaption>
+      </figure>
+      <div class="interactivo" data-tipo="tarjetas">
+        <script type="application/json">{"titulo": "Vocabulario de la fatiga y el sueño", "instruccion": "Antes de dar vuelta cada tarjeta, intente definir el término con sus palabras.", "tarjetas": [{"frente": "Fatiga aguda", "dorso": "La que aparece tras un período intenso o una noche mal dormida."}, {"frente": "Fatiga crónica", "dorso": "La que se instala cuando el déficit se acumula durante semanas."}, {"frente": "Deuda de sueño", "dorso": "Pérdidas de sueño que se van acumulando. Se recupera con una o dos noches de sueño completo, no hora por hora."}, {"frente": "Microsueño", "dorso": "Lapso de segundos en que no se recibe ni se responde a la información exterior. Aparece con sueño insuficiente y la persona no lo percibe."}, {"frente": "Inercia del sueño", "dorso": "Período de desorientación y lentitud, de varios minutos, al despertar de un sueño profundo."}, {"frente": "Desajuste circadiano", "dorso": "Trabajar cuando el cuerpo espera dormir y dormir cuando espera estar despierto."}]}</script>
+      </div>
       <div class="callout alerta">
         <strong>La autopercepción falla</strong>
         Los estudios que comparan vigilia prolongada y alcohol encuentran que, tras unas 17 horas despierto, el desempeño se degrada de forma comparable a la de una alcoholemia de 0,05 %. Un controlador que no durmió antes del turno de noche puede completar 24 horas de vigilia sin sentirse incapaz. La cafeína, la actividad y un entorno estimulante enmascaran la somnolencia sin eliminarla.
@@ -133,6 +163,9 @@
 
       <h3>La fatiga también es asunto de la organización</h3>
       <p>La fatiga dejó de tratarse como un problema individual. Las normas de la OACI para los servicios de tránsito aéreo piden a los Estados regular la gestión de la fatiga de los controladores, mediante límites prescriptivos de horas de servicio y descanso o mediante un sistema de gestión de riesgos asociados a la fatiga (FRMS). La responsabilidad es compartida: la organización programa turnos que permitan dormir, y el controlador usa ese tiempo para hacerlo y notifica cuando no está en condiciones.</p>
+      <div class="interactivo" data-tipo="clasificar">
+        <script type="application/json">{"titulo": "¿De quién y cuándo es cada medida?", "instruccion": "Asigne cada medida contra la fatiga a su categoría.", "categorias": ["Preventiva (antes del turno)", "Operacional (durante el turno)", "De la organización"], "items": [{"t": "Tomar una siesta breve antes del turno de noche.", "c": 0, "porque": "Es preparación previa: una siesta de 20 a 30 minutos evita el sueño profundo y la inercia."}, {"t": "Ponerse de pie, estirarse y caminar en los relevos.", "c": 1, "porque": "Moverse es una medida para sostener el alerta mientras se trabaja."}, {"t": "Programar turnos que permitan dormir.", "c": 2, "porque": "La programación de turnos y descansos no depende del controlador: es la parte de la organización."}, {"t": "Usar los días libres para dormir lo necesario y llegar sin deuda de sueño.", "c": 0, "porque": "La deuda de sueño se resuelve antes del primer turno, no en la posición."}, {"t": "Tomar la cafeína poco antes de la franja de menor alerta y no al comenzar.", "c": 1, "porque": "Es el uso estratégico de la cafeína dentro del turno."}, {"t": "Dejar las pantallas y el teléfono fuera de la cama.", "c": 0, "porque": "Es higiene del sueño: cuida la calidad del descanso previo."}, {"t": "Avisar al supervisor cuando el alerta decae.", "c": 1, "porque": "Decirlo durante el turno permite redistribuir posiciones antes de que ocurra un error."}, {"t": "Aplicar límites de horas de servicio y descanso, o un sistema de gestión de riesgos asociados a la fatiga (FRMS).", "c": 2, "porque": "Son las dos vías con que se regula la gestión de la fatiga; van más allá de la conducta individual."}, {"t": "Conversar con el colega cuando la sala se queda en silencio de madrugada.", "c": 1, "porque": "La interacción mantiene el alerta; el silencio de madrugada es una señal."}, {"t": "Cenar liviano y no tomar alcohol antes de dormir.", "c": 0, "porque": "Ambas son parte de la higiene del sueño; el alcohol adormece al principio y fragmenta el sueño después."}]}</script>
+      </div>
     </div>
   </section>
 
@@ -164,6 +197,9 @@
       </div>
       <p>El mejor desempeño se obtiene con cargas moderadas y estables. Los cambios bruscos, por ejemplo cuando la meteorología obliga a reordenar todas las llegadas, exigen más que una carga alta sostenida. Muchos controladores los viven como un desafío estimulante; conviene saber que también tienen un costo.</p>
 
+      <div class="interactivo" data-tipo="deslizador">
+        <script type="application/json">{"titulo": "Carga de trabajo y desempeño", "instruccion": "Mueva el control de un extremo al otro y observe qué pasa con el desempeño.", "etiqueta": "Carga de trabajo", "min": 0, "max": 100, "inicial": 50, "izquierda": "Subcarga", "derecha": "Sobrecarga", "curva": "campana", "ejeY": "Desempeño", "pico": 0.5, "rangos": [{"hasta": 18, "titulo": "Subcarga", "texto": "La demanda queda muy por debajo de la capacidad. Baja la vigilancia y se favorece la complacencia. Conviene mantenerse activo y decirlo: en la misma sala puede haber un colega sobrecargado.", "tono": "alerta"}, {"hasta": 38, "titulo": "Carga baja", "texto": "Todavía hay margen de sobra. Es el momento de anticipar: los períodos de baja carga sirven para preparar los de alta.", "tono": "aviso"}, {"hasta": 64, "titulo": "Carga moderada y estable", "texto": "Aquí se obtiene el mejor desempeño. Queda capacidad libre para lo inesperado.", "tono": "ok"}, {"hasta": 82, "titulo": "Carga alta", "texto": "Se trabaja cerca del límite. Toca priorizar las tareas esenciales para la seguridad y pedir ayuda o avisar al supervisor ahora, no después.", "tono": "aviso"}, {"hasta": 100, "titulo": "Sobrecarga", "texto": "La demanda supera la capacidad. El desempeño puede caer de forma abrupta, más de lo que sugiere una curva suave, y se generan estrés y fatiga. Lo que no es esencial se posterga o se elimina.", "tono": "alerta"}]}</script>
+      </div>
       <h3>Planificar, priorizar y distribuir</h3>
       <ul>
         <li><strong>Anticipar.</strong> Los períodos de baja carga sirven para preparar los de alta.</li>
@@ -171,6 +207,29 @@
         <li><strong>Distribuir.</strong> En una misma sala puede haber un controlador sobrecargado y otro subutilizado.</li>
         <li><strong>Respetar los relevos.</strong> Seguir en la posición cuando ya comenzó el descanso desordena la planificación y resta recuperación.</li>
       </ul>
+      <figure class="figura">
+        <svg viewBox="0 0 720 300" role="img" aria-label="Dos posiciones de control en una misma sala: una pantalla con muchos blancos y otra con uno solo; entre ambas, el supervisor y una flecha que indica distribuir la carga" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs><marker id="f48" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e58e26"/></marker></defs>
+          <rect x="0" y="0" width="720" height="300" rx="8" fill="#f4f6f8"/>
+          <circle cx="150" cy="150" r="80" fill="#0a3d62"/><circle cx="150" cy="150" r="54" fill="none" stroke="#82ccdd" stroke-width="1.5"/><circle cx="150" cy="150" r="28" fill="none" stroke="#82ccdd" stroke-width="1.5"/>
+          <circle cx="110" cy="115" r="5" fill="#e58e26"/><circle cx="135" cy="150" r="5" fill="#e58e26"/><circle cx="160" cy="105" r="5" fill="#e58e26"/><circle cx="185" cy="135" r="5" fill="#e58e26"/><circle cx="120" cy="185" r="5" fill="#e58e26"/><circle cx="165" cy="180" r="5" fill="#e58e26"/><circle cx="195" cy="170" r="5" fill="#e58e26"/><circle cx="150" cy="135" r="5" fill="#e58e26"/><circle cx="100" cy="150" r="5" fill="#e58e26"/><circle cx="175" cy="205" r="5" fill="#e58e26"/><circle cx="140" cy="95" r="5" fill="#e58e26"/>
+          <circle cx="570" cy="150" r="80" fill="#0a3d62"/><circle cx="570" cy="150" r="54" fill="none" stroke="#82ccdd" stroke-width="1.5"/><circle cx="570" cy="150" r="28" fill="none" stroke="#82ccdd" stroke-width="1.5"/>
+          <circle cx="595" cy="125" r="5" fill="#e58e26"/>
+          <text x="150" y="38" text-anchor="middle" font-size="16" font-weight="bold" fill="#c0392b">Sobrecargado</text>
+          <text x="150" y="58" text-anchor="middle" font-size="14" fill="#2c3e50">la demanda supera la capacidad</text>
+          <text x="570" y="38" text-anchor="middle" font-size="16" font-weight="bold" fill="#3c6382">Subutilizado</text>
+          <text x="570" y="58" text-anchor="middle" font-size="14" fill="#2c3e50">la demanda queda muy por debajo</text>
+          <text x="150" y="262" text-anchor="middle" font-size="15" fill="#2c3e50">Posición A</text>
+          <text x="570" y="262" text-anchor="middle" font-size="15" fill="#2c3e50">Posición B</text>
+          <circle cx="360" cy="96" r="14" fill="#3c6382"/>
+          <path d="M340,146 L349,114 L371,114 L380,146 z" fill="#3c6382"/>
+          <text x="360" y="170" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Supervisor</text>
+          <line x1="250" y1="206" x2="468" y2="206" stroke="#e58e26" stroke-width="4" marker-end="url(#f48)"/>
+          <text x="360" y="232" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c3e50">Distribuir la carga</text>
+          <text x="360" y="284" text-anchor="middle" font-size="14" fill="#2c3e50">Vigilar la carga total de la sala, no solo la de cada posición</text>
+        </svg>
+        <figcaption>Figura 4.8 · En una misma sala puede haber un controlador sobrecargado y otro subutilizado. Distribuir es tarea del supervisor y de cada controlador, que avisa de su propio estado.</figcaption>
+      </figure>
       <div class="callout aviso">
         <strong>Combinar y separar posiciones</strong>
         Unificar sectores o posiciones en períodos de poco tráfico es habitual, pero concentra la carga en una persona y reduce la verificación cruzada. Debe hacerse con criterios definidos, y con igual claridad sobre cuándo y cómo volver a separarlas antes de que el tráfico aumente.
@@ -184,6 +243,9 @@
         <li>reconocer los síntomas de sobrecarga y de subcarga en el equipo.</li>
       </ul>
       <p>Cuando delega una tarea, comunica qué hay que hacer y por qué, con qué estándar, cuándo, con qué prioridad, con qué recursos y quién responde. Delegar no lo libera de verificar que se haga bien y a tiempo.</p>
+      <div class="interactivo" data-tipo="explorar">
+        <script type="application/json">{"titulo": "Qué se comunica al delegar", "instruccion": "Revise cada elemento con un ejemplo: el supervisor encarga a un controlador coordinar una restricción con el sector vecino.", "puntos": [{"clave": "que", "titulo": "Qué y por qué", "texto": "La tarea y su motivo. Ejemplo: «coordina con el sector vecino la restricción de llegadas, porque la meteorología obliga a reordenarlas»."}, {"clave": "estandar", "titulo": "Con qué estándar", "texto": "Qué se considerará bien hecho. Ejemplo: que el sector vecino confirme que recibió y entendió la restricción."}, {"clave": "cuando", "titulo": "Cuándo", "texto": "El plazo. Ejemplo: antes de que entre la siguiente llegada."}, {"clave": "prioridad", "titulo": "Con qué prioridad", "texto": "Qué lugar ocupa frente a las demás tareas. Con saturación o presión de tiempo, primero lo esencial para la seguridad."}, {"clave": "recursos", "titulo": "Con qué recursos", "texto": "Con qué medios y apoyos, técnicos y humanos, cuenta quien recibe la tarea."}, {"clave": "quien", "titulo": "Quién responde", "texto": "Quién queda como responsable de la tarea, sin ambigüedad."}, {"clave": "verificar", "titulo": "Y después: verificar", "texto": "Delegar no libera al supervisor de comprobar que la tarea se haga bien y a tiempo."}]}</script>
+      </div>
       <p>Cada controlador tiene la misma obligación respecto de sí mismo, porque es el único con información completa sobre su estado: puede estar trabajando con su reserva sin que nadie lo note.</p>
 
       <h3>Buenas prácticas</h3>
@@ -226,6 +288,9 @@
       </div>
       <p>El modelo DECIDE del Módulo 2 es una forma de memorizar este proceso. Un modelo solo ayuda si se ha practicado hasta hacerlo propio: bajo presión no hay tiempo para recordarlo.</p>
 
+      <div class="interactivo" data-tipo="ordenar">
+        <script type="application/json">{"titulo": "El proceso de decisión, en orden", "instruccion": "Ordene los pasos desde el primero hasta el último.", "pasos": ["Identificar: delimitar el problema y su causa", "Generar más de una alternativa", "Evaluar las alternativas: ventajas, riesgos, recursos y tiempo", "Seleccionar la mejor alternativa disponible", "Implementar: ejecutar y coordinar", "Evaluar el resultado"], "cierre": "Correcto. Y si el resultado no es el esperado, el proceso vuelve al primer paso."}</script>
+      </div>
       <h3>Tipos de decisiones</h3>
       <table class="tabla-curso">
         <thead>
@@ -248,6 +313,25 @@
         <li><strong>Estrés y fatiga.</strong> El estrés resta confianza; la fatiga hace insistir en la opción elegida y descartar la información que la contradice.</li>
       </ul>
 
+      <figure class="figura">
+        <svg viewBox="0 0 720 300" role="img" aria-label="Cuatro factores que presionan sobre una decisión: información incompleta o errónea, presión de tiempo, percepción del riesgo, y estrés y fatiga" font-family="-apple-system, 'Segoe UI', Arial, sans-serif">
+          <defs><marker id="f49" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+          <rect x="0" y="0" width="720" height="300" rx="8" fill="#f4f6f8"/>
+          <rect x="16" y="22" width="236" height="64" rx="8" fill="#ffffff" stroke="#d6dde3" stroke-width="2"/><text x="134" y="49" text-anchor="middle" font-size="16" font-weight="bold" fill="#0a3d62">Información</text><text x="134" y="71" text-anchor="middle" font-size="14" fill="#2c3e50">incompleta o errónea</text>
+          <rect x="468" y="22" width="236" height="64" rx="8" fill="#ffffff" stroke="#d6dde3" stroke-width="2"/><text x="586" y="49" text-anchor="middle" font-size="16" font-weight="bold" fill="#0a3d62">Presión de tiempo</text><text x="586" y="71" text-anchor="middle" font-size="14" fill="#2c3e50">soluciones provisorias</text>
+          <rect x="16" y="214" width="236" height="64" rx="8" fill="#ffffff" stroke="#d6dde3" stroke-width="2"/><text x="134" y="241" text-anchor="middle" font-size="16" font-weight="bold" fill="#0a3d62">Percepción del riesgo</text><text x="134" y="263" text-anchor="middle" font-size="14" fill="#2c3e50">temor de no estar a la altura</text>
+          <rect x="468" y="214" width="236" height="64" rx="8" fill="#ffffff" stroke="#d6dde3" stroke-width="2"/><text x="586" y="241" text-anchor="middle" font-size="16" font-weight="bold" fill="#0a3d62">Estrés y fatiga</text><text x="586" y="263" text-anchor="middle" font-size="14" fill="#2c3e50">se insiste en lo ya elegido</text>
+          <rect x="290" y="112" width="140" height="76" rx="8" fill="#0a3d62"/>
+          <text x="360" y="157" text-anchor="middle" font-size="19" font-weight="bold" fill="#ffffff">Decisión</text>
+          <g stroke="#c0392b" stroke-width="3" marker-end="url(#f49)">
+            <line x1="240" y1="92" x2="286" y2="116"/>
+            <line x1="480" y1="92" x2="434" y2="116"/>
+            <line x1="240" y1="208" x2="286" y2="184"/>
+            <line x1="480" y1="208" x2="434" y2="184"/>
+          </g>
+        </svg>
+        <figcaption>Figura 4.9 · Cuatro condiciones que deterioran una decisión. La defensa común es prepararla antes: tener pensadas las respuestas a lo previsible.</figcaption>
+      </figure>
       <h3>Competencia y tiempo</h3>
       <table class="tabla-curso">
         <thead>
@@ -260,6 +344,9 @@
       </table>
       <p>De las dos variables, la competencia es la única que depende por completo de la persona.</p>
 
+      <div class="interactivo" data-tipo="matriz">
+        <script type="application/json">{"titulo": "Competencia y tiempo: cuatro situaciones", "instruccion": "Toque cada cruce para ver qué situación describe.", "ejeFilas": "Competencia", "ejeColumnas": "Tiempo disponible", "filas": ["Alta", "Baja"], "columnas": ["Suficiente", "Poco"], "zonas": [[0, 1], [1, 2]], "celdas": [["Más favorable", "Riesgo contenido"], ["Riesgo manejable", "Más peligrosa"]], "niveles": [{"nombre": "La situación más favorable", "texto": "Alta competencia y tiempo suficiente: se puede recorrer el proceso completo y discutir las alternativas con los colegas o el supervisor."}, {"nombre": "Riesgo contenido o manejable", "texto": "Con alta competencia y poco tiempo, la experiencia contiene el riesgo. Con baja competencia y tiempo suficiente, el riesgo es manejable si se pide ayuda."}, {"nombre": "La situación más peligrosa", "texto": "Baja competencia y poco tiempo. De las dos variables, la competencia es la única que depende por completo de la persona."}]}</script>
+      </div>
       <h3>Intuición y experiencia</h3>
       <p>Bajo presión de tiempo, los operadores expertos rara vez comparan alternativas: reconocen la situación y aplican la respuesta que les ha funcionado. Esa forma de decidir es legítima y eficaz cuando se apoya en experiencia real con situaciones similares. Lo que conviene evitar es la corazonada sin respaldo, y en ambos casos verificar el resultado.</p>
 
@@ -277,6 +364,9 @@
         </tbody>
       </table>
 
+      <div class="interactivo" data-tipo="tarjetas">
+        <script type="application/json">{"titulo": "¿Qué actitud hay detrás de la frase?", "instruccion": "Lea la frase, nombre la actitud y su corrección, y luego dé vuelta la tarjeta.", "tarjetas": [{"frente": "«A mí no me digan lo que tengo que hacer.»", "dorso": "Antiautoridad. Corrección: las normas existen por algo; si una es mala, se notifica."}, {"frente": "«Hay que hacer algo ya.»", "dorso": "Impulsividad. Corrección: primero pensar."}, {"frente": "«Eso a mí no me va a pasar.»", "dorso": "Invulnerabilidad. Corrección: me puede pasar a mí."}, {"frente": "«Yo puedo con esto.»", "dorso": "Exhibición. Corrección: correr riesgos para demostrar algo no es profesional."}, {"frente": "«Ya no hay nada que hacer.»", "dorso": "Resignación. Corrección: siempre queda algo que hacer, y lo que haga cuenta."}]}</script>
+      </div>
       <h3>Fallas frecuentes</h3>
       <ul>
         <li>Decidir sin haber entendido la situación.</li>
@@ -330,6 +420,9 @@
           <p><strong>Alternativas:</strong> antes del turno, una siesta y avisar al supervisor de la falta de sueño. Durante el turno, mantenerse activa en la subcarga, acordar de antemano con el compañero el criterio para separar los sectores y llamarlo en cuanto notó la primera señal. Pedir ayuda a tiempo es una decisión profesional.</p>
         </div>
       </details>
+      <div class="interactivo" data-tipo="escenario">
+        <script type="application/json">{"titulo": "Usted decide: las cuatro y media", "instruccion": "Recorra el caso en el lugar de la controladora y elija en cada punto.", "inicio": "n1", "nodos": {"n1": {"texto": "Ayer tuvo turno de tarde y durmió cuatro horas. Hoy le toca turno de noche. ¿Cómo se prepara?", "opciones": [{"t": "Tomar una siesta antes del turno y avisar al supervisor que llega con poco sueño", "ir": "n2", "nota": "Usted llega con algo más de reserva y el supervisor conoce su estado."}, {"t": "Tomar un café al comenzar el turno y no comentarlo: se siente bien", "ir": "n2", "nota": "La cafeína enmascara la somnolencia sin eliminarla, y nadie más sabe cómo llegó usted."}]}, "n2": {"texto": "A medianoche se combinan los dos sectores a su cargo y su compañero se va a descansar. Hay muy poco tráfico. ¿Qué hace usted antes de que él se vaya?", "opciones": [{"t": "Acordar con él en qué condiciones lo llamará para separar los sectores, y mantenerse en actividad durante la calma", "ir": "n3", "nota": "Combinar posiciones concentra la carga en una persona; queda claro cuándo y cómo volver a separarlas."}, {"t": "Nada especial: con tan poco tráfico no hará falta llamarlo", "ir": "n3b", "nota": "Siguen tres horas de subcarga, sin criterio definido para separar los sectores."}]}, "n3": {"texto": "Son las 04:30. Tras tres horas de tráfico mínimo y con la sala en silencio, entran casi juntos cuatro vuelos de carga. Uno pide desvío por meteorología y otro no responde al primer llamado. Nota que tarda en formarse la imagen del tráfico. Tiene acordado con su compañero cuándo llamarlo.", "opciones": [{"t": "Llamarlo ahora, como acordaron, y mientras llega atender primero lo esencial para la seguridad", "ir": "fb"}, {"t": "Manejarlo sin ayuda: son solo cuatro aviones", "ir": "fm"}]}, "n3b": {"texto": "Son las 04:30. Tras tres horas de tráfico mínimo y con la sala en silencio, entran casi juntos cuatro vuelos de carga. Uno pide desvío por meteorología y otro no responde al primer llamado. Nota que tarda en formarse la imagen del tráfico. No acordó nada con su compañero.", "opciones": [{"t": "Llamarlo de todos modos, en cuanto nota la primera señal", "ir": "fr"}, {"t": "Manejarlo sin ayuda: son solo cuatro aviones", "ir": "fm"}]}, "fb": {"texto": "Su compañero llega sabiendo qué esperar y los sectores se separan sin demora. Usted reconoció su propia señal de fatiga, la lentitud para formarse la imagen, y actuó antes de que la carga la superara. Pedir ayuda a tiempo es una decisión profesional.", "final": "bueno"}, "fr": {"texto": "La decisión es la correcta y la situación se controla, pero su compañero llega sin saber qué esperar y separar los sectores toma más tiempo del necesario. El criterio para volver a separar posiciones se define al combinarlas, no cuando el tráfico ya aumentó.", "final": "regular"}, "fm": {"texto": "Evaluó la carga por el número de aeronaves y no por su propio estado: deuda de sueño, franja de menor alerta y un salto brusco desde la subcarga, con dos imprevistos y los sectores combinados. Mientras resuelve el desvío, tarda en volver a llamar al vuelo que no respondió. Trabajó con su reserva sin que nadie lo supiera. Detrás de «son solo cuatro aviones» hay exhibición o invulnerabilidad.", "final": "malo"}}}</script>
+      </div>
     </div>
   </section>
 
@@ -362,6 +455,9 @@
         <p>¿Cuál es la corrección para la actitud de invulnerabilidad?</p>
         <details><summary>Ver respuesta</summary><p>Recordar que "me puede pasar a mí".</p></details>
       </div>
+    </div>
+    <div class="interactivo" data-tipo="quiz">
+      <script type="application/json">{"titulo": "Aplicación a situaciones", "instruccion": "Cinco situaciones de aplicación. La respuesta se muestra al elegir.", "preguntas": [{"p": "Un controlador entra a un turno de noche y quiere usar la cafeína para sostener el alerta. ¿Cuándo le conviene tomarla?", "opciones": ["Al comenzar el turno, para partir bien despierto", "Poco antes de la franja de menor alerta", "Al final del turno, justo antes de irse a dormir", "En cualquier momento, porque el efecto es el mismo"], "correcta": 1, "porque": "La lección propone usarla con estrategia: poco antes de la franja de menor alerta, no al comenzar, y evitarla si falta poco para ir a dormir."}, {"p": "Una controladora durmió poco varias noches seguidas y piensa «devolver» en sus días libres cada hora perdida. ¿Cómo se recupera la deuda de sueño?", "opciones": ["Sumando una a una todas las horas que se perdieron", "Con cafeína y actividad hasta que pase la somnolencia", "Con una o dos noches de sueño completo, no hora por hora", "Con una siesta breve de 20 a 30 minutos al día siguiente"], "correcta": 2, "porque": "La deuda de sueño se acumula, pero se recupera con una o dos noches de sueño completo. La cafeína y la actividad solo enmascaran la somnolencia."}, {"p": "Tras una hora tranquila, la meteorología obliga a reordenar de golpe todas las llegadas. ¿Qué dice la lección sobre un cambio así?", "opciones": ["Exige más que una carga alta que se mantiene estable", "Exige menos que una carga alta, porque dura poco", "No tiene costo si se vive como un desafío estimulante", "Solo afecta al controlador que tiene poca experiencia"], "correcta": 0, "porque": "Los cambios bruscos exigen más que una carga alta sostenida. Muchos los viven como un desafío, pero también tienen un costo."}, {"p": "Con el tiempo justo, un controlador experto reconoce una situación que ya ha resuelto antes y aplica de inmediato la respuesta que le ha funcionado, sin comparar alternativas. ¿Cómo se valora esa forma de decidir?", "opciones": ["Es una falla: siempre hay que comparar varias alternativas", "Es una corazonada, y las corazonadas hay que evitarlas", "Es impulsividad, que se corrige pensando antes de actuar", "Es legítima si hay experiencia real, y se verifica el resultado"], "correcta": 3, "porque": "Decidir por reconocimiento es legítimo y eficaz cuando se apoya en experiencia real con situaciones similares. Lo que se evita es la corazonada sin respaldo, y siempre se verifica el resultado."}, {"p": "Un controlador fatigado eligió una solución para un conflicto. Llega un dato nuevo que la contradice. Según la lección, ¿qué efecto de la fatiga debe vigilar en sí mismo?", "opciones": ["Cambiar de solución a cada momento sin terminar ninguna", "Insistir en la opción elegida y descartar ese dato", "Pedir demasiadas opiniones antes de volver a decidir", "Perder la confianza y dejar la decisión al supervisor"], "correcta": 1, "porque": "La fatiga hace insistir en la opción elegida y descartar la información que la contradice. Perder confianza es el efecto que la lección atribuye al estrés."}]}</script>
     </div>
   </section>
 
@@ -397,5 +493,6 @@
   <p>© 2026 ENAE — Factores Humanos para Controladores de Tránsito Aéreo · Módulo 4, parte 3</p>
 </footer>
 
+<script src="../assets/curso.js"></script>
 </body>
 </html>
