@@ -33,3 +33,15 @@ html {
   overflow-y: scroll;
   scrollbar-gutter: stable;
 }
+
+/* Al imprimir o guardar como PDF (informes, nóminas) no deben salir los
+   elementos flotantes del sitio: el chat de Rebecca ni el aviso de cookies.
+   !important porque el lanzador del chat fija su display en línea. */
+@media print {
+  #rebecca-launcher,
+  .woot-widget-holder,
+  .woot--bubble-holder,
+  .woot-widget-bubble {
+    display: none !important;
+  }
+}
