@@ -37,6 +37,13 @@ async function inChunks(ids: string[], run: (chunk: string[]) => any): Promise<a
   return out;
 }
 
+/**
+ * Al convocar a un alumno la fila nace como "absent" sin marcar. Mientras nadie
+ * pase lista (marked_at vacío) eso no es una ausencia: es "sin registro".
+ */
+const estadoAsistencia = (a: { status: string; marked_at?: string | null }) =>
+  a.status === "absent" && !a.marked_at ? "unmarked" : a.status;
+
 const likeExact = (s: string) => s.replace(/[\\%_]/g, (c) => `\\${c}`);
 
 export async function GET(request: Request) {
@@ -91,7 +98,7 @@ export async function GET(request: Request) {
     const [profiles, diplomas, attendance] = await Promise.all([
       inChunks(emails, (c) => supabaseAdmin.from("profiles").select("id, email, rut, folio_enae, role").in("email", c).order("id")),
       inChunks(regIds, (c) => supabaseAdmin.from("diplomas").select("id, registration_id, verification_code, student_name, course_title, course_code, final_score, status, issued_date").in("registration_id", c).order("id")),
-      inChunks(regIds, (c) => supabaseAdmin.from("class_attendance").select("id, registration_id, status, synchronous_classes(id, title, kind, status, starts_at, scheduled_at)").in("registration_id", c).order("id")),
+      inChunks(regIds, (c) => supabaseAdmin.from("class_attendance").select("id, registration_id, status, marked_at, synchronous_classes(id, title, kind, status, starts_at, scheduled_at)").in("registration_id", c).order("id")),
     ]);
     const profByEmail = new Map(profiles.map((p) => [String(p.email || "").toLowerCase(), p]));
     const dipByReg = new Map(diplomas.map((d) => [d.registration_id, d]));
@@ -101,7 +108,7 @@ export async function GET(request: Request) {
       const c = Array.isArray(a.synchronous_classes) ? a.synchronous_classes[0] : a.synchronous_classes;
       if (!c || c.status === "cancelled") continue;
       const list = classesByReg.get(a.registration_id) || [];
-      list.push({ id: c.id, title: c.title, kind: c.kind, date: c.starts_at || c.scheduled_at || null, status: a.status });
+      list.push({ id: c.id, title: c.title, kind: c.kind, date: c.starts_at || c.scheduled_at || null, status: estadoAsistencia(a) });
       classesByReg.set(a.registration_id, list);
     }
 

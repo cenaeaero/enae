@@ -107,6 +107,8 @@ export default function EmpresaView({ initial, onOpenAlumno }: { initial: string
     personas: new Set(shown.map((r) => norm(r.email))).size,
     inscripciones: shown.length,
     aprobados: shown.filter((r) => r.grade_status === "approved").length,
+    asistieron: shown.filter((r) => r.clases.some((c) => asistio(c.status))).length,
+    ausentes: shown.filter((r) => resultado(r).label === "No asistió").length,
     diplomas: shown.filter((r) => r.diploma).length,
     cursos: groups.length,
   }), [shown, groups]);
@@ -244,8 +246,8 @@ export default function EmpresaView({ initial, onOpenAlumno }: { initial: string
               <p className="text-right text-xs text-gray-500 shrink-0">Emitido el {fmtDate(new Date().toISOString())}</p>
             </header>
 
-            <div className="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
-              {[["Participantes", stats.personas], ["Inscripciones", stats.inscripciones], ["Cursos", stats.cursos], ["Aprobados", stats.aprobados], ["Diplomas emitidos", stats.diplomas]].map(([label, value]) => (
+            <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 print:grid-cols-7 gap-2 text-center">
+              {[["Inscritos", stats.inscripciones], ["Asistieron", stats.asistieron], ["No asistieron", stats.ausentes], ["Aprobados", stats.aprobados], ["Diplomas emitidos", stats.diplomas], ["Personas distintas", stats.personas], ["Cursos", stats.cursos]].map(([label, value]) => (
                 <div key={label} className="border border-gray-200 rounded-lg px-2 py-2.5">
                   <p className="text-xl font-bold text-[#003366]">{value}</p>
                   <p className="text-[11px] text-gray-500">{label}</p>
@@ -345,7 +347,7 @@ export default function EmpresaView({ initial, onOpenAlumno }: { initial: string
 
             {groups.some((g) => g.clases.length > 0) && (
               <p className="text-[11px] text-gray-500 mt-4">
-                Asistencia a sesiones: ✓ presente · ✓* atrasado · J justificado · ✗ ausente · «·» no convocado.
+                Asistencia a sesiones: ✓ presente · ✓* atrasado · J justificado · ✗ ausente · s/r no se pasó lista · «·» no convocado.
               </p>
             )}
           </article>

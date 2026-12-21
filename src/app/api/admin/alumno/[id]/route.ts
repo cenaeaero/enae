@@ -164,7 +164,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   if (regIds.length > 0) {
     const { data: att } = await supabaseAdmin
       .from("class_attendance")
-      .select("registration_id, status, notes, synchronous_classes(title, kind, starts_at, scheduled_at)")
+      .select("registration_id, status, marked_at, notes, synchronous_classes(title, kind, starts_at, scheduled_at)")
       .in("registration_id", regIds);
     attendance = att || [];
     const { data: tries } = await supabaseAdmin

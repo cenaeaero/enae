@@ -73,7 +73,7 @@ export default function AlumnoView({ alumnoId, onSelect }: { alumnoId: string | 
     return dossier.registrations.map((r) => {
       const clases = (dossier.attendance || [])
         .filter((a) => a.registration_id === r.id)
-        .map((a) => { const c = Array.isArray(a.synchronous_classes) ? a.synchronous_classes[0] : a.synchronous_classes; return { title: c?.title || "Clase", date: c?.starts_at || c?.scheduled_at || null, status: a.status as string }; })
+        .map((a) => { const c = Array.isArray(a.synchronous_classes) ? a.synchronous_classes[0] : a.synchronous_classes; return { title: c?.title || "Clase", date: c?.starts_at || c?.scheduled_at || null, status: (a.status === "absent" && !a.marked_at ? "unmarked" : a.status) as string }; })
         .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
       const diploma = dossier.diplomas.find((d) => d.registration_id === r.id) || null;
       const fechas = clases.map((c) => c.date).filter(Boolean);
@@ -185,7 +185,7 @@ export default function AlumnoView({ alumnoId, onSelect }: { alumnoId: string | 
           {historial.length === 0 && <p className="text-sm text-gray-500">Este alumno no tiene inscripciones.</p>}
           <ol className="space-y-3">
             {historial.map(({ r, clases, diploma, inicio, termino, dgac, practicas }) => {
-              const res = resultado(r);
+              const res = resultado({ ...r, clases });
               const evaluadas = practicas.filter((a) => a.evaluation?.status === "completed");
               return (
                 <li key={r.id} className="border border-gray-200 rounded-lg p-4 break-inside-avoid">
