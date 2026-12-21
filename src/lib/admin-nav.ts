@@ -19,6 +19,7 @@ export type NavItem = {
 export type NavSection = { id: string; label: string; items: NavItem[] };
 
 const I = {
+  academico: { href: "/admin/academico", label: "Área académica", icon: "🏛️" },
   bandeja: { href: "/admin/bandeja", label: "Bandeja de trabajo", icon: "📥", counter: "registros_pendientes", unit: "por revisar" },
   alumnos: { href: "/admin/registros", label: "Alumnos", icon: "📋", counter: "inscripciones_activas", unit: "activos" },
   inscripcion: { href: "/admin/inscripcion", label: "Inscripción manual", icon: "✏️" },
@@ -66,6 +67,7 @@ export const NAV_SECTIONS: NavSection[] = [
   },
   {
     id: "alumnos", label: "Alumnos y empresas", items: [
+      I.academico,
       I.alumnos,
       { href: "/admin/empresas", label: "Empresas", icon: "🏢", counter: "empresas", unit: "empresas" },
       { href: "/admin/supervisores", label: "Supervisores", icon: "🧑‍💼", counter: "supervisores", unit: "supervisores" },
@@ -97,7 +99,7 @@ export const NAV_SECTIONS: NavSection[] = [
 ];
 
 /** Accesos de uso diario, primera fila de la portada. */
-export const HOME_ITEMS: NavItem[] = [I.bandeja, I.alumnos, I.bitacora, I.inscripcion, I.pagos, I.cursos, I.clases, I.informe, I.diplomas, I.mensajes];
+export const HOME_ITEMS: NavItem[] = [I.bandeja, I.academico, I.alumnos, I.bitacora, I.inscripcion, I.pagos, I.cursos, I.clases, I.informe, I.diplomas, I.mensajes];
 
 /** Sección y página a las que pertenece una ruta (la coincidencia más larga gana). */
 export function locate(pathname: string): { section: NavSection; item: NavItem } | null {
