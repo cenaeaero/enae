@@ -33,7 +33,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const { data: regs } = await supabaseAdmin
     .from("registrations")
     .select(
-      "id, course_id, session_id, status, delivery_mode, organization, company, company_id, folio_enae, final_score, grade_status, is_alumni, alumni_at, theoretical_start, practical_end, instruction_city, created_at, completed_at, courses(title, code, area, area_slug, modality, duration), sessions(dates, location, modality, fee)"
+      "id, course_id, session_id, status, delivery_mode, organization, company, company_id, folio_enae, final_score, grade_status, is_alumni, alumni_at, theoretical_start, practical_end, instruction_city, created_at, completed_at, courses(title, code, area, area_slug, modality, duration, has_dgac_certificate), sessions(dates, location, modality, fee)"
     )
     .eq("email", profile.email)
     .order("created_at", { ascending: false });
@@ -55,7 +55,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   // 4) Diplomas emitidos
   const { data: diplomas } = await supabaseAdmin
     .from("diplomas")
-    .select("id, registration_id, verification_code, final_score, status, issued_date, course_title, course_code")
+    .select("id, registration_id, verification_code, student_name, final_score, status, issued_date, course_title, course_code")
     .in("registration_id", regIds.length > 0 ? regIds : ["00000000-0000-0000-0000-000000000000"]);
 
   // 5) Billing cases vinculados (cotizaciones + facturas)
@@ -164,7 +164,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   if (regIds.length > 0) {
     const { data: att } = await supabaseAdmin
       .from("class_attendance")
-      .select("registration_id, status, notes, synchronous_classes(title, starts_at, scheduled_at)")
+      .select("registration_id, status, notes, synchronous_classes(title, kind, starts_at, scheduled_at)")
       .in("registration_id", regIds);
     attendance = att || [];
     const { data: tries } = await supabaseAdmin
