@@ -27,10 +27,20 @@ export const norm = (s: unknown) => String(s ?? "").toLowerCase().normalize("NFD
 
 export const nota = (n: number | null | undefined) => (n == null ? "—" : `${Math.round(Number(n) * 10) / 10}%`.replace(".", ","));
 
-export function resultado(r: { grade_status?: string | null; status: string }): { label: string; cls: string } {
+type ClaseAsistencia = { date: string | null; status: string };
+
+export function resultado(r: { grade_status?: string | null; status: string; clases?: ClaseAsistencia[] }): { label: string; cls: string } {
   if (r.grade_status === "approved") return { label: "Aprobado", cls: "bg-green-100 text-green-800" };
   if (r.grade_status === "failed") return { label: "Reprobado", cls: "bg-red-100 text-red-700" };
   if (r.status === "completed") return { label: "Completado", cls: "bg-green-100 text-green-800" };
+  // Inscripción aún "confirmada" pero todas sus sesiones ya pasaron: el curso
+  // terminó para este alumno, así que no corresponde mostrarlo "en curso".
+  const clases = r.clases || [];
+  if (r.status === "confirmed" && clases.length > 0 && clases.every((c) => c.date && new Date(c.date).getTime() < Date.now())) {
+    const conLista = clases.filter((c) => c.status !== "unmarked");
+    if (conLista.length > 0 && !conLista.some((c) => asistio(c.status))) return { label: "No asistió", cls: "bg-red-100 text-red-700" };
+    return { label: "No finalizó", cls: "bg-amber-100 text-amber-800" };
+  }
   if (r.status === "confirmed") return { label: "En curso", cls: "bg-blue-100 text-blue-800" };
   if (r.status === "pending") return { label: "Pendiente", cls: "bg-yellow-100 text-yellow-800" };
   if (r.status === "rejected") return { label: "Rechazado", cls: "bg-gray-100 text-gray-600" };
@@ -43,8 +53,11 @@ export const ASISTENCIA: Record<string, { mark: string; label: string; cls: stri
   late: { mark: "✓*", label: "Atrasado", cls: "text-amber-700" },
   excused: { mark: "J", label: "Justificado", cls: "text-gray-600" },
   absent: { mark: "✗", label: "Ausente", cls: "text-red-600" },
+  unmarked: { mark: "s/r", label: "Sin registro de asistencia", cls: "text-gray-400 font-normal" },
 };
-export const asistio = (status: string) => status === "present" || status === "late";
+export function asistio(status: string) {
+  return status === "present" || status === "late";
+}
 
 export function saveBlob(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
