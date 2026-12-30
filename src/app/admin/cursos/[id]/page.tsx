@@ -3,6 +3,7 @@
 import { use, useEffect, useState, useCallback } from "react";
 import { areas } from "@/data/courses";
 import Link from "next/link";
+import CourseDeadlineBulk from "@/components/CourseDeadlineBulk";
 import { supabase } from "@/lib/supabase";
 import {
   getCourse,
@@ -687,6 +688,7 @@ export default function EditCoursePage({
               {!hasAccessDaysCol && (
                 <p className="text-xs text-amber-800 mt-1">No disponible: falta ejecutar supabase/migration_plazo_curso.sql en Supabase.</p>
               )}
+              {hasAccessDaysCol && <CourseDeadlineBulk courseId={id} />}
             </div>
             <div className="sm:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-1">
