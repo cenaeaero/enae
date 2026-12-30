@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   type PracticeClass, type Shift, SHIFTS, SHIFT_LABEL, LEVEL_STYLE, checkAvailability,
+  isActivity, activityHours,
 } from "@/lib/practice-calendar";
 
 type Opt = { email: string; name: string };
@@ -37,6 +38,15 @@ const shiftChip: Record<Shift, string> = {
   tarde: "bg-indigo-100 text-indigo-900 border-indigo-200",
 };
 
+const activityChip = "bg-emerald-100 text-emerald-900 border-emerald-300";
+
+function shortDate(s: string) {
+  const [, m, d] = s.split("-");
+  return `${d}/${m}`;
+}
+
+const OTHER_PLACE = "__otro__";
+
 export default function CalendarioPracticasPage() {
   const today = isoOf(new Date());
   const [year, setYear] = useState(() => new Date().getFullYear());
@@ -55,6 +65,64 @@ export default function CalendarioPracticasPage() {
   const [vShift, setVShift] = useState<Shift>("manana");
   const [vInstructor, setVInstructor] = useState("");
   const [vSite, setVSite] = useState("");
+
+  // Registro de una clase teórica (u otra actividad que ocupa el calendario)
+  const [reload, setReload] = useState(0);
+  const [showForm, setShowForm] = useState(false);
+  const [aTitle, setATitle] = useState("");
+  const [aFrom, setAFrom] = useState(today);
+  const [aTo, setATo] = useState(today);
+  const [aStart, setAStart] = useState("08:30");
+  const [aEnd, setAEnd] = useState("17:30");
+  const [aWeekends, setAWeekends] = useState(false);
+  const [aInstructor, setAInstructor] = useState("");
+  const [aSite, setASite] = useState("");
+  const [aPlace, setAPlace] = useState("");
+  const [aNotes, setANotes] = useState("");
+  const [aSaving, setASaving] = useState(false);
+  const [aError, setAError] = useState("");
+
+  function openForm() {
+    setAFrom(selected); setATo(selected); setAError(""); setShowForm(true);
+  }
+
+  async function saveActivity() {
+    if (!aTitle.trim()) { setAError("Indica el nombre del curso o actividad."); return; }
+    setASaving(true); setAError("");
+    try {
+      const res = await fetch("/api/admin/calendario-actividades", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: aTitle, date_from: aFrom, date_to: aTo || aFrom,
+          start_time: aStart || null, end_time: aEnd || null, include_weekends: aWeekends,
+          instructor_email: aInstructor || null,
+          practice_site_id: aSite && aSite !== OTHER_PLACE ? aSite : null,
+          location_name: aSite === OTHER_PLACE ? aPlace : null,
+          notes: aNotes,
+        }),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok || !d.success) throw new Error(d.error || "No se pudo guardar");
+      const [y, m] = aFrom.split("-").map(Number);
+      setYear(y); setMonth(m - 1); setSelected(aFrom); setVDate(aFrom);
+      setShowForm(false); setATitle(""); setANotes("");
+      setReload((n) => n + 1);
+    } catch (e) {
+      setAError(e instanceof Error ? e.message : "No se pudo guardar");
+    }
+    setASaving(false);
+  }
+
+  async function deleteActivity(c: PracticeClass) {
+    const rango = c.date_from && c.date_to && c.date_from !== c.date_to
+      ? ` Se quita de todos sus días (${shortDate(c.date_from)} al ${shortDate(c.date_to)}).` : "";
+    if (!confirm(`¿Eliminar «${c.title}» del calendario?${rango}`)) return;
+    const res = await fetch(`/api/admin/calendario-actividades?id=${c.activity_id}`, { method: "DELETE" });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok || !d.success) { alert("Error: " + (d.error || res.statusText)); return; }
+    setReload((n) => n + 1);
+  }
 
   // ?fecha=YYYY-MM-DD abre el calendario en ese día (enlace desde "Programar clase")
   useEffect(() => {
@@ -87,7 +155,7 @@ export default function CalendarioPracticasPage() {
       })
       .catch(() => { if (alive) { setError("No se pudo cargar el calendario"); setLoading(false); } });
     return () => { alive = false; };
-  }, [from, to]);
+  }, [from, to, reload]);
 
   const visible = useMemo(() => classes.filter((c) =>
     (!fInstructor || c.instructor_email === fInstructor) && (!fSite || c.site_id === fSite)), [classes, fInstructor, fSite]);
@@ -129,6 +197,8 @@ export default function CalendarioPracticasPage() {
   const monthPrefix = iso(year, month, 1).slice(0, 7);
   const monthClasses = visible.filter((c) => c.date.startsWith(monthPrefix));
   const monthStudents = monthClasses.reduce((n, c) => n + c.count, 0);
+  const monthPractices = monthClasses.filter((c) => !isActivity(c)).length;
+  const monthTheory = new Set(monthClasses.filter(isActivity).map((c) => c.activity_id)).size;
   const busyDays = new Set(monthClasses.map((c) => c.date)).size;
   const dayList = byDate[selected] || [];
   const agendaDays = Object.keys(byDate).filter((d) => d.startsWith(monthPrefix)).sort();
@@ -139,15 +209,98 @@ export default function CalendarioPracticasPage() {
     <div className="max-w-[1600px] mx-auto">
       <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
         <div>
-          <h1 className="text-2xl font-bold text-[#003366]">Calendario de prácticas</h1>
+          <h1 className="text-2xl font-bold text-[#003366]">Calendario de actividades</h1>
           <p className="text-sm text-gray-500 mt-1">
-            Clases prácticas programadas por día y turno. Mañana: inicio antes de las 13:00 · Tarde: desde las 13:00.
+            Clases prácticas y clases teóricas por día y turno. Mañana: inicio antes de las 13:00 · Tarde: desde las 13:00.
           </p>
         </div>
-        <Link href="/admin/instructores" className="text-sm bg-[#0072CE] hover:bg-[#005fa3] text-white font-semibold px-4 py-2 rounded">
-          Programar clases →
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => (showForm ? setShowForm(false) : openForm())}
+            className="text-sm border border-emerald-600 text-emerald-700 hover:bg-emerald-50 font-semibold px-4 py-2 rounded">
+            {showForm ? "Cerrar" : "＋ Registrar clase teórica"}
+          </button>
+          <Link href="/admin/instructores" className="text-sm bg-[#0072CE] hover:bg-[#005fa3] text-white font-semibold px-4 py-2 rounded">
+            Programar clases prácticas →
+          </Link>
+        </div>
       </div>
+
+      {/* Registrar clase teórica */}
+      {showForm && (
+        <div className="bg-white border border-emerald-200 rounded-lg p-4 mb-5">
+          <h2 className="font-semibold text-emerald-800 text-sm">Registrar clase teórica</h2>
+          <p className="text-xs text-gray-500 mt-0.5 mb-3">
+            Deja en el calendario un curso teórico (u otra actividad) sin asignar alumno por alumno. Ocupa al instructor
+            y al lugar en los turnos que cubre el horario, así que se avisa el choque al programar prácticas.
+          </p>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="col-span-2">
+              <label className="block text-xs text-gray-500 mb-1">Curso o actividad *</label>
+              <input value={aTitle} onChange={(e) => setATitle(e.target.value)} placeholder="Ej. Operador RPAS — teórico"
+                className={`${inputCls} w-full`} />
+            </div>
+            <div>
+              <label className="block text-xs text-gray-500 mb-1">Desde *</label>
+              <input type="date" value={aFrom}
+                onChange={(e) => { setAFrom(e.target.value); if (!aTo || aTo < e.target.value) setATo(e.target.value); }}
+                className={`${inputCls} w-full`} />
+            </div>
+            <div>
+              <label className="block text-xs text-gray-500 mb-1">Hasta</label>
+              <input type="date" value={aTo} min={aFrom} onChange={(e) => setATo(e.target.value)} className={`${inputCls} w-full`} />
+            </div>
+            <div>
+              <label className="block text-xs text-gray-500 mb-1">Hora de inicio</label>
+              <input type="time" value={aStart} onChange={(e) => setAStart(e.target.value)} className={`${inputCls} w-full`} />
+            </div>
+            <div>
+              <label className="block text-xs text-gray-500 mb-1">Hora de término</label>
+              <input type="time" value={aEnd} onChange={(e) => setAEnd(e.target.value)} className={`${inputCls} w-full`} />
+            </div>
+            <div>
+              <label className="block text-xs text-gray-500 mb-1">Instructor</label>
+              <select value={aInstructor} onChange={(e) => setAInstructor(e.target.value)} className={`${inputCls} w-full`}>
+                <option value="">— Sin definir —</option>
+                {instructors.map((i) => <option key={i.email} value={i.email}>{i.name}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs text-gray-500 mb-1">Lugar</label>
+              <select value={aSite} onChange={(e) => setASite(e.target.value)} className={`${inputCls} w-full`}>
+                <option value="">— Sin definir —</option>
+                {sites.map((s) => <option key={s.id} value={s.id}>{s.name}{s.city ? ` · ${s.city}` : ""}</option>)}
+                <option value={OTHER_PLACE}>Otro (escribir)…</option>
+              </select>
+            </div>
+            {aSite === OTHER_PLACE && (
+              <div className="col-span-2">
+                <label className="block text-xs text-gray-500 mb-1">Nombre del lugar</label>
+                <input value={aPlace} onChange={(e) => setAPlace(e.target.value)} placeholder="Ej. Sala de clases ENAE"
+                  className={`${inputCls} w-full`} />
+              </div>
+            )}
+            <div className="col-span-2">
+              <label className="block text-xs text-gray-500 mb-1">Notas</label>
+              <input value={aNotes} onChange={(e) => setANotes(e.target.value)} placeholder="Opcional" className={`${inputCls} w-full`} />
+            </div>
+          </div>
+          {aTo > aFrom && (
+            <label className="flex items-center gap-2 text-xs text-gray-600 mt-3">
+              <input type="checkbox" checked={aWeekends} onChange={(e) => setAWeekends(e.target.checked)} />
+              Incluir sábados y domingos del rango
+            </label>
+          )}
+          <p className="text-xs text-gray-400 mt-2">Sin horas, la actividad ocupa el día completo.</p>
+          {aError && <p className="text-sm text-red-600 mt-2">{aError}</p>}
+          <div className="flex gap-2 mt-3">
+            <button type="button" disabled={aSaving} onClick={saveActivity}
+              className="text-sm bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded disabled:opacity-50">
+              {aSaving ? "Guardando…" : "Guardar en el calendario"}
+            </button>
+            <button type="button" onClick={() => setShowForm(false)} className="text-sm text-gray-500 hover:underline px-2">Cancelar</button>
+          </div>
+        </div>
+      )}
 
       {/* Verificador */}
       <div className="bg-white border border-gray-200 rounded-lg p-4 mb-5">
@@ -220,12 +373,14 @@ export default function CalendarioPracticasPage() {
             </div>
           </div>
           <div className="px-4 py-2 border-b border-gray-100 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500">
-            <span><b className="text-gray-800">{monthClasses.length}</b> clase{monthClasses.length !== 1 ? "s" : ""}</span>
+            <span><b className="text-gray-800">{monthPractices}</b> clase{monthPractices !== 1 ? "s" : ""} práctica{monthPractices !== 1 ? "s" : ""}</span>
+            {monthTheory > 0 && <span><b className="text-gray-800">{monthTheory}</b> clase{monthTheory !== 1 ? "s" : ""} teórica{monthTheory !== 1 ? "s" : ""}</span>}
             <span><b className="text-gray-800">{monthStudents}</b> alumno{monthStudents !== 1 ? "s" : ""}</span>
-            <span><b className="text-gray-800">{busyDays}</b> día{busyDays !== 1 ? "s" : ""} con práctica</span>
+            <span><b className="text-gray-800">{busyDays}</b> día{busyDays !== 1 ? "s" : ""} con actividad</span>
             <span className="flex items-center gap-1 ml-auto"><i className={`inline-block w-3 h-3 rounded border ${shiftChip.manana}`} /> Mañana</span>
             <span className="flex items-center gap-1"><i className={`inline-block w-3 h-3 rounded border ${shiftChip.tarde}`} /> Tarde</span>
             <span className="flex items-center gap-1"><i className="inline-block w-3 h-3 rounded border bg-gray-200 border-gray-300" /> Día completo (sin hora)</span>
+            <span className="flex items-center gap-1"><i className={`inline-block w-3 h-3 rounded border ${activityChip}`} /> Clase teórica</span>
           </div>
 
           {/* Grilla mensual (pantallas medianas y grandes) */}
@@ -256,7 +411,12 @@ export default function CalendarioPracticasPage() {
                       )}
                     </div>
                     <div className="space-y-1">
-                      {list.slice(0, 3).map((c) => (
+                      {list.slice(0, 3).map((c) => isActivity(c) ? (
+                        <div key={c.key} className={`text-[10px] leading-tight border rounded px-1 py-0.5 ${activityChip}`}>
+                          <span className="font-semibold">{activityHours(c)}</span>
+                          <span className="block truncate">📘 {c.title}</span>
+                        </div>
+                      ) : (
                         <div key={c.key} className={`text-[10px] leading-tight border rounded px-1 py-0.5 ${c.start_time ? shiftChip[c.shifts[0]] : "bg-gray-200 text-gray-800 border-gray-300"} ${c.completed ? "opacity-60" : ""}`}>
                           <span className="font-semibold">{c.start_time || "Día"}</span> · {c.courses[0] || "Curso"} · {c.count} al.
                           <span className="block truncate">{c.instructor_name.split(" ")[0]}{c.location ? ` · ${c.location}` : ""}</span>
@@ -272,11 +432,15 @@ export default function CalendarioPracticasPage() {
 
           {/* Agenda (móvil) */}
           <div className="md:hidden divide-y divide-gray-100">
-            {agendaDays.length === 0 && <p className="px-4 py-6 text-sm text-gray-400 text-center">Sin clases prácticas este mes.</p>}
+            {agendaDays.length === 0 && <p className="px-4 py-6 text-sm text-gray-400 text-center">Sin actividades este mes.</p>}
             {agendaDays.map((date) => (
               <button key={date} onClick={() => pick(date)} className={`w-full text-left px-4 py-3 ${date === selected ? "bg-blue-50" : ""}`}>
                 <p className="text-sm font-semibold text-[#003366] first-letter:uppercase">{longDate(date)}</p>
-                {byDate[date].map((c) => (
+                {byDate[date].map((c) => isActivity(c) ? (
+                  <p key={c.key} className="text-xs text-emerald-800 mt-0.5">
+                    📘 {activityHours(c)} · {c.title}{c.instructor_name ? ` · ${c.instructor_name}` : ""}
+                  </p>
+                ) : (
                   <p key={c.key} className="text-xs text-gray-600 mt-0.5">
                     {c.start_time || "Día completo"} · {c.courses.join(", ") || "Curso"} · {c.instructor_name} · {c.count} al.
                   </p>
@@ -291,7 +455,7 @@ export default function CalendarioPracticasPage() {
           <div className="px-4 py-3 border-b border-gray-100">
             <h2 className="font-semibold text-[#003366] text-sm first-letter:uppercase">{longDate(selected)}</h2>
             <p className="text-xs text-gray-500 mt-0.5">
-              {dayList.length === 0 ? "Día libre: sin clases prácticas." : `${dayList.length} clase${dayList.length !== 1 ? "s" : ""} · ${dayList.reduce((n, c) => n + c.count, 0)} alumnos`}
+              {dayList.length === 0 ? "Día libre: sin actividades." : `${dayList.length} actividad${dayList.length !== 1 ? "es" : ""} · ${dayList.reduce((n, c) => n + c.count, 0)} alumnos en práctica`}
             </p>
           </div>
           <div className="p-4 space-y-4">
@@ -302,14 +466,30 @@ export default function CalendarioPracticasPage() {
                   <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500 mb-1.5 flex items-center justify-between">
                     {SHIFT_LABEL[s]}
                     <span className={`normal-case font-medium px-1.5 py-0.5 rounded ${list.length ? "bg-amber-100 text-amber-800" : "bg-green-100 text-green-800"}`}>
-                      {list.length ? `${list.length} clase${list.length !== 1 ? "s" : ""}` : "Libre"}
+                      {list.length ? `${list.length} actividad${list.length !== 1 ? "es" : ""}` : "Libre"}
                     </span>
                   </p>
                   {list.length === 0 ? (
                     <p className="text-xs text-gray-400">Sin clases en este turno.</p>
                   ) : (
                     <div className="space-y-2">
-                      {list.map((c) => (
+                      {list.map((c) => isActivity(c) ? (
+                        <div key={c.key} className={`border rounded p-2.5 text-xs ${activityChip}`}>
+                          <p className="font-semibold text-sm">📘 {c.title}</p>
+                          <p className="mt-0.5">
+                            🕘 {activityHours(c)}{c.start_time ? " hrs" : ""} · {c.activity_kind === "otro" ? "Actividad" : "Clase teórica"}
+                          </p>
+                          {c.date_from && c.date_to && c.date_from !== c.date_to && (
+                            <p>🗓️ Del {shortDate(c.date_from)} al {shortDate(c.date_to)}</p>
+                          )}
+                          <p>🧑‍🏫 {c.instructor_name || "Instructor sin definir"}</p>
+                          <p>📍 {c.location || "Lugar sin definir"}{c.city ? ` · ${c.city}` : ""}</p>
+                          {c.notes && <p className="mt-1 opacity-80">{c.notes}</p>}
+                          <button type="button" onClick={() => deleteActivity(c)} className="mt-1.5 text-[11px] text-red-700 hover:underline">
+                            Eliminar del calendario
+                          </button>
+                        </div>
+                      ) : (
                         <div key={c.key} className={`border rounded p-2.5 text-xs ${c.start_time ? shiftChip[s] : "bg-gray-100 border-gray-300 text-gray-800"}`}>
                           <p className="font-semibold text-sm">
                             {c.start_time ? `${c.start_time} hrs` : "Sin hora (ocupa el día completo)"} · {c.courses.join(", ") || "Curso"}
