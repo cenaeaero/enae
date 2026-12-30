@@ -1,12 +1,20 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-service";
 import { requireInstructor } from "@/lib/auth-instructor";
-import { type PracticeClass, classKey, locationKey, normTime, shiftsOf } from "@/lib/practice-calendar";
+import { type PracticeClass, classKey, locationKey, normTime, shiftsOf, shiftsOfRange } from "@/lib/practice-calendar";
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
+type ActivityRow = {
+  id: string; title: string; kind: string; date_from: string; date_to: string;
+  include_weekends: boolean; start_time: string | null; end_time: string | null;
+  instructor_email: string | null; practice_site_id: string | null;
+  location_name: string | null; notes: string | null;
+};
+
 // GET ?from=YYYY-MM-DD&to=YYYY-MM-DD -> clases prácticas programadas en el rango,
-// agrupadas por instructor + fecha + hora + lugar. Lo usan el calendario del admin
+// agrupadas por instructor + fecha + hora + lugar, más las actividades del
+// calendario (clases teóricas u otros bloqueos) que caen en esos días. Lo usan el calendario del admin
 // y el aviso de choques al programar una clase (admin e instructor).
 // Los instructores no reciben nombres de alumnos, solo la ocupación.
 export async function GET(request: Request) {
@@ -81,7 +89,55 @@ export async function GET(request: Request) {
     if (r.status !== "completed") g.completed = false;
   }
 
-  const classes = Array.from(groups.values()).sort((a, b) =>
+  // Actividades del calendario (clase teórica u otro bloqueo): una entrada por
+  // día del rango. Si la migración no está aplicada, la consulta falla y se omiten.
+  const { data: acts } = await supabaseAdmin
+    .from("calendar_activities")
+    .select("*")
+    .lte("date_from", to)
+    .gte("date_to", from);
+  const activities: PracticeClass[] = [];
+  for (const a of (acts || []) as ActivityRow[]) {
+    const email = (a.instructor_email || "").toLowerCase();
+    const siteId: string | null = a.practice_site_id || null;
+    const site = siteId ? siteOf[siteId] : null;
+    const start = normTime(a.start_time);
+    const end = normTime(a.end_time);
+    const multi = a.date_from !== a.date_to;
+    const last = a.date_to < to ? a.date_to : to;
+    const d = new Date(`${a.date_from > from ? a.date_from : from}T00:00:00Z`);
+    for (; d.toISOString().slice(0, 10) <= last; d.setUTCDate(d.getUTCDate() + 1)) {
+      const wd = d.getUTCDay();
+      if (multi && !a.include_weekends && (wd === 0 || wd === 6)) continue;
+      const date = d.toISOString().slice(0, 10);
+      activities.push({
+        key: `act:${a.id}:${date}`,
+        date,
+        start_time: start,
+        shifts: shiftsOfRange(start, end),
+        instructor_email: email,
+        instructor_name: email ? nameOf[email] || email : "",
+        site_id: siteId,
+        location: site?.name || a.location_name || null,
+        city: site?.city || null,
+        capacity: site?.capacity_students ?? null,
+        courses: [a.title],
+        assignment_ids: [],
+        students: [],
+        count: 0,
+        completed: false,
+        activity_id: a.id,
+        activity_kind: a.kind === "otro" ? "otro" : "teorico",
+        title: a.title,
+        end_time: end,
+        notes: auth.isAdmin ? a.notes || null : null,
+        date_from: a.date_from,
+        date_to: a.date_to,
+      });
+    }
+  }
+
+  const classes = [...Array.from(groups.values()), ...activities].sort((a, b) =>
     a.date.localeCompare(b.date) || (a.start_time || "").localeCompare(b.start_time || ""));
 
   return NextResponse.json({

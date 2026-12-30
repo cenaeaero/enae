@@ -29,6 +29,18 @@ export function shiftsOf(t: string | null | undefined): Shift[] {
   return s ? [s] : [...SHIFTS];
 }
 
+// Turnos que ocupa una actividad con hora de inicio y término (p. ej. un curso
+// teórico de 08:30 a 17:30 ocupa ambos). Sin horas = día completo.
+export function shiftsOfRange(start: string | null | undefined, end: string | null | undefined): Shift[] {
+  const s = normTime(start);
+  const e = normTime(end);
+  if (!s && !e) return [...SHIFTS];
+  const out: Shift[] = [];
+  if (!s || s < SHIFT_CUTOFF) out.push("manana");
+  if (e ? e > SHIFT_CUTOFF : !s || s >= SHIFT_CUTOFF) out.push("tarde");
+  return out.length ? out : [...SHIFTS];
+}
+
 // Una clase = grupo de alumnos con el mismo instructor, fecha, hora y lugar.
 export type PracticeClass = {
   key: string;
@@ -46,7 +58,27 @@ export type PracticeClass = {
   students: string[];           // nombres (solo admin; vacío para instructores)
   count: number;
   completed: boolean;           // todas las asignaciones completadas
+  // Solo en actividades del calendario (clase teórica u otro bloqueo), que no
+  // son clases prácticas por alumno. Ver migration_calendario_actividades.sql.
+  activity_id?: string;
+  activity_kind?: "teorico" | "otro";
+  title?: string;
+  end_time?: string | null;     // HH:MM
+  notes?: string | null;
+  date_from?: string;
+  date_to?: string;
 };
+
+export function isActivity(c: PracticeClass): boolean {
+  return !!c.activity_id;
+}
+
+/** "08:30 a 17:30", "Desde 08:30" o "Día completo" */
+export function activityHours(c: PracticeClass): string {
+  if (c.start_time && c.end_time) return `${c.start_time} a ${c.end_time}`;
+  if (c.start_time) return `Desde ${c.start_time}`;
+  return "Día completo";
+}
 
 function normText(s: string | null | undefined) {
   return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
@@ -85,6 +117,10 @@ export type AvailabilityQuery = {
 };
 
 function describe(c: PracticeClass) {
+  if (isActivity(c)) {
+    const tipo = c.activity_kind === "otro" ? "Actividad" : "Clase teórica";
+    return `${tipo} ${activityHours(c).toLowerCase()} · ${c.title || "Sin nombre"}${c.instructor_name ? ` · ${c.instructor_name}` : ""}${c.location ? ` · ${c.location}` : ""}`;
+  }
   const turno = c.start_time ? `${SHIFT_LABEL[c.shifts[0]]} ${c.start_time}` : "Día completo (sin hora)";
   return `${turno} · ${c.instructor_name}${c.location ? ` · ${c.location}` : ""} · ${c.courses.join(", ") || "Curso"} · ${c.count} alumno${c.count !== 1 ? "s" : ""}`;
 }
@@ -103,7 +139,8 @@ export function checkAvailability(classes: PracticeClass[], q: AvailabilityQuery
       const left = c.assignment_ids.filter((id) => !exclude.has(id));
       return left.length === c.assignment_ids.length ? c : { ...c, assignment_ids: left, count: left.length };
     })
-    .filter((c) => c.count > 0);
+    // Las actividades (clase teórica) no tienen alumnos asignados pero sí ocupan
+    .filter((c) => c.count > 0 || isActivity(c));
 
   const busy: Record<Shift, boolean> = { manana: false, tarde: false };
   const conflicts: string[] = [];
@@ -117,7 +154,7 @@ export function checkAvailability(classes: PracticeClass[], q: AvailabilityQuery
     if (!instMatch && !locMatch) { others++; continue; }
 
     // Mismo instructor, misma hora y mismo lugar: es la misma clase (se suman alumnos)
-    if (instMatch && qTime && c.start_time === qTime && (locMatch || !qLoc || !locationKey(c.site_id, c.location))) {
+    if (!isActivity(c) && instMatch && qTime && c.start_time === qTime && (locMatch || !qLoc || !locationKey(c.site_id, c.location))) {
       same = c;
       continue;
     }
