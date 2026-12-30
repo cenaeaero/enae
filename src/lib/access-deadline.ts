@@ -42,6 +42,16 @@ export function computeAccessDeadline(days: number, from: Date = new Date()): Da
   return santiagoWallTimeToDate(end.getUTCFullYear(), end.getUTCMonth() + 1, end.getUTCDate(), 23, 59, 59);
 }
 
+/** Las 23:59:59 (hora de Chile) de una fecha "AAAA-MM-DD"; null si no es válida. */
+export function endOfDayInSantiago(date: string): Date | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  if (!m) return null;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const check = new Date(Date.UTC(y, mo - 1, d));
+  if (check.getUTCFullYear() !== y || check.getUTCMonth() !== mo - 1 || check.getUTCDate() !== d) return null;
+  return santiagoWallTimeToDate(y, mo, d, 23, 59, 59);
+}
+
 /** "31 de diciembre de 2026, 23:59 hrs (hora de Chile)" */
 export function formatAccessDeadline(iso: string | Date | null | undefined): string {
   if (!iso) return "";
